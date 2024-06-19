@@ -302,7 +302,7 @@ plot1 <- DoHeatmap(DCIS_ST,
 plot1
 ```
 
-<img width="50%"  src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/c18aee0c-3902-4ece-b34b-bb3c1ba6c3ca">
+<img width="55%"  src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/c18aee0c-3902-4ece-b34b-bb3c1ba6c3ca">
 
 ```{r,class.source='klippy'}
 # Check marker gene for Cluster 2
@@ -364,6 +364,7 @@ plot1 <- DimPlot(DCIS_SC,
 plot1
 ```
 
+<img width="50%"  src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/e51fd3d8-eee0-4598-a048-f0ae3a8225c3">
 
 ## Deconvolution
 For spatial data analysis, understanding the spatial distribution of cells is crucial. In the context of 10X Visium data, each spatial transcriptomics (ST) spot (55um) can contain multiple cells (approximately 1-15 cells, depending on the tissue density). This complexity implies that marker genes for each cluster may originate from different cell types or states, making it challenging to directly annotate cell types or states from each cluster. <br /> Deconvolution in the context of spatial transcriptomics (ST) refers to the process of computationally inferring the cellular composition within each spatially resolved spot or region on a spatial transcriptomics slide. Because each spot in ST data typically contains transcripts from multiple cell types, deconvolution is an option to unravel the contribution of different cell types to the observed gene expression profiles.
@@ -393,6 +394,7 @@ This are other methods for Deconvolution:
 cell_counts <- table(Idents(DCIS_SC))
 cell_counts
 ```
+<img width="57%" alt="Screenshot 2024-06-19 at 5 11 15 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/f707e66e-9b39-4d76-be1f-aa1b8730b5eb">
 
 
 ```{r, class.source='klippy'}
@@ -402,6 +404,7 @@ reference_SC <- subset(DCIS_SC, idents = valid_idents)
 # Verify the cell counts in the subsetted reference_SC
 table(Idents(reference_SC))
 ```
+<img width="50%" alt="Screenshot 2024-06-19 at 5 11 54 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/aa74c376-0577-4721-a932-3820f13b9eb4">
 
 
 ```{r, eval=FALSE, class.source='klippy'}
@@ -421,6 +424,7 @@ counts_ST <- DCIS_ST@assays$Spatial@counts
 # Check counts_ST
 counts_ST[1:5,1:3]
 ```
+<img width="50%" alt="Screenshot 2024-06-19 at 5 15 36 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/0d873033-8073-4adc-b617-a6d85f16e535">
 
 ```{r,  class.source='klippy'}
 coords <- DCIS_ST@images$slice1@coordinates[,c( 'row','col')]
@@ -428,6 +432,7 @@ colnames(coords) <- c("x", "y")
 # Check coords
 head(coords)
 ```
+<img width="20%" alt="Screenshot 2024-06-19 at 5 16 35 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/c0006883-33df-4589-a2ea-f8375139796a">
 
 
 #### "doublet" mode in RCTD
@@ -445,12 +450,16 @@ saveRDS(RCTD, file = RCTD_Path)
 ```
 
 Option 2: We can load the saved rds file.
-
 ```{r,  class.source='klippy',fig.width=6, fig.height=3.5}
 RCTD <- readRDS(file = RCTD_Path )
 results_df = RCTD@results$results_df
 results_df$spot_id = rownames(results_df)
 head(results_df)
+```
+
+<img width="100%" alt="Screenshot 2024-06-19 at 5 19 15 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/0ced33b4-fe60-4288-9ae0-127a192a1be5">
+
+```{r,  class.source='klippy',fig.width=6, fig.height=3.5}
 DCIS_ST$spot_id = rownames(DCIS_ST@meta.data)
 DCIS_ST@meta.data = left_join(DCIS_ST@meta.data,results_df, by= 'spot_id' )
 rownames(DCIS_ST@meta.data) = DCIS_ST@meta.data$spot_id
@@ -467,10 +476,14 @@ Plot1 <- SpatialDimPlot(DCIS_ST, group.by = 'first_type', pt.size.factor = 1, cr
 Plot1 
 ```
 
+<img width="50%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/ee7abee3-197b-4137-aa43-29a6e1ee1d21">
+
 ```{r,  class.source='klippy',fig.width=6, fig.height=3.5}
 Plot1 <- SpatialDimPlot(DCIS_ST, group.by = "second_type", pt.size.factor = 1, crop = F, cols =  ST_colors)
 Plot1 
 ```
+<img width="50%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/a1343aeb-9c18-4b77-80c3-2e42fd42f6c9">
+
 
 #### "full" mode in RCTD
 
@@ -495,6 +508,8 @@ norm_weights <- data.frame(normalize_weights(weights))
 norm_weights$spot_id = rownames(norm_weights)
 head(norm_weights)
 ```
+<img width="90%" alt="Screenshot 2024-06-19 at 5 23 29 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/f74a045a-fd9b-4fba-8ec8-a1a114a1b9f6">
+
 
 Add the output into the DCIS_ST object.
 
@@ -512,6 +527,7 @@ SpatialFeaturePlot(DCIS_ST,
 ```
 
 
+<img width="95%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/9f346a20-ff03-47b4-ad8e-c7482078ec1f">
 
 ## Seurat label transfer
 Seurat's label transfer is a powerful method for integrating and annotating single-cell datasets. This technique enables the transfer of cell type labels from a well-annotated reference dataset to a new query dataset, facilitating accurate identification and characterization of cell types in the query dataset.
@@ -553,6 +569,7 @@ The max row contains the highest prediction score for each cell across all cell 
 DCIS_ST@assays$predictions@data[,1:3]
 
 ```
+<img width="40%" alt="Screenshot 2024-06-19 at 5 27 48 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/528bdacf-b02e-4a21-b980-f438147544b7">
 
 
 ```{r,fig.width=15, fig.height=6, class.source='klippy'}
