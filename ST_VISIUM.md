@@ -247,7 +247,7 @@ DCIS_ST <- RunPCA(DCIS_ST, features=VariableFeatures(DCIS_ST),
 
 ElbowPlot(DCIS_ST, ndims = 50) 
 ```
-
+<img width="41%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/c20ea4e9-f2be-45df-87f6-bc00d0710546">
 
 
 ```{r , message=FALSE, warning=FALSE,class.source='klippy'}
@@ -270,6 +270,8 @@ plot1
 
 ```
 
+<img width="45%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/17fdec5a-566c-499c-ba68-9baa53df4d12">
+
 ```{r ,fig.width=5, fig.height=5, class.source='klippy'}
 # We can then visualize the results of the clustering in the spatial coordinate space. 
 plot2 <- SpatialDimPlot(DCIS_ST,label=T, label.size = 3, pt.size.factor = 1, crop = F) +
@@ -277,16 +279,22 @@ plot2 <- SpatialDimPlot(DCIS_ST,label=T, label.size = 3, pt.size.factor = 1, cro
 # Print the plot
 plot2
 ```
+<img width="45%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/4f336250-b790-42bf-b6ab-4fedce59f989">
 
 ### Find marker genes for each ST cluster
 
-```{r , class.source='klippy',echo=TRUE, message=FALSE, warning=FALSE, fig.width=7, fig.height=8.5}
+```{r , class.source='klippy',echo=TRUE, message=FALSE, warning=FALSE}
 DCIS_ST_markers <- FindAllMarkers(DCIS_ST, only.pos = T)
 DCIS_ST_top10 <- DCIS_ST_markers %>% 
   group_by(cluster) %>% 
   top_n(n=10,wt=avg_log2FC)
 # check the DCIS_ST_top10
 DCIS_ST_top10
+
+```
+<img width="41%" alt="Screenshot 2024-06-19 at 4 49 59 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/44dd63f0-52df-423f-b8d5-0dd6d2abdaf7">
+
+```{r , class.source='klippy',echo=TRUE, message=FALSE, warning=FALSE, fig.width=7, fig.height=8.5}
 # visualize
 plot1 <- DoHeatmap(DCIS_ST,
                    features = DCIS_ST_top10$gene, 
@@ -294,16 +302,22 @@ plot1 <- DoHeatmap(DCIS_ST,
 plot1
 ```
 
-
+<img width="50%"  src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/c18aee0c-3902-4ece-b34b-bb3c1ba6c3ca">
 
 ```{r,class.source='klippy'}
 # Check marker gene for Cluster 2
 # Clutser 2 expressed Plasma B cell (IGLC2, IGLC3) and Fibroblast cell (COL1A1, POSTN) markers. 
 DCIS_ST_top10[DCIS_ST_top10$cluster == '2',]$gene
+```
+<img width="100%" alt="Screenshot 2024-06-19 at 4 56 22 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/bb78bce0-3f08-4036-941a-056ac0d08814">
+
+```{r,class.source='klippy'}
 # Check marker gene for Cluster 3
 # Clutser 3 expressed Adipocyte (ADIPOQ, LEP, G0S2, LPL, PLIN1) markers. 
 DCIS_ST_top10[DCIS_ST_top10$cluster == '3',]$gene
 ```
+<img width="100%" alt="Screenshot 2024-06-19 at 4 54 45 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/01afa427-2644-4e6c-ab37-00f2e316a24d">
+
 
 ```{r,class.source='klippy', fig.width=10, fig.height=5}
 
@@ -318,6 +332,7 @@ plot2 <-SpatialDimPlot(DCIS_ST, pt.size.factor = 1,
 plot1|plot2
 ```
 
+<img width="80%"  src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/3ef83fc6-146b-4e6b-8498-b07c9f688345">
 
 
 ### Visualize nCount_Spatial and nFeature_Spatial in each cluster
@@ -330,13 +345,15 @@ plot1 <- VlnPlot(DCIS_ST,
 plot1
 ```
 
+<img width="50%"  src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/f6a9d760-85de-4aec-8372-8781c7d67ff3">
+
 
 ## Check the annotations in scRNA-seq object
 This dataset has already been preprocessed and includes annotation information.
 Based on Copykat inference, three subclones were identified, each exhibiting distinct CNVs (copy number variations).
-For more information about Copykat, visit the [Copykat](https://github.com/navinlabcode/copykat).
-![](/volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/VISIUM_ST/VISIUM_Plot/Subclone_heatmap.png)
+This heatmap is from Figure 4a of the original publication. For more details, please visit the [CellTrek publication](https://www.nature.com/articles/s41587-022-01233-1). For more information about Copykat, visit the [Copykat](https://github.com/navinlabcode/copykat).
 
+<img width="50%" alt="Subclone_heatmap" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/169f1ab0-8184-435b-940e-5dd04f85bd3a">
 
 ```{r , class.source='klippy'}
 # Check scRNA data UMAP
