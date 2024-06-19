@@ -527,7 +527,7 @@ SpatialFeaturePlot(DCIS_ST,
 ```
 
 
-<img width="95%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/9f346a20-ff03-47b4-ad8e-c7482078ec1f">
+<img width="96%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/9f346a20-ff03-47b4-ad8e-c7482078ec1f">
 
 ## Seurat label transfer
 Seurat's label transfer is a powerful method for integrating and annotating single-cell datasets. This technique enables the transfer of cell type labels from a well-annotated reference dataset to a new query dataset, facilitating accurate identification and characterization of cell types in the query dataset.
@@ -542,9 +542,13 @@ Here’s an overview of the process and its utility:
 <br /> For more information about Seurat label transfer, visit the [Seurat label transfer](https://satijalab.org/seurat/reference/transferdata).
 
 ```{r, message=FALSE, warning=FALSE, fig.width=10, fig.height=5, class.source='klippy'}
+
+# Remove the added metadata from RCTD
+DCIS_ST<- readRDS(file = Processed_DCIS_ST_Path)
+DCIS_ST@meta.data = DCIS_ST@meta.data [,1:8]
+rownames(DCIS_ST@meta.data) = DCIS_ST@meta.data$spot_id
 # Perform label transfer
 DCIS_anchors <- FindTransferAnchors(reference = DCIS_SC, query = DCIS_ST)
-
 # Transfer data and assign predictions
 DCIS_predictions.assay <- TransferData(anchorset = DCIS_anchors, 
                                        refdata = DCIS_SC$cell_type, 
@@ -569,7 +573,7 @@ The max row contains the highest prediction score for each cell across all cell 
 DCIS_ST@assays$predictions@data[,1:3]
 
 ```
-<img width="40%" alt="Screenshot 2024-06-19 at 5 27 48 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/528bdacf-b02e-4a21-b980-f438147544b7">
+<img width="45%" alt="Screenshot 2024-06-19 at 5 27 48 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/528bdacf-b02e-4a21-b980-f438147544b7">
 
 
 ```{r,fig.width=15, fig.height=6, class.source='klippy'}
@@ -578,7 +582,7 @@ plot1 <- SpatialFeaturePlot(DCIS_ST, features = c("Clone1", "Clone2", "Clone3"),
                          pt.size.factor = 1, ncol = 3, crop = FALSE)
 plot1
 ```
-
+<img width="100%"  src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/7a10e875-776a-4713-a117-891c360c32f3">
 
 ```{r, fig.width=15, fig.height=6, class.source='klippy'}
 ## Then we can visualize other cell types spatially.
@@ -586,6 +590,7 @@ plot1 <- SpatialFeaturePlot(DCIS_ST, features = c("Fibroblast", "EndoVas"),
                    pt.size.factor = 1, ncol = 2, crop = F)
 plot1
 ```
+<img width="75%"  src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/e594682c-7ddb-41f7-8156-4ad9fbaeee67">
 
 ## CellTrek analysis
 
@@ -625,6 +630,7 @@ p1 <- DimPlot(DCIS_traint, group.by = "type")
 p2 <- DimPlot(DCIS_traint, group.by = "cell_type", label = T)
 p1|p2
 ```
+<img width="60%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/5c09a5bd-9740-460b-b540-bcd1fd7be776">
 
 ### visualize CellTrek results
 
