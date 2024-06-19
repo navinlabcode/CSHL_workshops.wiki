@@ -1,5 +1,4 @@
 TODO:
-* Fix labelling of "oligodendrocytes" vs "oligodendrocyte" in the integration plot
 * Add section on cell type labelling
 * scVI isn't working so maybe just remove it? or replace with liger
 
