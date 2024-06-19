@@ -23,5 +23,5 @@ singularity pull library://rmulqueen/cshl_course/scrna:latest #for scrna worksho
 
 Thanks from the Navin lab team and hopefully it goes smoothly!!
 
-<img src="https://navinlabcode.github.io/img/team/Aatish.jpg" width=200><img src="https://navinlabcode.github.io/img/team/Ryan.jpg" width=200><img src="https://navinlabcode.github.io/img/team/pingxu.jpg" width=200><img src="https://navinlabcode.github.io/img/team/yiyun.jpg" width=200><img src="https://navinlabcode.github.io/img/team/junke.jpg" width=200>
+<img src="https://navinlabcode.github.io/img/team/nick.jpg" width=100><img src="https://navinlabcode.github.io/img/team/Aatish.jpg" width=100><img src="https://navinlabcode.github.io/img/team/Ryan.jpg" width=100><img src="https://navinlabcode.github.io/img/team/pingxu.jpg" width=100><img src="https://navinlabcode.github.io/img/team/yiyun.jpg" width=100><img src="https://navinlabcode.github.io/img/team/junke.jpg" width=100>
 
