@@ -7,7 +7,7 @@ Here are the workshops we'll be covering:
 | Workshop | Instructors |
 | :--- | :--- |
 | scDNA Copy Number Calling | Kris Junke |
-| scRNA Processing Introduction | Yiyun Lin |
+| scRNA Processing Introduction | Yiyun Lin, Anna Casasent, and Chenling Tan |
 | [scRNA Integration](https://github.com/navinlabcode/CSHL_workshops/wiki/RNA-Integration-Workshop) | Ryan Mulqueen and Yiyun Lin |
 | Spatial Transcriptomics Processing Introduction | Ping Xu and Aatish Thennavan |
 
@@ -23,5 +23,15 @@ singularity pull library://rmulqueen/cshl_course/scrna:latest #for scrna worksho
 
 Thanks from the Navin lab team and hopefully it goes smoothly!!
 
-<img src="https://navinlabcode.github.io/img/team/nick.jpg" width=100><img src="https://navinlabcode.github.io/img/team/Aatish.jpg" width=100><img src="https://navinlabcode.github.io/img/team/Ryan.jpg" width=100><img src="https://navinlabcode.github.io/img/team/pingxu.jpg" width=100><img src="https://navinlabcode.github.io/img/team/yiyun.jpg" width=100><img src="https://navinlabcode.github.io/img/team/junke.jpg" width=100>
+Our on-site instructors:
+
+| Nick | Aatish | Ryan | Ping | Yiyun | Kris |
+| -- | -- | -- | -- | --| --| 
+| <img src="https://navinlabcode.github.io/img/team/nick.jpg" alt="Nick" width=100> | <img src="https://navinlabcode.github.io/img/team/Aatish.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/Ryan.jpg" width=100>| <img src="https://navinlabcode.github.io/img/team/pingxu.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/yiyun.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/junke.jpg" width=100> |
+
+Our off-site instructors:
+
+| Anna | Mitchell | Chenling | Jerome | Siyuan |
+| -- | -- | -- | -- | --| 
+| <img src="https://navinlabcode.github.io/img/team/anna2.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/Mitchael.jpg" width=100> | <img src="https://ca.slack-edge.com/T073P220Y-U05C59BJLJX-098b251028b0-512" width=100> | <img src="https://navinlabcode.github.io/img/team/jerome.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/siyuan.jpg" width=100> |
 
