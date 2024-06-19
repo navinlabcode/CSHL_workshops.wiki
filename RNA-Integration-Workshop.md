@@ -1,17 +1,44 @@
+TODO:
+* Fix labelling of "oligodendrocytes" vs "oligodendrocyte" in the integration plot
+* Add section on cell type labelling
+* scVI isn't working so maybe just remove it? or replace with liger
+
 # RNA Integration across data types
 
 ## The Goal
 
-Integration is a huge component of batch correction and large data set processing. The most common use-case is to make sure that two data sets are comparable and differences captured are not just from experimental artifacts. Many methods exist to this end, with differing strengths and weaknesses. [Luecken et al. 2022](https://www.nature.com/articles/s41592-021-01336-8) provided a great benchmarking and state of the field work that is well worth reading. 
+Integration is a huge component of batch correction and large data set processing. The most common use-case is to make sure that two data sets are comparable and differences captured are not just from experimental artifacts. 
 
-Integration is useful for:
-* Batch correction.
-* Cell type labelling using an existing labeled data set.
-* Combining different measured modalities (for instance, ATAC and RNA).
+Many methods exist to this end, with differing strengths and weaknesses. 
+
+[Luecken et al. 2022](https://www.nature.com/articles/s41592-021-01336-8) provided a great benchmarking and state of the field work that is well worth reading. 
+
+A comprehensive view on best practices is available as a part of the [single-cell best practices e-book.](https://www.sc-best-practices.org/cellular_structure/integration.html)
+
+For a quicker read, you can check the overview provided by [10x Genomics newsletter ](https://www.10xgenomics.com/analysis-guides/introduction-batch-effect-correction).
+
+![](https://cdn.10xgenomics.com/image/upload/v1629241143/analysis-guides/BatchCorrection-Intro.png)
+_Image from [10xgenomics.com](https://www.10xgenomics.com/analysis-guides/introduction-batch-effect-correction)_
+
+>[!NOTE]
+>Integration is useful for:
+>* Batch correction.
+>* Cell type labelling using an existing pre-labeled data set.
+>* Combining different measured modalities (for instance, ATAC and RNA).
 
 The peril is that we want to correct data sets without snuffing out any of the true biological signals. Today we'll be testing out some of the integration methods listed in the Luecken et al. paper. 
 
 We're going to integrate two scRNA datasets that use different chemistry: FLEX and 3' RNA data on the mouse forebrain and whole brain, respectively. This is supplied by 10x Genomics as example data sets.
+
+| 3' PolyA | Flex |
+| :-------------: | :-------------: |
+| In the 3' PolyA capture chemistry, polyadenylated transcripts are captured and reverse transcribed into cDNA.  | In the Flex chemistry, a large library of probes with sequence specificity are annealed directly to RNA and ligated together. Completed ligated molecules are then captured and amplified.  |
+| <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4-IZQKI3uXEl7CKlFoobrgd4tfO-50Kx_BQ&s" alt="3' Chemistry" width="300">  | <img src="https://gec.biotech.wisc.edu/wp-content/uploads/sites/1676/2023/01/10x-probes.jpg" alt="Flex Chemistry" height="300">   |
+
+>[!CAUTION]
+>The differences in approach and capture targets can lead to some big differences in the data. But let's see if integration could help us find the robust biological signals underlying the two strategies. 
+
+## The environment
 
 Run our singularity environment so we have all necessary libraries pre-installed.
 If this is the first time, it will first automatically download it from the web. (Takes about 10 min). Otherwise it will be cached and should open immediately.
@@ -24,6 +51,8 @@ singularity shell \
 $sif 
 
 ```
+
+## The Data
 
 We will be using datasets from 10X Genomics to illustrate data integration across platforms.
 
@@ -41,14 +70,13 @@ wget https://cf.10xgenomics.com/samples/cell-exp/7.1.0/10k_mouse_forebrain_scFFP
 wget https://cf.10xgenomics.com/samples/cell-exp/7.0.0/5k_mouse_brain_CNIK_3pv3/5k_mouse_brain_CNIK_3pv3_raw_feature_bc_matrix.h5
 ```
 
-## The Data
 Because the data is going to go through a similar preprocessing, we can write a function and use it twice. We'll walk through the processing again quickly, but this early section leans heavily on what you've already learned in the more general scRNA processing workshop.
 
 First we can download the files from the 10x website. Here we are using curl within R to download.
 
 Arguments are [file https], [name you want to save as], [download method [curl]]
 
-This data is compressed in h5 format, it can be read about here: https://www.10xgenomics.com/support/software/cell-ranger/latest/analysis/cr-outputs-h5-matrices
+This data is compressed in h5 format, it can be [read about here.](https://www.10xgenomics.com/support/software/cell-ranger/latest/analysis/cr-outputs-h5-matrices)
 
 ```R
 #R
@@ -84,34 +112,19 @@ You can also review an example from [Seurat's website here.](https://satijalab.o
 
 Lets go about building up our function before we wrap it all together.
 Ultimately we want our function to look like this:
-```
-preprocessing_data<-function(filename){
-```
-	* Object Creation
-		1. read in data
-		2. convert to seurat object
-	* Cell filtering
-		3. filter low quality cells
-	* Linear dimensionality reduction
-		4. normalize data to make it more normally distributed 
-		5. find informative (variable) features
-		6. scale by the sequencing effort
-		7. scale data so feature variance can be treated uniformly
-		8. perform PCA to capture patterns of gene expression
-		9. select informative number of components from PCA
-		10. group cells in PCA space by their distances
-		11. define distance cut offs to identify clusters
-	* Non-linear visualization
-		12. perform umap/tsne to visualize cells and clusters
-	* Identify cell types by marker genes
-		13. use known marker genes to label celltypes
-	* Return processed data
-```
-}
-```
-It looks like a lot, but each of these is about one line each, so the full function won't look much bigger!
 
-'filename', our dummy variable, will be the filename that we downloaded
+>[!NOTE]
+> preprocessing_data function
+> | Section | Step |
+> | :--- | :---- |
+> | Object Creation | <ul><li>read in data</li><li>convert to seurat object</li></ul> | 
+> | Cell filtering | <ul><li>filter low quality cells</li></ul> | 
+> | Linear dimensionality reduction | <ul><li>normalize data to make it more normally distributed </li><li>find informative (variable) features </li> <li>scale by the sequencing effort</li> <li>perform PCA to capture patterns of gene expression</li><li>select informative number of components from PCA</li><li>group cells in PCA space by their distances</li><li>define distance cut offs to identify clusters</li></ul>| 
+> | Non-linear visualization | <ul><li>perform umap/tsne to visualize cells and clusters</li>|
+> | Identify cell types by marker genes | <ul><li>use known marker genes to label celltypes</li>|
+> | Return processed data | <ul><li>Done with preprocessing!</li>|
+
+It looks like a lot, but each of these is about one line each, so the full function won't look much bigger!
 
 ### Object Creation
 ```R
@@ -183,13 +196,15 @@ dat <- RunUMAP(dat, dims = 1:10) #perform umap/tsne to visualize cells and clust
 plt<-DimPlot(dat,group.by="seurat_clusters")
 ggsave(plt,file=paste0("plots/",out_prefix,".umap.jpeg"))
 ```
+Now we have a umap projection of our cells!
+![std umap](https://github.com/navinlabcode/CSHL_workshops/assets/11904770/1c54a8fe-88af-4503-a9cb-d93b84389f22)
 
 ### Identify cell types
 
 There are many resources these days to help with cell typing, particularly for 10x Genomics' more widely used RNA kit. For mouse brain purposes we can lean heavily on:
 
-* The Allen Brainspan Data https://celltypes.brain-map.org/rnaseq/mouse_ctx-hpf_10x
-* UCSC Cell Browser https://cells.ucsc.edu/?bp=brain~whole+brain&org=Mouse+(M.+musculus)
+* [The Allen Brainspan Data](https://celltypes.brain-map.org/rnaseq/mouse_ctx-hpf_10x)
+* [UCSC Cell Browser](https://cells.ucsc.edu/?bp=brain~whole+brain&org=Mouse+(M.+musculus))
 
 For our purposes and since we are only working with few cells, lets stick to broader classifications from the Allen Brainspan data and try to keep it around 1-4 markers for broad cell types.
 
@@ -281,16 +296,20 @@ preprocessing<-function(dat,out_prefix){
 	flex<-preprocessing(dat=dat_flex,out_prefix="flex") #run preprocessing
 ```
 
+And here's our umap projection of the flex chemistry:
+![flex umap](https://github.com/navinlabcode/CSHL_workshops/assets/11904770/60dc9075-979f-4926-9e07-6a5cdd11455f)
+
 ### Assign marker-based cell typing to act as our "ground truth"
 
 Looking at our marker plots, we can assign the rough cell typing for both std and flex objects. 
 Remember that cell type identification is an iterative process. Clusters can be more coarsely or granularly defined so it is always important to go back and check through steps.
 This will be useful in checking how good our different integration strategies perform.
 
+std chemistry cell types using dotplot of marker genes:
+![std markers dotplot](https://github.com/navinlabcode/CSHL_workshops/assets/11904770/d7b66701-7167-4b6d-bb6d-1e3d6059245e)
+
 ```R
 library(Seurat) #for preprocessing
-
-#std chemistry cell types using dotplot of marker genes
 std<-readRDS("std.seuratObj.rds")
 cluster_celltypes<-setNames(c(1,2,
 	6,5,0,4,
@@ -307,9 +326,12 @@ match(std$seurat_clusters,cluster_celltypes)
 
 std$celltype<-names(cluster_celltypes)[match(std$seurat_clusters,cluster_celltypes)]
 saveRDS(std,"std.seuratObj.rds")
+```
 
+flex chemistry cell types using dotplot of marker genes:
+![flex markers dotplot](https://github.com/navinlabcode/CSHL_workshops/assets/11904770/e0aa3194-feec-4fb5-bf14-43c25bf4254b)
 
-#flex chemistry cell types using dotplot of marker genes
+```R
 flex<-readRDS("flex.seuratObj.rds")
 cluster_celltypes<-setNames(c(
 	1,
@@ -354,17 +376,22 @@ plt_unintegrated<-DimPlot(merged_dat,group.by=c("celltype","orig.ident"))
 ggsave(plt_unintegrated,file=paste0("plots/",out_prefix,".umap.jpeg"),width=10)
 
 ```
+![unintegrated umap](https://github.com/navinlabcode/CSHL_workshops/assets/11904770/5254e297-3705-4ae6-90af-76d2697f243f)
 
-There are many integration methods available, each with their own strengths. 
-The study by Luecken et al. provides a comprehensive view of the field of integration for both RNA and ATAC data. 
+>[!CAUTION]
+>Gross, dude. Those chemistries don't overlap at all, even though the sample and cell types are similar!
+
+
+I know I already mentioned it, but it bears repeating; there are many integration methods available, each with their own strengths. 
+The study by Luecken et al. is a really great comprehensive view of the field of integration for both RNA and ATAC data. 
 https://www.nature.com/articles/s41592-021-01336-8
 
-Further reading on best integration practices can be read here:
-https://www.sc-best-practices.org/cellular_structure/integration.html
+Because we are using merge to combine our data, we are split across layers by method (3prime/flex) in the seurat object. 
 
+>[!NOTE]
+>This is a feature of Seurat v5, for earlier versions, you have to specify the metadata column that contains your batch information.
 
-Because we are using merge, our data is split across layers by method (3prime/flex) in the seurat object. 
-We can than use Seurat's IntegrateLayers function with a couple of different methods to test how well the integration works.
+We can than use Seurat's IntegrateLayers function with a couple of different methods to test how well the integration works. The independently labelled cell types will be our gold standard to see how they do.
 
 ```R
 library(Seurat) #for preprocessing
@@ -413,3 +440,6 @@ full_list<-c(list(unintegrated_plot),plt_list)
 ggsave(wrap_plots(full_list,ncol=1),file=paste0("plots/integrations.umap.jpeg"),width=10,height=25,limitsize = FALSE)
 
 ```
+Lets see how they did with the default settings!
+
+![integrations umap](https://github.com/navinlabcode/CSHL_workshops/assets/11904770/ed1020fa-94e1-4903-91ac-a7c1d39307ed)
