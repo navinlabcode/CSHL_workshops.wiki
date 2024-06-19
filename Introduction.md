@@ -1,4 +1,4 @@
-https://www.cshl.edu/wp-content/uploads/2018/07/CSHL-Standard-display.png
+<img src="https://www.cshl.edu/wp-content/uploads/2018/07/CSHL-Standard-display.png">
 
 Welcome to the 2024 Cold Spring Harbor Single Cell Course wiki! (Navin lab parts).
 
