@@ -111,6 +111,8 @@ DCIS_ST@meta.data %>%
   geom_vline(xintercept = 200)+NoLegend()
 ```
 
+<img width="30%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/8a132e5d-d034-4c16-99d1-2ecb2c7eafd9">
+
 ```{r, class.source='klippy', fig.height=4,fig.width=6}
 # Visualize the distribution of genes detected per cell
 DCIS_ST@meta.data  %>% 
@@ -121,6 +123,7 @@ DCIS_ST@meta.data  %>%
   ylab("Cell density") +
   geom_vline(xintercept = 200)+NoLegend()
 ```
+<img width="30%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/70a59f6d-91fe-4d47-8eb4-282f4acde65b">
 
 ```{r, class.source='klippy', fig.height=4,fig.width=6}
 # Visualize the overall complexity of the gene expression by visualizing the genes detected per UMI
@@ -131,6 +134,7 @@ DCIS_ST@meta.data %>%
   ylab("Cell density") +
   geom_vline(xintercept = 0.80)+NoLegend()
 ```
+<img width="30%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/1cb6c885-ef9c-4d5b-900c-75638a021eb0">
 
 ```{r, class.source='klippy', fig.height=4,fig.width=6}
 # Visualize the Mitochondrial counts ratio
@@ -141,6 +145,7 @@ DCIS_ST@meta.data %>%
   ylab("Cell density") +
   geom_vline(xintercept = 0.15)+NoLegend()
 ```
+<img width="30%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/f6c0e2f7-63e1-4763-82b3-3d26f173f073">
 
 
 Now that we have visualized the various metrics, we can set thresholds to filter out low-quality cells. It's important to note that different tissues or experimental settings may require different quality control (QC) thresholds. Feel free to try different thresholds. For this analysis, we will apply the following thresholds:
@@ -163,6 +168,7 @@ DCIS_ST <- subset(x = DCIS_ST,
 DCIS_ST
 
 ```
+<img width="45%" alt="Screenshot 2024-06-19 at 4 25 30 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/677307cd-8332-4f59-a263-dcc0982f3925">
 
 ### Spatial Coordinates
 Each spot on the Visium slide captures mRNA from the tissue section, and these spots are organized in a grid with row and column indices. 
@@ -175,6 +181,7 @@ Each spot on the Visium slide captures mRNA from the tissue section, and these s
 # Check the X y information in the ST object
 head(DCIS_ST@images$slice1@coordinates)
 ```
+<img width="41%" alt="Screenshot 2024-06-19 at 4 26 38 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/e4900671-32c4-40ce-a970-d22ebf1e97bc">
 
 
 ```{r , class.source='klippy',fig.width=8, fig.height=3}
@@ -194,6 +201,7 @@ plot1 | plot2
 
 
 ```
+<img width="70%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/0ecab0c2-a694-4ab1-8e72-20ed85094dbe">
 
 ### H&E image 
 This H&E image allows us to better understand the histological features of this tissue.
@@ -203,6 +211,7 @@ This H&E image allows us to better understand the histological features of this 
 SpatialFeaturePlot(DCIS_ST, features = NULL, pt.size.factor = 0, crop = F)+ NoLegend()
 ```
 
+<img width="35%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/52e1908a-764d-429c-b4be-9dc82ea3df85">
 
 ### nFeature_Spatial & nCount_Spatial
 The nFeature_Spatial and nCount_Spatial metrics are influenced by the cell density across the tissue. We can compare these parameters with the HE image above. 
@@ -217,6 +226,8 @@ SpatialFeaturePlot(DCIS_ST,
                    pt.size.factor = 1,
                    crop = F) 
 ```
+
+<img width="80%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/47e0819c-3ab6-413b-abd0-e5c973de22ca">
 
 ## Process ST data
 
