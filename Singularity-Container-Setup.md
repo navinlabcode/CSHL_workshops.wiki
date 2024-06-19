@@ -1,4 +1,31 @@
-SIF Files for workshops located here:
+TODO:
+* Set sifs to public repos
+* Check Rstudio run
+
+I think this is how to do it...
+
+```bash
+export PORT=9019 #or some other port
+export PASSWORD=cshl ; echo $PASSWORD
+
+singularity exec --fakeroot library://rmulqueen/cshl_course/scrna:latest rserver \
+--www-port=9019 \
+--auth-none=0 \
+--auth-pam-helper-path=pam-helper
+```
+
+# For students:
+Download the singularity images off of sylabs singularity hub with commands:
+```bash
+singularity pull library://rmulqueen/cshl_course/scrna:latest #for scrna workshops
+singularity pull library://rmulqueen/cshl_course/scdna:latest #for scdna workshops
+singularity pull library://rmulqueen/cshl_course/spatial:latest #for spatial workshops
+
+```
+
+
+# For Navin Lab instructors:
+SIF Files for workshops locally located here:
 
 ```bash
 /volumes/USR2/Ryan/projects/cshl_workshops/cshl_singularity/scdna.sif #dna for kris workshop
@@ -6,10 +33,10 @@ SIF Files for workshops located here:
 /volumes/USR2/Ryan/projects/cshl_workshops/cshl_singularity/spatial.sif #spatial for ping, aatish workshops
 ```
 
-TODO:
-* Set sifs to public repos
 
-## single cell RNA
+# Detailed singularity file creations.
+
+## Single cell RNA
 Built off the rocker/rstudio docker file to have Rstudio support.
 
 Contains:
@@ -22,26 +49,7 @@ Contains:
 * fastMNN
 * LIGER
 
-scrna.def
-```bash
-singularity pull --name rstudio.simg docker://rocker/rstudio:latest
 
-PASSWORD='cshl' singularity exec scrna_rstudio.sif \
-rserver \
---auth-none=0 \
---auth-pam-helper-path=pam-helper \
---www-address=127.0.0.1
-
-export PORT=9019
-export PASSWORD=cshl ; echo $PASSWORD
-
-singularity exec --writable-tmpfs --fakeroot rstudio.simg rserver \
---www-port=9019 \
---auth-none=0 \
---auth-pam-helper-path=pam-helper
-
-
-```
 
 scrna.def
 ```bash
@@ -156,6 +164,8 @@ From: rocker/rstudio:latest
 
 ```
 
+To build the container and push to public repo:
+
 ```bash
 singularity build --fakeroot scrna.sif scrna.def
 
@@ -185,8 +195,8 @@ Contains:
 * spacexr
 
 Files:
-Allen Brainspan reference file: /data/allen_scRNAseq_ref.Rds
-Preprocessed Spatial data file: /data/braindataset.Rds
+* Allen Brainspan reference file. Location in container: /data/allen_scRNAseq_ref.Rds
+* Preprocessed Spatial data file. Location in container: /data/braindataset.Rds
 
 spatial.def
 ```bash
@@ -277,8 +287,6 @@ Contains:
 * seurat
 * copykit
 
-### Define the image to be created
-
 scdna.def
 ```bash
 Bootstrap: docker
@@ -348,8 +356,7 @@ From: rocker/rstudio:latest
 
 ```
 
+Build the container. 
 ```bash
 singularity build --fakeroot scdna.sif scdna.def
-singularity build --fakeroot scdna_rstudio.sif scdna_rstudio.def
-
 ```
