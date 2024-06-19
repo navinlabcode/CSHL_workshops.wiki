@@ -280,7 +280,114 @@ singularity build --fakeroot spatial.sif spatial.def
 ```
 
 
-# Single cell DNA 
+## Spatial transcriptomics for CellTrek 
+
+Built off the rocker/rstudio docker file to have Rstudio support.
+Similar container to the first spatial transcriptomics one above, but with added files and downgraded seurat version for celltrek.
+
+Contains:
+* R 4.4
+* seuratv4
+* celltrek
+* hdf5r
+* arrow
+* ggplot2
+* patchwork
+* dplyr
+* remotes
+* Banksy
+* spacexr
+
+Files:
+* Allen Brainspan reference file. Location in container: /data/allen_scRNAseq_ref.Rds
+* Preprocessed Spatial data file. Location in container: /data/braindataset.Rds
+
+spatial2.def
+```bash
+Bootstrap: docker
+From: rocker/rstudio:latest
+
+%environment
+	# set up all essential environment variables
+	export PATH=/opt/miniconda3/bin:$PATH
+	export PYTHONPATH=/opt/miniconda3/lib/python3.9/:$PYTHONPATH
+	export LC_ALL=C.UTF-8
+
+%files
+	/volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/DCIS_SC.rds /data/DCIS_SC.rds
+	/volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/DCIS_ST.rds /data/DCIS_ST.rds
+	/volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/DCIS_traint.rds /data/DCIS_traint.rds 
+	/volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/DCIS_celltrek.rds /data/DCIS_celltrek.rds
+	/volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/Processed_DCIS_ST.rds /data/Processed_DCIS_ST.rds
+	/volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/RCTD.rds /data/RCTD.rds
+	/volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/RCTD_full.rds /RCTD_full.rds
+%post
+	# update and install essential dependencies
+	apt-get -y update
+	apt-get update && apt-get install -y automake \
+	build-essential \
+	bzip2 \
+	wget \
+	git \
+	default-jre \
+	unzip \
+	zlib1g-dev \
+	parallel \
+	libglpk40 \
+	gfortran
+
+	# download, install, and update miniconda3
+	wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
+	bash Miniconda3-latest-Linux-x86_64.sh -b -f -p /opt/miniconda3/
+	rm Miniconda3-latest-Linux-x86_64.sh
+
+	# install dependencies via conda
+	export PATH="/opt/miniconda3/bin:$PATH"
+	conda install -y -c conda-forge mamba 
+
+	#install R packages
+	mamba install -y -f conda-forge::r-base=4.1.2
+	mamba install -y -f conda-forge::r-devtools
+	mamba install -y -f conda-forge::r-remotes
+	mamba install -y -f conda-forge::r-essentials
+	mamba install -y -f conda-forge::r-biocmanager=1.30.19
+	mamba install -y -f conda-forge::r-rlang
+	mamba install -y -f conda-forge::r-ggplot2 
+
+	#R utility libraries
+	R --slave -e 'install.packages("remotes", repos="http://cran.us.r-project.org")' #
+	R --slave -e 'install.packages("circlize", repos="http://cran.us.r-project.org")' #
+	R --slave -e 'install.packages("optparse", repos="http://cran.us.r-project.org")' #
+	R --slave -e 'install.packages("patchwork", repos="http://cran.us.r-project.org")' #
+	R --slave -e 'install.packages("plyr", repos="http://cran.us.r-project.org")' #
+	R --slave -e 'install.packages("stringr", repos="http://cran.us.r-project.org")' #
+	R --slave -e 'install.packages("tidyverse", repos="http://cran.us.r-project.org")' #
+	R --slave -e 'install.packages("RColorBrewer", repos="http://cran.us.r-project.org")' #
+	mamba install -y -f conda-forge::r-hdf5r #
+	mamba install -y -f conda-forge::r-arrow #
+
+	R --slave -e 'remotes::install_version("Seurat", "4.3.0", repos = c("https://satijalab.r-universe.dev", getOption("repos")))'
+	R --slave -e 'remotes::install_version("SeuratObject", "4.1.4", repos = c("https://satijalab.r-universe.dev", getOption("repos")))'
+
+	#Funner stuff!
+	R --slave -e 'install.packages("R.utils", repos="http://cran.us.r-project.org")'
+	R --slave -e 'devtools::install_github("dmcable/spacexr", build_vignettes = FALSE)'
+
+
+%labels
+	Author Ryan Mulqueen
+	Version v0.1
+	MyLabel SpatialTranscriptomics with celltrek
+
+```
+
+
+```bash
+singularity build --fakeroot spatial2.sif spatial2.def
+```
+
+
+## Single cell DNA 
 
 Contains:
 * R 4.2
