@@ -1,6 +1,6 @@
 <img src="https://www.cshl.edu/wp-content/uploads/2018/07/CSHL-Standard-display.png">
 
-Welcome to the 2024 Cold Spring Harbor Single Cell Course wiki! (Navin lab parts).
+# Welcome to the 2024 Cold Spring Harbor Single Cell Course wiki! (Navin lab parts).
 
 We'll be covering most of the single-cell RNA seq/spatial transcriptomics parts of the course.
 Here are the workshops we'll be covering:
@@ -13,7 +13,7 @@ Here are the workshops we'll be covering:
 
 All workshops will be run on the CSHL cluster through singularity images (though they can be pulled to any environment with singularity). 
 
-To download the environments just run the following code:
+## To download the environments just run the following code:
 
 ```bash
 singularity pull library://rmulqueen/cshl_course/scrna:latest #for scrna workshops
@@ -23,13 +23,13 @@ singularity pull library://rmulqueen/cshl_course/scrna:latest #for scrna worksho
 
 Thanks from the Navin lab team and hopefully it goes smoothly!!
 
-Our on-site instructors:
+## Our on-site instructors:
 
 | Nick | Aatish | Ryan | Ping | Yiyun | Kris |
 | -- | -- | -- | -- | --| --| 
 | <img src="https://navinlabcode.github.io/img/team/nick.jpg" alt="Nick" width=100> | <img src="https://navinlabcode.github.io/img/team/Aatish.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/Ryan.jpg" width=100>| <img src="https://navinlabcode.github.io/img/team/pingxu.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/yiyun.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/junke.jpg" width=100> |
 
-Our off-site instructors:
+## Our off-site instructors:
 
 | Anna | Mitchell | Chenling | Jerome | Siyuan |
 | -- | -- | -- | -- | --| 
