@@ -25,7 +25,7 @@ Ductal Carcinoma In Situ (DCIS), also known as intraductal carcinoma or stage 0 
 
 ## Load and Check data
 
-```{r, class.source='klippy', message=FALSE, warning=FALSE}
+```R
 # Load necessary packages 
 suppressPackageStartupMessages({
     library(hdf5r)
@@ -42,12 +42,12 @@ packageVersion("Seurat")
 
 ```
 
-```{r , class.source='klippy'}
+```R
 # Set Working Directory
 setwd(your_working_dir)
 ```
 
-```{r , class.source='klippy'}
+```R
 # Load the data
 # This is the scRNA-seq data (which has been processed and annotated)
 # DCIS_SC_Path and DCIS_ST_Path are obsolete paths for.rds files.
@@ -56,19 +56,19 @@ DCIS_SC <- readRDS(file = DCIS_SC_Path)
 DCIS_ST <- readRDS(file = DCIS_ST_Path )
 ```
 
-```{r , class.source='klippy'}
+```R
 # Check the object details
 DCIS_SC
 ```
 <img width="40%" alt="Screenshot 2024-06-19 at 3 59 35 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/986046ef-c46f-440f-af5a-b0eb83690c8b">
 
-```{r , class.source='klippy'}
+```R
 # Check the object details
 DCIS_ST
 ```
 <img width="40%" alt="Screenshot 2024-06-19 at 4 00 56 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/6285d1f1-9245-433c-8b4e-a8c8be718698">
 
-```{r , class.source='klippy'}
+```R
 # Check the metadata of the scRNA-seq object
 head(DCIS_SC@meta.data)
 ```
@@ -81,7 +81,8 @@ head(DCIS_SC@meta.data)
 <br /> **nCount_Spatial:** number of UMIs per cell
 UMIs, or Unique Molecular Identifiers, are short sequences of random nucleotides that are used in sequencing experiments to label individual molecules. They help in reducing biases and errors during the amplification process by allowing for the identification and removal of duplicates. This ensures a more accurate quantification of the original molecules present in a sample.
 <br /> **nFeature_Spatial:** number of genes detected per cell
-```{r , class.source='klippy'}
+
+```R
 # Check the metadata of the ST object
 head(DCIS_ST@meta.data)
 ```
@@ -90,7 +91,7 @@ head(DCIS_ST@meta.data)
 <br />We need to calculate some additional metrics for quality control (QC) checks. <br />**number of genes detected per UMI:** this metric with give us an idea of the complexity of our dataset (more genes detected per UMI, more complex our data)
 <br />**mitochondrial ratio:** this metric will give us a percentage of cell reads originating from the mitochondrial genes
 
-```{r , class.source='klippy'}
+```R
 # Add number of genes per UMI for each cell to metadata
 DCIS_ST$log10GenesPerUMI <- log10(DCIS_ST$nFeature_Spatial) / log10(DCIS_ST$nCount_Spatial)
 # Compute percent mito ratio
@@ -99,8 +100,7 @@ DCIS_ST$mitoRatio <- PercentageFeatureSet(object = DCIS_ST, pattern = "^MT-")
 DCIS_ST$mitoRatio <- DCIS_ST@meta.data$mitoRatio / 100
 ```
 
-
-```{r, class.source='klippy', fig.height=4,fig.width=6}
+```R
 # Visualize the number of transcripts per cell
 DCIS_ST@meta.data %>% 
   ggplot(aes( x=nCount_Spatial, fill= 'orig.ident')) + 
@@ -113,7 +113,7 @@ DCIS_ST@meta.data %>%
 
 <img width="30%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/8a132e5d-d034-4c16-99d1-2ecb2c7eafd9">
 
-```{r, class.source='klippy', fig.height=4,fig.width=6}
+```R
 # Visualize the distribution of genes detected per cell
 DCIS_ST@meta.data  %>% 
   ggplot(aes( x=nFeature_Spatial, fill= 'orig.ident')) + 
@@ -125,7 +125,7 @@ DCIS_ST@meta.data  %>%
 ```
 <img width="30%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/70a59f6d-91fe-4d47-8eb4-282f4acde65b">
 
-```{r, class.source='klippy', fig.height=4,fig.width=6}
+```R
 # Visualize the overall complexity of the gene expression by visualizing the genes detected per UMI
 DCIS_ST@meta.data %>%
   ggplot(aes(x=log10GenesPerUMI, fill= 'orig.ident')) +
@@ -136,7 +136,7 @@ DCIS_ST@meta.data %>%
 ```
 <img width="30%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/1cb6c885-ef9c-4d5b-900c-75638a021eb0">
 
-```{r, class.source='klippy', fig.height=4,fig.width=6}
+```R
 # Visualize the Mitochondrial counts ratio
 DCIS_ST@meta.data %>%
   ggplot(aes(x=mitoRatio, fill= 'orig.ident')) +
@@ -155,7 +155,7 @@ Now that we have visualized the various metrics, we can set thresholds to filter
 <br /> - mitoRatio < 0.15
 
 
-```{r, class.source='klippy'}
+```R
 # Filter out low quality reads using selected thresholds
 DCIS_ST <- subset(x = DCIS_ST, 
                          subset= (nCount_Spatial >= 200) & 
@@ -177,14 +177,14 @@ Each spot on the Visium slide captures mRNA from the tissue section, and these s
 <br /> **imagerow**: The row coordinate of the spot in the image space.
 <br /> **imagecol**: The column coordinate of the spot in the image space.
 
-```{r , class.source='klippy'}
+```R
 # Check the X y information in the ST object
 head(DCIS_ST@images$slice1@coordinates)
 ```
 <img width="41%" alt="Screenshot 2024-06-19 at 4 26 38 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/e4900671-32c4-40ce-a970-d22ebf1e97bc">
 
 
-```{r , class.source='klippy',fig.width=8, fig.height=3}
+```R
 # Plot the X y information in the ST object
 plot1 <- ggplot(DCIS_ST@images$slice1@coordinates, aes(x = col, y = row)) +
   geom_point(size= 0.5) +
@@ -206,7 +206,7 @@ plot1 | plot2
 ### H&E image 
 This H&E image allows us to better understand the histological features of this tissue.
 
-```{r , class.source='klippy',fig.width=5, fig.height=3.5}
+```R
 # Plot the H&E image
 SpatialFeaturePlot(DCIS_ST, features = NULL, pt.size.factor = 0, crop = F)+ NoLegend()
 ```
@@ -218,7 +218,7 @@ The nFeature_Spatial and nCount_Spatial metrics are influenced by the cell densi
 **nFeature_Spatial**: The number of unique genes detected per spot.
 <br /> **nCount_Spatial**: The total number of unique molecular identifiers (UMIs) detected per spot.
 
-```{r ,fig.width=12, fig.height=5.5,class.source='klippy'}
+```R
 # Visualize nCount_Spatial and nFeature_Spatial
 SpatialFeaturePlot(DCIS_ST, 
                    features = c("nCount_Spatial",
@@ -231,12 +231,9 @@ SpatialFeaturePlot(DCIS_ST,
 
 ## Process ST data
 
-```{r , class.source='klippy'}
-
-```
-
 The Elbow Plot helps to visualize the standard deviation of each principal component (PC). The 'elbow' point (where the curve bends) indicates the number of PCs that capture the most variation in the data. Based on the Elbow Plot, we choose the number of PCs to use for downstream analysis. In this case, we use the first 10 PCs.
-```{r , class.source='klippy', message=FALSE, warning=FALSE}
+
+```R
 # Normalization and runPCA
 DCIS_ST <- NormalizeData(DCIS_ST, assay='Spatial') %>% 
   FindVariableFeatures() %>% 
@@ -249,20 +246,17 @@ ElbowPlot(DCIS_ST, ndims = 50)
 ```
 <img width="41%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/c20ea4e9-f2be-45df-87f6-bc00d0710546">
 
-
-```{r , message=FALSE, warning=FALSE,class.source='klippy'}
+```R
 # RunUMAP
 DCIS_ST <- FindNeighbors(DCIS_ST, reduction='pca', dims = 1:10)
 DCIS_ST <- FindClusters(DCIS_ST, resolution = 0.5)
 DCIS_ST <- RunUMAP(DCIS_ST, dims = 1:10)
-```
 
-```{r, eval=FALSE, include=FALSE}
-saveRDS(DCIS_ST, file = '/volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/Processed_DCIS_ST.rds')
 ```
 
 
-```{r ,fig.width=6, fig.height=4, class.source='klippy'}
+
+```R
 # We can then visualize the results of the clustering in UMAP space. 
 plot1 <- DimPlot(DCIS_ST, label = T,reduction = "umap", 
               cols=colorRampPalette(brewer.pal(12,"Paired"))(7))
@@ -272,7 +266,7 @@ plot1
 
 <img width="45%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/17fdec5a-566c-499c-ba68-9baa53df4d12">
 
-```{r ,fig.width=5, fig.height=5, class.source='klippy'}
+```R
 # We can then visualize the results of the clustering in the spatial coordinate space. 
 plot2 <- SpatialDimPlot(DCIS_ST,label=T, label.size = 3, pt.size.factor = 1, crop = F) +
   scale_fill_manual(values = colorRampPalette(brewer.pal(12,"Paired"))(7))
@@ -283,7 +277,7 @@ plot2
 
 ### Find marker genes for each ST cluster
 
-```{r , class.source='klippy',echo=TRUE, message=FALSE, warning=FALSE}
+```R
 DCIS_ST_markers <- FindAllMarkers(DCIS_ST, only.pos = T)
 DCIS_ST_top10 <- DCIS_ST_markers %>% 
   group_by(cluster) %>% 
@@ -294,7 +288,7 @@ DCIS_ST_top10
 ```
 <img width="41%" alt="Screenshot 2024-06-19 at 4 49 59 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/44dd63f0-52df-423f-b8d5-0dd6d2abdaf7">
 
-```{r , class.source='klippy',echo=TRUE, message=FALSE, warning=FALSE, fig.width=7, fig.height=8.5}
+```R
 # visualize
 plot1 <- DoHeatmap(DCIS_ST,
                    features = DCIS_ST_top10$gene, 
@@ -304,14 +298,14 @@ plot1
 
 <img width="55%"  src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/c18aee0c-3902-4ece-b34b-bb3c1ba6c3ca">
 
-```{r,class.source='klippy'}
+```R
 # Check marker gene for Cluster 2
 # Clutser 2 expressed Plasma B cell (IGLC2, IGLC3) and Fibroblast cell (COL1A1, POSTN) markers. 
 DCIS_ST_top10[DCIS_ST_top10$cluster == '2',]$gene
 ```
 <img width="100%" alt="Screenshot 2024-06-19 at 4 56 22 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/bb78bce0-3f08-4036-941a-056ac0d08814">
 
-```{r,class.source='klippy'}
+```R
 # Check marker gene for Cluster 3
 # Clutser 3 expressed Adipocyte (ADIPOQ, LEP, G0S2, LPL, PLIN1) markers. 
 DCIS_ST_top10[DCIS_ST_top10$cluster == '3',]$gene
@@ -319,7 +313,7 @@ DCIS_ST_top10[DCIS_ST_top10$cluster == '3',]$gene
 <img width="100%" alt="Screenshot 2024-06-19 at 4 54 45 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/01afa427-2644-4e6c-ab37-00f2e316a24d">
 
 
-```{r,class.source='klippy', fig.width=10, fig.height=5}
+```R
 
 plot1 <- SpatialDimPlot(DCIS_ST, pt.size.factor = 1, 
                cells.highlight = WhichCells(DCIS_ST, idents =c( '2')),
@@ -337,7 +331,7 @@ plot1|plot2
 
 ### Visualize nCount_Spatial and nFeature_Spatial in each cluster
 Generally speaking, immune cells tend to have lower nCount and nFeature values compared to other cell types. This is because immune cells, such as T cells and B cells, often have fewer detected transcripts and genes. In contrast, cancer cells usually have higher nCount and nFeature values, reflecting their increased transcriptional activity.
-```{r , class.source='klippy', fig.width=10, fig.height=5}
+```R
 plot1 <- VlnPlot(DCIS_ST, 
                  features = c("nCount_Spatial", "nFeature_Spatial"),
                  pt.size = 0, 
@@ -355,7 +349,7 @@ This heatmap is from Figure 4a of the original publication. For more details, pl
 
 <img width="50%" alt="Subclone_heatmap" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/169f1ab0-8184-435b-940e-5dd04f85bd3a">
 
-```{r , class.source='klippy'}
+```R
 # Check scRNA data UMAP
 plot1 <- DimPlot(DCIS_SC, 
                  label = T,
@@ -389,7 +383,7 @@ This are other methods for Deconvolution:
 <br /> [SpatialDDLS](https://github.com/diegommcc/SpatialDDLS?tab=readme-ov-file#spatialddls-).
 <br /> [cell2location](https://github.com/BayraktarLab/cell2location).
 
-```{r, class.source='klippy'}
+```R
 # Check the identities of the cells and the number of cells for each identity
 cell_counts <- table(Idents(DCIS_SC))
 cell_counts
@@ -397,7 +391,7 @@ cell_counts
 <img width="57%" alt="Screenshot 2024-06-19 at 5 11 15 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/f707e66e-9b39-4d76-be1f-aa1b8730b5eb">
 
 
-```{r, class.source='klippy'}
+```R
 # Subset the reference dataset to include only cell types with at least 25 cells
 valid_idents <- names(cell_counts[cell_counts >= 25])
 reference_SC <- subset(DCIS_SC, idents = valid_idents)
@@ -407,7 +401,7 @@ table(Idents(reference_SC))
 <img width="50%" alt="Screenshot 2024-06-19 at 5 11 54 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/aa74c376-0577-4721-a932-3820f13b9eb4">
 
 
-```{r, eval=FALSE, class.source='klippy'}
+```R
 # Extract information from scRNA-seq dataset
 counts <- reference_SC@assays$RNA@counts
 cluster <- as.factor(reference_SC$cell_type)
@@ -419,14 +413,14 @@ nUMI <- reference_SC$nCount_RNA
 reference <- Reference(counts, cluster, nUMI)
 ```
 
-```{r,  class.source='klippy'}
+```R
 counts_ST <- DCIS_ST@assays$Spatial@counts
 # Check counts_ST
 counts_ST[1:5,1:3]
 ```
 <img width="50%" alt="Screenshot 2024-06-19 at 5 15 36 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/0d873033-8073-4adc-b617-a6d85f16e535">
 
-```{r,  class.source='klippy'}
+```R
 coords <- DCIS_ST@images$slice1@coordinates[,c( 'row','col')]
 colnames(coords) <- c("x", "y")
 # Check coords
@@ -436,7 +430,7 @@ head(coords)
 
 
 #### "doublet" mode in RCTD
-```{r, eval=FALSE, class.source='klippy'}
+```R
 # Set up query with the RCTD function SpatialRNA
 query <- SpatialRNA(coords, counts_ST, colSums(counts_ST))
 # Multiple cores can be specified for faster performance
@@ -450,7 +444,7 @@ saveRDS(RCTD, file = RCTD_Path)
 ```
 
 Option 2: We can load the saved rds file.
-```{r,  class.source='klippy',fig.width=6, fig.height=3.5}
+```R
 RCTD <- readRDS(file = RCTD_Path )
 results_df = RCTD@results$results_df
 results_df$spot_id = rownames(results_df)
@@ -459,7 +453,7 @@ head(results_df)
 
 <img width="100%" alt="Screenshot 2024-06-19 at 5 19 15 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/0ced33b4-fe60-4288-9ae0-127a192a1be5">
 
-```{r,  class.source='klippy',fig.width=6, fig.height=3.5}
+```R
 DCIS_ST$spot_id = rownames(DCIS_ST@meta.data)
 DCIS_ST@meta.data = left_join(DCIS_ST@meta.data,results_df, by= 'spot_id' )
 rownames(DCIS_ST@meta.data) = DCIS_ST@meta.data$spot_id
@@ -478,7 +472,7 @@ Plot1
 
 <img width="50%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/ee7abee3-197b-4137-aa43-29a6e1ee1d21">
 
-```{r,  class.source='klippy',fig.width=6, fig.height=3.5}
+```R
 Plot1 <- SpatialDimPlot(DCIS_ST, group.by = "second_type", pt.size.factor = 1, crop = F, cols =  ST_colors)
 Plot1 
 ```
@@ -487,7 +481,7 @@ Plot1
 
 #### "full" mode in RCTD
 
-```{r, eval=FALSE, class.source='klippy'}
+```R
 # Set up a query with the RCTD function SpatialRNA, which is similar to the previous section.
 query <- SpatialRNA(coords, counts_ST, colSums(counts_ST))
 RCTD_full <- create.RCTD(query, reference, max_cores = 20)
@@ -498,7 +492,7 @@ saveRDS(RCTD_full, file = RCTD_full_Path )
 
 Option 2: We can load the saved rds file.
 
-```{r, class.source='klippy'}
+```R
 RCTD_full<- readRDS(file = RCTD_full_Path)
 #The results of RCTD full mode are stored in @results$weights. 
 # We next normalize the weights using normalize_weights so that they sum to one.
@@ -513,7 +507,7 @@ head(norm_weights)
 
 Add the output into the DCIS_ST object.
 
-```{r, class.source='klippy',fig.width=15, fig.height=5}
+```R
 DCIS_ST<- readRDS(file = Processed_DCIS_ST_Path)
 DCIS_ST@meta.data = left_join(DCIS_ST@meta.data,norm_weights, by= 'spot_id')
 rownames(DCIS_ST@meta.data) = DCIS_ST@meta.data$spot_id
@@ -541,7 +535,7 @@ Here’s an overview of the process and its utility:
 **Visualization and Analysis:** The transferred labels can be visualized and further analyzed.
 <br /> For more information about Seurat label transfer, visit the [Seurat label transfer](https://satijalab.org/seurat/reference/transferdata).
 
-```{r, message=FALSE, warning=FALSE, fig.width=10, fig.height=5, class.source='klippy'}
+```R
 
 # Remove the added metadata from RCTD
 DCIS_ST<- readRDS(file = Processed_DCIS_ST_Path)
@@ -568,7 +562,7 @@ The max row contains the highest prediction score for each cell across all cell 
 <br /> **Values:** Each value in the matrix is a probability or score indicating how likely it is that a particular cell belongs to a specific cell type.
 <br /> For example, in the cell AAACAAGTATCTCCCA-1, the probability of being Clone1 is 0.69521410, and this is the highest probability for this cell, as indicated by the max row.
 
-```{r, class.source='klippy'}
+```R
 # Check the updated object
 DCIS_ST@assays$predictions@data[,1:3]
 
@@ -576,7 +570,7 @@ DCIS_ST@assays$predictions@data[,1:3]
 <img width="45%" alt="Screenshot 2024-06-19 at 5 27 48 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/528bdacf-b02e-4a21-b980-f438147544b7">
 
 
-```{r,fig.width=15, fig.height=6, class.source='klippy'}
+```R
 # Visualize cancer cells spatially
 plot1 <- SpatialFeaturePlot(DCIS_ST, features = c("Clone1", "Clone2", "Clone3"), 
                          pt.size.factor = 1, ncol = 3, crop = FALSE)
@@ -584,7 +578,7 @@ plot1
 ```
 <img width="100%"  src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/7a10e875-776a-4713-a117-891c360c32f3">
 
-```{r, fig.width=15, fig.height=6, class.source='klippy'}
+```R
 ## Then we can visualize other cell types spatially.
 plot1 <- SpatialFeaturePlot(DCIS_ST, features = c("Fibroblast", "EndoVas"), 
                    pt.size.factor = 1, ncol = 2, crop = F)
@@ -604,7 +598,7 @@ Co-embedding is a technique commonly used in single-cell data analysis to integr
 **Step 2:** After co-embedding the two datasets, we can chart each single cell to the spatial positions by running the main function of CellTrek. Since this step takes quite a long time (\~35 mins) to run on a regular PC, you can just load the data which we have already run. **(Output for step 2 was saved as 'DCIS_celltrek.rds')**.
 
 
-```{r,eval=FALSE, class.source='klippy'}
+```R
 #step 1
 DCIS_traint <- CellTrek::traint(st_data=DCIS_ST, sc_data=DCIS_SC, 
                                 sc_assay='RNA', cell_names='cell_type'
@@ -616,7 +610,7 @@ DCIS_celltrek <- CellTrek::celltrek(st_sc_int=DCIS_traint, int_assay='traint', s
 ```
 
 
-```{r, warning=FALSE, message=FALSE, class.source='klippy'}
+```R
 # option 2: load outpot for step 1
 DCIS_traint <- readRDS(file = DCIS_traint_Path)
 # option 2: load outpot for step 2
@@ -624,7 +618,7 @@ DCIS_celltrek <- readRDS(DCIS_celltrek_Path)
 ```
 
 
-```{r, warning=FALSE, message=FALSE, fig.width=10, fig.height=4, class.source='klippy'}
+```R
 # Check the 
 p1 <- DimPlot(DCIS_traint, group.by = "type")
 p2 <- DimPlot(DCIS_traint, group.by = "cell_type", label = T)
@@ -636,7 +630,7 @@ p1|p2
 
 This function call will open a Shiny interface where you can interact with the data In the Shiny interface, set the following parameters: Color: cell_type Type: Categorical Shape: None Click 'Plot' to visualize the results.
 
-```{r,eval=FALSE ,class.source='klippy'}
+```R
 DCIS_celltrek$cell_type <- factor(DCIS_celltrek$cell_type, levels=sort(unique(DCIS_celltrek$cell_type)))
 CellTrek::celltrek_vis(DCIS_celltrek@meta.data %>% dplyr::select(coord_x, coord_y, cell_type:id_new),
                        DCIS_celltrek@images$slice1@image, 
@@ -653,7 +647,7 @@ Based on the CellTrek result, we can summarize the colocalization patterns betwe
 
 In this example, we use the **'DT'** (Delaunay Triangulation) method. You can experiment with other methods as described in the CellTrek documentation.
 
-```{r, eval=FALSE, class.source='klippy'}
+```R
 # Feel free to try different methods in `scoloc`
 # The `scoloc` function identifies colocalization patterns between different cell types based on their spatial distribution.
 DCIS_celltrek_coloc <- CellTrek::scoloc(DCIS_celltrek, col_cell='cell_type', use_method='DT') 
