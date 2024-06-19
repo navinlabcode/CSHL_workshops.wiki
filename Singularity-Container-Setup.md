@@ -286,21 +286,22 @@ Built off the rocker/rstudio docker file to have Rstudio support.
 Similar container to the first spatial transcriptomics one above, but with added files and downgraded seurat version for celltrek.
 
 Contains:
-* R 4.4
+* R 4.1.2
 * seuratv4
 * celltrek
 * hdf5r
-* arrow
 * ggplot2
 * patchwork
 * dplyr
-* remotes
-* Banksy
-* spacexr
 
 Files:
-* Allen Brainspan reference file. Location in container: /data/allen_scRNAseq_ref.Rds
-* Preprocessed Spatial data file. Location in container: /data/braindataset.Rds
+	* /volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/DCIS_SC.rds /data/DCIS_SC.rds
+	* /volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/DCIS_ST.rds /data/DCIS_ST.rds
+	* /volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/DCIS_traint.rds /data/DCIS_traint.rds 
+	* /volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/DCIS_celltrek.rds /data/DCIS_celltrek.rds
+	* /volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/Processed_DCIS_ST.rds /data/Processed_DCIS_ST.rds
+	* /volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/RCTD.rds /data/RCTD.rds
+	* /volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/RCTD_full.rds /data/RCTD_full.rds
 
 spatial2.def
 ```bash
