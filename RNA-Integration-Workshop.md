@@ -1,0 +1,416 @@
+## RNA Integration across data types
+
+We will be using datasets from 10X Genomics to illustrate data integration across platforms:
+https://www.nature.com/articles/s41592-021-01336-8
+
+### 10X Flex on Mouse Forebrain
+[More information available here.](https://www.10xgenomics.com/datasets/10k-mouse-forebrain-ffpe-tissue-dissociated-using-gentlemacs-dissociator-singleplex-sample-1-standard)
+
+```bash
+wget https://cf.10xgenomics.com/samples/cell-exp/7.1.0/10k_mouse_forebrain_scFFPE_singleplex_Multiplex/10k_mouse_forebrain_scFFPE_singleplex_Multiplex_count_raw_feature_bc_matrix.h5
+```
+
+### 10X 3' RNA on mouse nuclei
+[More information available here.](https://www.10xgenomics.com/datasets/5k-adult-mouse-brain-nuclei-isolated-with-chromium-nuclei-isolation-kit-3-1-standard)
+
+```bash
+wget https://cf.10xgenomics.com/samples/cell-exp/7.0.0/5k_mouse_brain_CNIK_3pv3/5k_mouse_brain_CNIK_3pv3_raw_feature_bc_matrix.h5
+```
+
+Run our singularity environment so we have all necessary libraries pre-installed.
+If this is the first time, it will first automatically download it from the web. (Takes about 10 min). Otherwise it will be cached and should open immediately.
+
+```bash
+sif="library://rmulqueen/cshl_course/scrna"
+
+singularity shell \
+--bind /volumes/USR2/Ryan/projects/cshl_workshops \
+$sif 
+
+```
+
+## The Goal
+
+Integration is a huge component of batch correction and large data set processing. The most common use-case is to make sure that two data sets are comparable and differences captured are not just from experimental artifacts. Many methods exist to this end, with differing strengths and weaknesses. [Luecken et al. 2022](https://www.nature.com/articles/s41592-021-01336-8) provided a great benchmarking and state of the field work that is well worth reading. 
+
+Integration is useful for:
+* Batch correction.
+* Cell type labelling using an existing labeled data set.
+* Combining different measured modalities (for instance, ATAC and RNA).
+
+The peril is that we want to correct data sets without snuffing out any of the true biological signals. Today we'll be testing out some of the integration methods listed in the Luecken et al. paper. 
+
+We're going to integrate two scRNA datasets that use different chemistry: FLEX and 3' RNA data on the mouse forebrain and whole brain, respectively. This is supplied by 10x Genomics as example data sets.
+
+## The Data
+Because the data is going to go through a similar preprocessing, we can write a function and use it twice. We'll walk through the processing again quickly, but this early section leans heavily on what you've already learned in the more general scRNA processing workshop.
+
+First we can download the files from the 10x website. Here we are using curl within R to download.
+
+Arguments are <file https>, <name you want to save as>, <download method [curl]>
+
+This data is compressed in h5 format, it can be read about here: https://www.10xgenomics.com/support/software/cell-ranger/latest/analysis/cr-outputs-h5-matrices
+
+```R
+#R
+library(Seurat) #for processing data
+library(plyr) #for formatting lists
+library(ggplot2) #for plotting
+set.seed(1234) #set a seed so we are all consistent
+
+system("mkdir -p plots") #this is a directory to store our output plots in
+system("mkdir -p data") #this is a directory to store our raw data in
+
+#flex dataset
+download.file(
+	"https://cf.10xgenomics.com/samples/cell-exp/7.1.0/10k_mouse_forebrain_scFFPE_singleplex_Multiplex/10k_mouse_forebrain_scFFPE_singleplex_Multiplex_count_raw_feature_bc_matrix.h5", 
+	"data/10k_mouse_forebrain_scFFPE_singleplex_Multiplex_count_raw_feature_bc_matrix.h5",
+	 method = "curl") 
+
+#3 prime (standard) dataset
+download.file(
+	"https://cf.10xgenomics.com/samples/cell-exp/7.0.0/5k_mouse_brain_CNIK_3pv3/5k_mouse_brain_CNIK_3pv3_raw_feature_bc_matrix.h5", 
+	"data/5k_mouse_brain_CNIK_3pv3_raw_feature_bc_matrix.h5", 
+	method = "curl") 
+
+```
+
+## Preprocessing
+
+This section goes line by line as a review of preprocessing data in Seurat, 
+but you can skip ahead to "Wrapping it all into a function to rerun the Flex data" if you feel comfortable with processing early stages.
+
+Now we will define our function using the basic Seurat preprocessing that we learned previously.
+You can also review an example from [Seurat's website here.](https://satijalab.org/seurat/articles/pbmc3k_tutorial)
+
+Lets go about building up our function before we wrap it all together.
+Ultimately we want our function to look like this:
+```
+preprocessing_data<-function(filename){
+```
+	* Object Creation
+		1. read in data
+		2. convert to seurat object
+	* Cell filtering
+		3. filter low quality cells
+	* Linear dimensionality reduction
+		4. normalize data to make it more normally distributed 
+		5. find informative (variable) features
+		6. scale by the sequencing effort
+		7. scale data so feature variance can be treated uniformly
+		8. perform PCA to capture patterns of gene expression
+		9. select informative number of components from PCA
+		10. group cells in PCA space by their distances
+		11. define distance cut offs to identify clusters
+	* Non-linear visualization
+		12. perform umap/tsne to visualize cells and clusters
+	* Identify cell types by marker genes
+		13. use known marker genes to label celltypes
+	* Return processed data
+```
+}
+```
+It looks like a lot, but each of these is about one line each, so the full function won't look much bigger!
+
+'filename', our dummy variable, will be the filename that we downloaded
+
+### Object Creation
+```R
+#R
+filename="5k_mouse_brain_CNIK_3pv3_raw_feature_bc_matrix.h5" #set up variable
+out_prefix="3prime"
+
+dat_matrix<-Read10X_h5(filename, use.names = TRUE, unique.features = TRUE) #read in data
+#if you call this, you will see the matrix, with features on the left and cells as columns. Most spots are empty "." in sparse format.
+dat_matrix[1:10,1:10] #will show you the first 10 columns and first 10 rows
+
+dat <- CreateSeuratObject(counts = dat_matrix,assay = "RNA",project=out_prefix) #convert to seurat object
+#if you call this, you will see a summary of our raw data, there are a LOT of samples (1315948) which we will now filter to just those that are proper cells
+#the structure of the seurat object can be seen with this call:
+str(dat)
+```
+
+### Cell filtering
+
+You may notice that in the creation of the seurat object the @meta.data slot included orig.ident, nCount_RNA, and nFeature_RNA, these last two are the counts of total counts [colSum(dat_matrix)] of the data matrix, and the count of unique features [colSum(dat_matrix>0)] for each cell.
+
+Lets get a sense of what this looks like currently
+
+```R
+summary(dat@meta.data$nFeature_RNA)
+```
+So most of our "cells" are actually empty! Before we filter those out.
+
+Lets require that cells have over 1,000 genes transcribed, but less than 10,000. This will filter out those empty GEMs and remove potential duplicates as well.
+```R
+dat <- subset(dat, subset = nFeature_RNA > 1000 & nFeature_RNA < 10000) #filter low quality cells
+dat
+
+#An object of class Seurat
+#32285 features across 5988 samples within 1 assay
+#Active assay: RNA (32285 features, 0 variable features)
+# 1 layer present: counts
+```
+Nice down to the expected ~5k cells! But we still have a lotta features and most of them aren't very informative for grouping cells.
+
+### Linear dimensionality reduction
+
+We want to whittle down those features to those with the most variance, because those will provide the highest signal-to-noise ratio in describing our data.
+
+```R
+dat <- NormalizeData(dat, normalization.method = "LogNormalize", scale.factor = 10000) #normalize data to make it more normally distributed 
+
+dat <- FindVariableFeatures(dat, selection.method = "vst", nfeatures = 2000) #find informative (variable) features
+
+VariableFeatures(dat) #lets take a look at the variable features
+
+dat <- ScaleData(dat, features = VariableFeatures(dat)) #scale by the sequencing effort
+# we could also provide this scaling to all genes rather than our top 2000 features, but since we are just using the 2000 for PCA, this will save us some time
+
+dat <- RunPCA(dat, features = VariableFeatures(object = dat))
+#this outputs a list of top loaded features per pca, both those which are positively and negatively correlated with each factor
+
+dat <- FindNeighbors(dat, dims = 1:10) #group cells in PCA space by their distances
+dat <- FindClusters(dat, resolution = 0.05) #define distance cut offs to identify clusters
+```
+
+### Non-linear visualization
+
+Now we can visualize our high dimensional data on a 2D plot to get a sense of clusters and cell types.
+We'll use the first 10 PCs for clustering.
+
+```R
+dat <- RunUMAP(dat, dims = 1:10) #perform umap/tsne to visualize cells and clusters
+plt<-DimPlot(dat,group.by="seurat_clusters")
+ggsave(plt,file=paste0("plots/",out_prefix,".umap.jpeg"))
+```
+
+### Identify cell types
+
+There are many resources these days to help with cell typing, particularly for 10x Genomics' more widely used RNA kit. For mouse brain purposes we can lean heavily on:
+
+* The Allen Brainspan Data https://celltypes.brain-map.org/rnaseq/mouse_ctx-hpf_10x
+* UCSC Cell Browser https://cells.ucsc.edu/?bp=brain~whole+brain&org=Mouse+(M.+musculus)
+
+For our purposes and since we are only working with few cells, lets stick to broader classifications from the Allen Brainspan data and try to keep it around 1-4 markers for broad cell types.
+
+```R
+#refine cell typing with marker genes
+#Here is a named list of marker genes per cell type
+brainspan_markers=list()
+brainspan_markers[["GABAergic"]]=c("Gad1","Gad2","Slc32a1") 
+brainspan_markers[["Glutamatergic"]]=c("Slc17a7","Lamp5","Rorb","Fezf2") 
+brainspan_markers[["Granule"]]=c("Zic1","Neurod1","Etv1")
+brainspan_markers[["Astrocytes"]]=c("Aqp4","Aldh1l1","Gfap")
+brainspan_markers[["OPC"]]=c("Pdgfra","Cspg4")
+brainspan_markers[["Oligodendrocyte"]]=c("Opalin","Prox1","Olig1","Mbp")
+brainspan_markers[["Microglia"]]=c("Fyb","C1qa","C1qc")
+brainspan_markers[["Endothelial"]]=c("Cldn5") 
+brainspan_markers 
+features<-llply(brainspan_markers, unlist) #lets put it into a grouped format for seurat plotting
+
+plt<-DotPlot(dat,features, 
+	dot.scale = 10,cluster.idents = TRUE) + 
+	RotatedAxis()
+ggsave(plt,file=paste0("plots/",out_prefix,".markers.dotplot.jpeg"),height=10,width=30,limitsize = FALSE)
+
+plt<-FeaturePlot(dat,features=unlist(features))
+ggsave(plt,file=paste0("plots/",out_prefix,".markers.featplot.jpeg"),height=30,width=30,limitsize = FALSE)
+
+```
+
+
+## Wrapping it all into a function to rerun the Flex data
+Lets set up our function with two arguments.
+
+* 'filename' is the name of the downloaded file (h5 format), just as we used to read in the h5 file
+* 'out_prefix' is the character string name we want to output the files as
+
+```R
+library(Seurat) #for processing data
+library(plyr) #for formatting lists
+library(ggplot2) #for plotting
+set.seed(1234) #set a seed so we are all consistent
+
+#load up a common set of markers
+brainspan_markers=list()
+brainspan_markers[["GABAergic"]]=c("Gad1","Gad2","Slc32a1") 
+brainspan_markers[["Glutamatergic"]]=c("Slc17a7","Lamp5","Rorb","Fezf2") 
+brainspan_markers[["Granule"]]=c("Zic1","Neurod1","Etv1")
+brainspan_markers[["Astrocytes"]]=c("Aqp4","Aldh1l1","Gfap")
+brainspan_markers[["OPC"]]=c("Pdgfra","Cspg4")
+brainspan_markers[["Oligodendrocyte"]]=c("Opalin","Prox1","Olig1","Mbp")
+brainspan_markers[["Microglia"]]=c("Fyb","C1qa","C1qc")
+brainspan_markers[["Endothelial"]]=c("Cldn5") 
+features<-llply(brainspan_markers, unlist) #lets put it into a grouped format for seurat plotting
+
+preprocessing<-function(dat,out_prefix){ 
+	dat <- subset(dat, subset = nFeature_RNA > 1000 & nFeature_RNA < 10000) #filter low quality cells
+	dat <- NormalizeData(dat, normalization.method = "LogNormalize", scale.factor = 10000) #normalize data to make it more normally distributed 
+	dat <- FindVariableFeatures(dat, selection.method = "vst", nfeatures = 2000) #find informative (variable) features
+	dat <- ScaleData(dat, features = VariableFeatures(dat)) #scale by the sequencing effort
+	dat <- RunPCA(dat, features = VariableFeatures(object = dat))
+	dat <- FindNeighbors(dat, dims = 1:10) #group cells in PCA space by their distances
+	dat <- FindClusters(dat, resolution = 0.05)  #define distance cut offs to identify clusters
+	dat <- RunUMAP(dat, dims = 1:10) #perform umap/tsne to visualize cells and clusters
+		plt<-DimPlot(dat,group.by="seurat_clusters")
+		ggsave(plt,file=paste0("plots/",out_prefix,".umap.jpeg"))
+		
+		plt<-DotPlot(dat,features, 
+			dot.scale = 10,cluster.idents = TRUE) + 
+			RotatedAxis()
+		ggsave(plt,file=paste0("plots/",out_prefix,".markers.dotplot.jpeg"),height=10,width=30,limitsize = FALSE)
+
+		plt<-FeaturePlot(dat,features=unlist(features))
+		ggsave(plt,file=paste0("plots/",out_prefix,".markers.featplot.jpeg"),height=30,width=30,limitsize = FALSE)
+	#the only new thing we need to add is to tell the function what to return, 
+	#in this instance we want the full seurat object
+	saveRDS(dat,paste(out_prefix,"seuratObj.rds",sep=".")) 
+	return(dat) 
+}
+
+#10x genomics standard chemistry
+	filename="data/5k_mouse_brain_CNIK_3pv3_raw_feature_bc_matrix.h5"
+	dat_std_matrix<-Read10X_h5(filename, use.names = TRUE, unique.features = TRUE) #read in data
+	dat_std <- CreateSeuratObject(counts = dat_std_matrix,assay = "RNA",project="std") #convert to seurat object
+	std<-preprocessing(dat=dat_std,out_prefix="std") #run preprocessing
+
+#10x genomics flex chemistry
+	filename="data/10k_mouse_forebrain_scFFPE_singleplex_Multiplex_count_raw_feature_bc_matrix.h5"
+	dat_flex_matrix<-Read10X_h5(filename, use.names = TRUE, unique.features = TRUE) #read in data
+	dat_flex <- CreateSeuratObject(counts = dat_flex_matrix,assay = "RNA",project="flex") #convert to seurat object
+	flex<-preprocessing(dat=dat_flex,out_prefix="flex") #run preprocessing
+```
+
+### Assign marker-based cell typing to act as our "ground truth"
+
+Looking at our marker plots, we can assign the rough cell typing for both std and flex objects. 
+Remember that cell type identification is an iterative process. Clusters can be more coarsely or granularly defined so it is always important to go back and check through steps.
+This will be useful in checking how good our different integration strategies perform.
+
+```R
+library(Seurat) #for preprocessing
+
+#std chemistry cell types using dotplot of marker genes
+std<-readRDS("std.seuratObj.rds")
+cluster_celltypes<-setNames(c(1,2,
+	6,5,0,4,
+	7,
+	3,
+	4),
+nm=c("gabaergic_neurons","gabaergic_neurons",
+	"glutamatergic_neurons","glutamatergic_neurons","glutamatergic_neurons","glutamatergic_neurons",
+	"microglia",
+	"oligodendrocyte",
+	"astrocyte"))
+
+match(std$seurat_clusters,cluster_celltypes)
+
+std$celltype<-names(cluster_celltypes)[match(std$seurat_clusters,cluster_celltypes)]
+saveRDS(std,"std.seuratObj.rds")
+
+
+#flex chemistry cell types using dotplot of marker genes
+flex<-readRDS("flex.seuratObj.rds")
+cluster_celltypes<-setNames(c(
+	1,
+	0,
+	5,
+	6,
+	7,
+	2,
+	3,
+	4),
+nm=c("gabaergic_neurons",
+	"glutamatergic_neurons",
+	"granule",
+	"microglia",
+	"opc",
+	"oligodendrocyte",
+	"astrocytes",
+	"endothelial"))
+match(flex$seurat_clusters,cluster_celltypes)
+
+flex$celltype<-names(cluster_celltypes)[match(flex$seurat_clusters,cluster_celltypes)]
+saveRDS(flex,"flex.seuratObj.rds")
+
+
+```
+
+# Now lets get to integrating!
+We can process the data with the same preprocessing function as above as long as we maintain the same R session (if not just copy and paste the function and the features list into the new session).
+
+Running the initial preprocessing will show the problem that we face, the data, despite having the same cell types, does not overlap due to the technical differences.
+
+## Plotting the merged data (prior to integration)
+```R
+library(Seurat) #for preprocessing
+library(ggplot2) #for plotting
+
+flex<-readRDS("flex.seuratObj.rds")
+out_prefix="unintegrated"
+merged_dat<-merge(std, y = flex, add.cell.ids = c("3prime", "flex"))
+merged_dat<-preprocessing(dat=merged_dat,out_prefix="unintegrated") #run preprocessing
+plt_unintegrated<-DimPlot(merged_dat,group.by=c("celltype","orig.ident"))
+ggsave(plt_unintegrated,file=paste0("plots/",out_prefix,".umap.jpeg"),width=10)
+
+```
+
+There are many integration methods available, each with their own strengths. 
+The study by Luecken et al. provides a comprehensive view of the field of integration for both RNA and ATAC data. 
+https://www.nature.com/articles/s41592-021-01336-8
+
+Further reading on best integration practices can be read here:
+https://www.sc-best-practices.org/cellular_structure/integration.html
+
+
+Because we are using merge, our data is split across layers by method (3prime/flex) in the seurat object. 
+We can than use Seurat's IntegrateLayers function with a couple of different methods to test how well the integration works.
+
+```R
+library(Seurat) #for preprocessing
+library(ggplot2) #for plotting
+library(SeuratWrappers)
+library(patchwork)
+merged_dat<-readRDS("unintegrated.seuratObj.rds")
+
+#our data is split into layers 
+merged_dat <- IntegrateLayers(
+  object = merged_dat, method = CCAIntegration,
+  orig = "pca", new.reduction = "integrated.cca",verbose=FALSE)
+
+merged_dat <- IntegrateLayers(
+  object = merged_dat, method = RPCAIntegration,
+  orig = "pca", new.reduction = "integrated.rpca",verbose=FALSE)
+
+merged_dat <- IntegrateLayers(
+  object = merged_dat, method = HarmonyIntegration, npcs=10,
+  new.reduction = "integrated.harmony",verbose=FALSE,
+  max.iter.harmony=30)
+
+merged_dat <- IntegrateLayers(
+  object = merged_dat, method = FastMNNIntegration,
+  orig.reduction = "pca", new.reduction = "integrated.mnn",verbose=FALSE)
+
+merged_dat <- IntegrateLayers(
+  object = merged_dat, method = scVIIntegration,
+  orig.reduction = "pca", new.reduction = "integrated.scvi",
+  conda_env = "/opt/miniconda3/envs/scvi-env", verbose = FALSE)
+
+plot_integrations<-function(integration_method){
+	merged_dat <- RunUMAP(merged_dat, dims = 1:10, 
+		reduction = integration_method,
+		reduction.name=paste0(integration_method,"_umap"))
+	plt <- DimPlot(merged_dat, group.by = c("celltype",'orig.ident'),reduction=paste0(integration_method,"_umap"),alpha=0.5)+ggtitle(paste0(integration_method,c("_clusters","_tech")))
+	return(plt)
+}
+
+plt_list<-lapply(c("integrated.cca","integrated.rpca","integrated.harmony","integrated.mnn"), plot_integrations)
+#also generate plot of unintegrated for comparison
+unintegrated_plot<-DimPlot(merged_dat, group.by = c("celltype",'orig.ident'),reduction="umap",alpha=0.5)+ggtitle(paste0("unintegrated",c("_clusters","_tech")))
+
+full_list<-c(list(unintegrated_plot),plt_list)
+
+ggsave(wrap_plots(full_list,ncol=1),file=paste0("plots/integrations.umap.jpeg"),width=10,height=25,limitsize = FALSE)
+
+```
