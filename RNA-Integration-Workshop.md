@@ -1,7 +1,31 @@
-## RNA Integration across data types
+# RNA Integration across data types
 
-We will be using datasets from 10X Genomics to illustrate data integration across platforms:
-https://www.nature.com/articles/s41592-021-01336-8
+## The Goal
+
+Integration is a huge component of batch correction and large data set processing. The most common use-case is to make sure that two data sets are comparable and differences captured are not just from experimental artifacts. Many methods exist to this end, with differing strengths and weaknesses. [Luecken et al. 2022](https://www.nature.com/articles/s41592-021-01336-8) provided a great benchmarking and state of the field work that is well worth reading. 
+
+Integration is useful for:
+* Batch correction.
+* Cell type labelling using an existing labeled data set.
+* Combining different measured modalities (for instance, ATAC and RNA).
+
+The peril is that we want to correct data sets without snuffing out any of the true biological signals. Today we'll be testing out some of the integration methods listed in the Luecken et al. paper. 
+
+We're going to integrate two scRNA datasets that use different chemistry: FLEX and 3' RNA data on the mouse forebrain and whole brain, respectively. This is supplied by 10x Genomics as example data sets.
+
+Run our singularity environment so we have all necessary libraries pre-installed.
+If this is the first time, it will first automatically download it from the web. (Takes about 10 min). Otherwise it will be cached and should open immediately.
+
+```bash
+sif="library://rmulqueen/cshl_course/scrna"
+
+singularity shell \
+--bind /volumes/USR2/Ryan/projects/cshl_workshops \
+$sif 
+
+```
+
+We will be using datasets from 10X Genomics to illustrate data integration across platforms.
 
 ### 10X Flex on Mouse Forebrain
 [More information available here.](https://www.10xgenomics.com/datasets/10k-mouse-forebrain-ffpe-tissue-dissociated-using-gentlemacs-dissociator-singleplex-sample-1-standard)
@@ -17,37 +41,12 @@ wget https://cf.10xgenomics.com/samples/cell-exp/7.1.0/10k_mouse_forebrain_scFFP
 wget https://cf.10xgenomics.com/samples/cell-exp/7.0.0/5k_mouse_brain_CNIK_3pv3/5k_mouse_brain_CNIK_3pv3_raw_feature_bc_matrix.h5
 ```
 
-Run our singularity environment so we have all necessary libraries pre-installed.
-If this is the first time, it will first automatically download it from the web. (Takes about 10 min). Otherwise it will be cached and should open immediately.
-
-```bash
-sif="library://rmulqueen/cshl_course/scrna"
-
-singularity shell \
---bind /volumes/USR2/Ryan/projects/cshl_workshops \
-$sif 
-
-```
-
-## The Goal
-
-Integration is a huge component of batch correction and large data set processing. The most common use-case is to make sure that two data sets are comparable and differences captured are not just from experimental artifacts. Many methods exist to this end, with differing strengths and weaknesses. [Luecken et al. 2022](https://www.nature.com/articles/s41592-021-01336-8) provided a great benchmarking and state of the field work that is well worth reading. 
-
-Integration is useful for:
-* Batch correction.
-* Cell type labelling using an existing labeled data set.
-* Combining different measured modalities (for instance, ATAC and RNA).
-
-The peril is that we want to correct data sets without snuffing out any of the true biological signals. Today we'll be testing out some of the integration methods listed in the Luecken et al. paper. 
-
-We're going to integrate two scRNA datasets that use different chemistry: FLEX and 3' RNA data on the mouse forebrain and whole brain, respectively. This is supplied by 10x Genomics as example data sets.
-
 ## The Data
 Because the data is going to go through a similar preprocessing, we can write a function and use it twice. We'll walk through the processing again quickly, but this early section leans heavily on what you've already learned in the more general scRNA processing workshop.
 
 First we can download the files from the 10x website. Here we are using curl within R to download.
 
-Arguments are <file https>, <name you want to save as>, <download method [curl]>
+Arguments are [file https], [name you want to save as], [download method [curl]]
 
 This data is compressed in h5 format, it can be read about here: https://www.10xgenomics.com/support/software/cell-ranger/latest/analysis/cr-outputs-h5-matrices
 
