@@ -43,7 +43,9 @@ The data for this part (DCIS data from 10X Visium and scRNA data from 10X 3' che
 **10X Visium** is a technology developed by 10x Genomics for spatial gene expression profiling. It allows researchers to measure gene expression across tissue sections while preserving the spatial context of the tissue architecture.
 
 <img src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/58bb91c3-fab3-4f30-adca-739e53ad7a4a" width="80%">
-<br> For more details about this method, you can refer to [Visium Spatial Gene Expression](https://www.10xgenomics.com/products/spatial-gene-expression).
+
+<br> For more details about this method, you can refer to [Visium Spatial Gene Expression.](https://www.10xgenomics.com/products/spatial-gene-expression)
+
 
 ### DCIS
 **Ductal Carcinoma In Situ (DCIS)**, also known as intraductal carcinoma or stage 0 breast cancer, is a non-invasive or pre-invasive breast cancer. This means that while the cells lining the ducts have transformed into cancer cells, they have not yet spread through the duct walls into the surrounding breast tissue. There is a gap in knowledge regarding how different cancer cells are spatially organized and how they interact with the tumor microenvironment (TME).
@@ -75,6 +77,7 @@ packageVersion("Seurat")
 
 ```R
 # Set Working Directory
+your_working_dir="."
 setwd(your_working_dir)
 ```
 
@@ -114,12 +117,15 @@ head(DCIS_ST@meta.data)
 
 
 <br />Three columns are shown in the metadata of the ST object.
-<br /> **orig.ident:** this often contains the sample identity if known, but will default to project as we had assigned it
-<br /> **nCount_Spatial:** number of UMIs per cell.
+* **orig.ident:** this often contains the sample identity if known, but will default to project as we had assigned it
+* **nCount_Spatial:** number of UMIs per cell.
 UMIs, or Unique Molecular Identifiers, are short sequences of random nucleotides that are used in sequencing experiments to label individual molecules. They help in reducing biases and errors during the amplification process by allowing for the identification and removal of duplicates. This ensures a more accurate quantification of the original molecules present in a sample.
-<br /> **nFeature_Spatial:** number of genes detected per cell.
-<br />*We need to calculate some additional metrics for quality control (QC) checks.* <br />**number of genes detected per UMI:** this metric with give us an idea of the complexity of our dataset (more genes detected per UMI, more complex our data).
-<br />**mitochondrial ratio:** this metric will give us a percentage of cell reads originating from the mitochondrial genes.
+* **nFeature_Spatial:** number of genes detected per cell.
+
+<br />*We need to calculate some additional metrics for quality control (QC) checks.* <br />
+
+* **number of genes detected per UMI:** this metric with give us an idea of the complexity of our dataset (more genes detected per UMI, more complex our data).
+* **mitochondrial ratio:** this metric will give us a percentage of cell reads originating from the mitochondrial genes.
 
 ```R
 # Add number of genes per UMI for each cell to metadata
@@ -217,10 +223,10 @@ head(DCIS_ST@images$slice1@coordinates)
 <img width="41%" alt="Screenshot 2024-06-19 at 4 26 38 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/e4900671-32c4-40ce-a970-d22ebf1e97bc">
 
 Each spot on the Visium slide captures mRNA from the tissue section, and these spots are organized in a grid with row and column indices. 
-<br /> **row**: The row index of the spot within the array.
-<br /> **col**: The column index of the spot within the array.
-<br /> **imagerow**: The row coordinate of the spot in the image space.
-<br /> **imagecol**: The column coordinate of the spot in the image space.
+*  **row**: The row index of the spot within the array.
+*  **col**: The column index of the spot within the array.
+*  **imagerow**: The row coordinate of the spot in the image space.
+*  **imagecol**: The column coordinate of the spot in the image space.
 
 
 ```R
@@ -406,19 +412,21 @@ For spatial data analysis, understanding the spatial distribution of cells is cr
 
 #### Why Deconvolution is Important
 **Heterogeneity:** Spatial spots often capture mixed populations of cells, and deconvolution helps to disentangle this heterogeneity.
-<br /> **Cell Type Identification:** It allows researchers to identify which cell types are present in each spot and their relative proportions.
-<br /> **Biological Insights:** By understanding the spatial distribution of cell types, researchers can gain insights into tissue organization, microenvironments, and cellular interactions.
+* **Cell Type Identification:** It allows researchers to identify which cell types are present in each spot and their relative proportions.
+* **Biological Insights:** By understanding the spatial distribution of cell types, researchers can gain insights into tissue organization, microenvironments, and cellular interactions.
 
 #### Key Steps in Deconvolution
 
 **Reference Profile Generation:** Create or obtain single-cell RNA-seq (scRNA-seq) reference profiles that represent the pure expression profiles of different cell types.
-<br /> **Spot Profile Analysis:** Analyze the gene expression profiles of each spatial spot in the ST dataset.
-<br /> **Computational Deconvolution:** Use algorithms to infer the proportions of different cell types in each spot based on the reference profiles and the spot profiles.
+* **Spot Profile Analysis:** Analyze the gene expression profiles of each spatial spot in the ST dataset.
+* **Computational Deconvolution:** Use algorithms to infer the proportions of different cell types in each spot based on the reference profiles and the spot profiles.
 
 #### Methods for Deconvolution
 Several computational methods and tools are available for deconvolution of ST data. 
 In the following tutorial, we will use RCTD (Robust Cell Type Decomposition).
-<br /> For more information about this method, visit the [RCTD](https://www.nature.com/articles/s41587-021-00830-w).
+
+* For more information about this method, visit the [RCTD](https://www.nature.com/articles/s41587-021-00830-w).
+
 This are other methods for Deconvolution:[SPOTlight](https://github.com/MarcElosua/SPOTlight); [SpatialDDLS](https://github.com/diegommcc/SpatialDDLS?tab=readme-ov-file#spatialddls-); [cell2location](https://github.com/BayraktarLab/cell2location).
 
 ### Data preparation
@@ -564,15 +572,19 @@ SpatialFeaturePlot(DCIS_ST,
 <img width="96%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/9f346a20-ff03-47b4-ad8e-c7482078ec1f">
 
 ## Seurat label transfer
+
 Seurat's label transfer is a powerful method for integrating and annotating single-cell datasets. This technique enables the transfer of cell type labels from a well-annotated reference dataset to a new query dataset, facilitating accurate identification and characterization of cell types in the query dataset.
 
 **Here’s an overview of the process and its utility:**
 
-**Reference Dataset Preparation:** A reference dataset with known cell type labels is prepared. This dataset should be well-annotated and contain diverse cell types relevant to the query dataset.
-**Identification of Anchors:** The FindTransferAnchors function in Seurat identifies pairs of cells between the reference and query datasets that are similar to each other. These pairs are referred to as "anchors."
+* **Reference Dataset Preparation:** A reference dataset with known cell type labels is prepared. This dataset should be well-annotated and contain diverse cell types relevant to the query dataset.
+
+* **Identification of Anchors:** The FindTransferAnchors function in Seurat identifies pairs of cells between the reference and query datasets that are similar to each other. These pairs are referred to as "anchors."
+
 <br /> This step uses canonical correlation analysis (CCA) or mutual nearest neighbors (MNN) to align the datasets and find the best matches.
-**Transfer of Labels:** The TransferData function uses these anchors to project the cell type labels from the reference dataset onto the query dataset. The function computes a score for each cell in the query dataset, indicating the likelihood of it belonging to each cell type in the reference dataset.
-**Visualization and Analysis:** The transferred labels can be visualized and further analyzed.
+* **Transfer of Labels:** The TransferData function uses these anchors to project the cell type labels from the reference dataset onto the query dataset. The function computes a score for each cell in the query dataset, indicating the likelihood of it belonging to each cell type in the reference dataset.
+
+* **Visualization and Analysis:** The transferred labels can be visualized and further analyzed.
 <br /> For more information about Seurat label transfer, visit the [Seurat label transfer](https://satijalab.org/seurat/reference/transferdata).
 
 ```R
