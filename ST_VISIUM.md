@@ -656,7 +656,7 @@ Co-embedding is a technique commonly used in single-cell data analysis to integr
 ```R
 # Step 1
 DCIS_traint <- CellTrek::traint(st_data=DCIS_ST, sc_data=DCIS_SC, 
-                                sc_assay='RNA', cell_names='cell_type'
+                                sc_assay='RNA', cell_names='cell_type')
 saveRDS(DCIS_traint, file = DCIS_traint_Path)
 
 # Step 2
