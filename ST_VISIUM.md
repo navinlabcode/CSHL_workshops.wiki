@@ -558,7 +558,7 @@ Add the output into the DCIS_ST object.
 DCIS_ST@meta.data = left_join(DCIS_ST@meta.data,norm_weights, by= 'spot_id')
 rownames(DCIS_ST@meta.data) = DCIS_ST@meta.data$spot_id
 # Save intermediate file for future use.
-saveRDS(RCTD, file = Processed_DCIS_ST_Path)
+saveRDS(DCIS_ST, file = Processed_DCIS_ST_Path)
 # Visualize the result from RCTD full mode
 SpatialFeaturePlot(DCIS_ST, 
                    features = c("Clone1",
