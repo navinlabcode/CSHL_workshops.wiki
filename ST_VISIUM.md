@@ -25,15 +25,17 @@ The data for this part (DCIS data from 10X Visium and scRNA data from 10X 3' che
    - Dimensionality reduction and Clustering
    - Find marker genes
    - Visualization
-4. **Check scRNA-seq object**
-   - Annotation
-5. **RCTD Deconvolution**
-   - "doublet" mode
-   - "full" mode
-6. **Seurat Label Transfer**
-7. **CellTrek Analysis**
+4. **Deconvolution**
+   - Introduction
+   - Data preparation
+   - "doublet" mode in RCTD
+   - "full" mode in RCTD
+5. **Seurat Label Transfer**
+6. **CellTrek Analysis**
    - Single cell projection
+   - Visualize celltrek results
    - Spatial proximity analysis
+   - Visualize scoloc_vis results
 
 ## Background
 
@@ -47,7 +49,8 @@ The data for this part (DCIS data from 10X Visium and scRNA data from 10X 3' che
 **Ductal Carcinoma In Situ (DCIS)**, also known as intraductal carcinoma or stage 0 breast cancer, is a non-invasive or pre-invasive breast cancer. This means that while the cells lining the ducts have transformed into cancer cells, they have not yet spread through the duct walls into the surrounding breast tissue. There is a gap in knowledge regarding how different cancer cells are spatially organized and how they interact with the tumor microenvironment (TME).
 
 <img src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/5e7f5c53-66cf-48ea-9203-c16867e65b39" width="40%">
-<br> For more details about DCIS, you can refer to [DCIS](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/dcis).
+
+<br> For more information, you can refer to this [DCIS](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/dcis).
 
 
 
@@ -115,8 +118,7 @@ head(DCIS_ST@meta.data)
 <br /> **nCount_Spatial:** number of UMIs per cell.
 UMIs, or Unique Molecular Identifiers, are short sequences of random nucleotides that are used in sequencing experiments to label individual molecules. They help in reducing biases and errors during the amplification process by allowing for the identification and removal of duplicates. This ensures a more accurate quantification of the original molecules present in a sample.
 <br /> **nFeature_Spatial:** number of genes detected per cell.
-
-<br />We need to calculate some additional metrics for quality control (QC) checks. <br />**number of genes detected per UMI:** this metric with give us an idea of the complexity of our dataset (more genes detected per UMI, more complex our data).
+<br />*We need to calculate some additional metrics for quality control (QC) checks.* <br />**number of genes detected per UMI:** this metric with give us an idea of the complexity of our dataset (more genes detected per UMI, more complex our data).
 <br />**mitochondrial ratio:** this metric will give us a percentage of cell reads originating from the mitochondrial genes.
 
 ```R
@@ -207,17 +209,18 @@ DCIS_ST
 
 ## Data Processing and Visualization
 ### Spatial Coordinates
-Each spot on the Visium slide captures mRNA from the tissue section, and these spots are organized in a grid with row and column indices. 
-**row**: The row index of the spot within the array.
-<br /> **col**: The column index of the spot within the array.
-<br /> **imagerow**: The row coordinate of the spot in the image space.
-<br /> **imagecol**: The column coordinate of the spot in the image space.
 
 ```R
 # Check the X y information in the ST object
 head(DCIS_ST@images$slice1@coordinates)
 ```
 <img width="41%" alt="Screenshot 2024-06-19 at 4 26 38 PM" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/e4900671-32c4-40ce-a970-d22ebf1e97bc">
+
+Each spot on the Visium slide captures mRNA from the tissue section, and these spots are organized in a grid with row and column indices. 
+<br /> **row**: The row index of the spot within the array.
+<br /> **col**: The column index of the spot within the array.
+<br /> **imagerow**: The row coordinate of the spot in the image space.
+<br /> **imagecol**: The column coordinate of the spot in the image space.
 
 
 ```R
@@ -250,9 +253,8 @@ SpatialFeaturePlot(DCIS_ST, features = NULL, pt.size.factor = 0, crop = F)+ NoLe
 <img width="35%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/52e1908a-764d-429c-b4be-9dc82ea3df85">
 
 ### Spatially Visualize nFeature_Spatial & nCount_Spatial
-The nFeature_Spatial and nCount_Spatial metrics are influenced by the cell density across the tissue. We can compare these parameters with the HE image above. 
-**nFeature_Spatial**: The number of unique genes detected per spot.
-<br /> **nCount_Spatial**: The total number of unique molecular identifiers (UMIs) detected per spot.
+The **nFeature_Spatial** and **nCount_Spatial** metrics are influenced by the cell density across the tissue. <br>We can compare these parameters with the **H&E image** above. 
+
 
 ```R
 # Visualize nCount_Spatial and nFeature_Spatial
@@ -267,8 +269,6 @@ SpatialFeaturePlot(DCIS_ST,
 
 ## Dimensionality reduction and Clustering
 
-The Elbow Plot helps to visualize the standard deviation of each principal component (PC). The 'elbow' point (where the curve bends) indicates the number of PCs that capture the most variation in the data. Based on the Elbow Plot, we choose the number of PCs to use for downstream analysis. In this case, we use the first 10 PCs.
-
 ```R
 # Normalization and runPCA
 DCIS_ST <- NormalizeData(DCIS_ST, assay='Spatial') %>% 
@@ -281,6 +281,8 @@ DCIS_ST <- RunPCA(DCIS_ST, features=VariableFeatures(DCIS_ST),
 ElbowPlot(DCIS_ST, ndims = 50) 
 ```
 <img width="41%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/c20ea4e9-f2be-45df-87f6-bc00d0710546">
+
+The Elbow Plot helps to visualize the standard deviation of each principal component (PC). The 'elbow' point (where the curve bends) indicates the number of PCs that capture the most variation in the data. Based on the Elbow Plot, we choose the number of PCs to use for downstream analysis. In this case, we use the first 10 PCs.
 
 ```R
 # RunUMAP
@@ -366,7 +368,7 @@ plot1|plot2
 
 
 #### Visualize nCount_Spatial and nFeature_Spatial in each cluster
-Generally speaking, immune cells tend to have lower nCount and nFeature values compared to other cell types. This is because immune cells, such as T cells and B cells, often have fewer detected transcripts and genes. In contrast, cancer cells usually have higher nCount and nFeature values, reflecting their increased transcriptional activity.
+
 ```R
 plot1 <- VlnPlot(DCIS_ST, 
                  features = c("nCount_Spatial", "nFeature_Spatial"),
@@ -377,6 +379,7 @@ plot1
 
 <img width="50%"  src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/f6a9d760-85de-4aec-8372-8781c7d67ff3">
 
+Generally speaking, immune cells tend to have lower nCount and nFeature values compared to other cell types. This is because immune cells, such as T cells and B cells, often have fewer detected transcripts and genes. In contrast, cancer cells usually have higher nCount and nFeature values, reflecting their increased transcriptional activity.
 
 ## Check scRNA-seq object
 ### Annotation
@@ -416,7 +419,7 @@ For spatial data analysis, understanding the spatial distribution of cells is cr
 Several computational methods and tools are available for deconvolution of ST data. 
 In the following tutorial, we will use RCTD (Robust Cell Type Decomposition).
 <br /> For more information about this method, visit the [RCTD](https://www.nature.com/articles/s41587-021-00830-w).
-This are other methods for Deconvolution:[SPOTlight](https://github.com/MarcElosua/SPOTlight). [SpatialDDLS](https://github.com/diegommcc/SpatialDDLS?tab=readme-ov-file#spatialddls-). [cell2location](https://github.com/BayraktarLab/cell2location).
+This are other methods for Deconvolution:[SPOTlight](https://github.com/MarcElosua/SPOTlight); [SpatialDDLS](https://github.com/diegommcc/SpatialDDLS?tab=readme-ov-file#spatialddls-); [cell2location](https://github.com/BayraktarLab/cell2location).
 
 ### Data preparation
 ```R
