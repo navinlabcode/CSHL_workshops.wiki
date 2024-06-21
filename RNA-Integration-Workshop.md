@@ -436,4 +436,4 @@ ggsave(wrap_plots(full_list,ncol=1),file=paste0("plots/integrations.umap.jpeg"),
 ```
 Lets see how they did with the default settings!
 
-![integrations umap](https://github.com/navinlabcode/CSHL_workshops/assets/11904770/ed1020fa-94e1-4903-91ac-a7c1d39307ed)
+![integrations umap](https://github.com/navinlabcode/CSHL_workshops/assets/11904770/64cc41bf-df97-43ae-a071-3dbc30a9d036)
