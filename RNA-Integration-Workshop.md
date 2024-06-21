@@ -375,7 +375,7 @@ plt_unintegrated<-DimPlot(merged_dat,group.by=c("celltype","orig.ident"))
 ggsave(plt_unintegrated,file=paste0("plots/",out_prefix,".umap.jpeg"),width=10)
 
 ```
-![unintegrated umap](https://github.com/navinlabcode/CSHL_workshops/assets/11904770/5254e297-3705-4ae6-90af-76d2697f243f)
+![unintegrated umap](https://github.com/navinlabcode/CSHL_workshops/assets/11904770/4bd64ad4-4bf3-465e-a18c-5f148ce3e343)
 
 >[!CAUTION]
 >Gross, dude. Those chemistries don't overlap at all, even though the sample and cell types are similar!
