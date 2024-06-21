@@ -437,3 +437,32 @@ ggsave(wrap_plots(full_list,ncol=1),file=paste0("plots/integrations.umap.jpeg"),
 Lets see how they did with the default settings!
 
 ![integrations umap](https://github.com/navinlabcode/CSHL_workshops/assets/11904770/64cc41bf-df97-43ae-a071-3dbc30a9d036)
+
+>[!NOTE]
+> Observe how some integration methods perform better than others. Remember we want a balance of conserving the biological information, while decreasing the technical artifacts. Not all clusters are expected to fully integrate, since one data set is from the cortex while the other is from the whole brain.
+
+I think the CCA method looks decent. Lets proceed with that one.
+
+## Cell Type Label Transfer
+
+Another benefit of data integration is the ability to cell type unknown cells in a more holistic method than just a dozen marker genes.
+
+Lets see how it performs by wiping our labels off the FLEX data set and using our integration to relabel them.
+
+```R
+std<-readRDS("std.seuratObj.rds")
+flex<-readRDS("flex.seuratObj.rds")
+
+flex$celltype_markerbased<-flex$celltype #back up our marker based method
+
+#build up our anchors across data sets
+anchors <- FindTransferAnchors(reference = std, query = flex, 
+	dims = 1:10, reference.reduction = "pca")
+flex_predictions <- TransferData(anchorset = anchors, refdata = std$celltype, dims = 1:10)
+flex <- AddMetaData(flex, metadata = flex_predictions)
+
+plt <- DimPlot(flex, group.by = c("celltype_markerbased",'predicted.id'),alpha=0.5)+ggtitle(c("Marker-Based","Anchor-Predictions"))
+ggsave(plt,file=paste0("plots/flex_celltype_predictions.umap.jpeg"),width=10)
+```
+
+![flex_celltype_predictions umap](https://github.com/navinlabcode/CSHL_workshops/assets/11904770/4ed75e45-05ea-430c-b27f-ae58210d8ca6)
