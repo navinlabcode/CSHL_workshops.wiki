@@ -1,3 +1,6 @@
+<details>
+  <summary>AWS Setup</summary>
+  
 # You'll need a docker login and a AWS login.
 
 Follow this to make a EC2 instance.
@@ -46,7 +49,8 @@ sudo apt-get install -y \
    uidmap \
    wget \
    zlib1g-dev \
-   make
+   make \
+   cmake
 
 sudo apt-get install -y \
     gh
@@ -84,8 +88,14 @@ sudo chmod 666 /var/run/docker.sock
 
 ```
 
+</details>
+
 
 # Detailed singularity file creations.
+
+Plan is to build singularity files on AWS server to get around MDA block of conda and conda-forge. 
+Then bootstrap off that image to include the relevant data files once its on GEO.
+I ended up using 
 
 ## Single cell RNA
 Built off the rocker/rstudio docker file to have Rstudio support.
@@ -100,12 +110,14 @@ Contains:
 * fastMNN
 * LIGER
 
-based on https://github.com/davetang/learning_singularity/blob/main/rstudio/Singularity.def
+<details>
+  <summary>scrna.def</summary>
+
 
 scrna.def
 ```bash
 Bootstrap: docker
-From: rocker/rstudio:latest
+From: ubuntu:latest
 
 %environment
     # set up all essential environment variables
@@ -114,7 +126,6 @@ From: rocker/rstudio:latest
     export PYTHONPATH=/opt/miniconda3/lib/python3.9/:$PYTHONPATH
 
 %post
- 
     # update and install essential dependencies
     #apt-get -y update
     apt-get update && apt-get install -y automake \
@@ -127,17 +138,17 @@ From: rocker/rstudio:latest
     zlib1g-dev \
     parallel \
     libhdf5-dev \
-    libfl-dev
+    libfl-dev \
+    cmake \
+    libopenblas-dev
 
     # download, install, and update miniconda3
-    wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
-    bash Miniconda3-latest-Linux-x86_64.sh -b -f -p /opt/miniconda3/
-    rm Miniconda3-latest-Linux-x86_64.sh
+    wget -O Miniconda3.sh https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
+    bash Miniconda3.sh -b -f -p /opt/miniconda3/
+    rm Miniconda3.sh
 
-    # activate conda
+    # install dependencies via conda
     export PATH="/opt/miniconda3/bin:$PATH"
-
-    #build full conda environment for sif
     conda install -y -c conda-forge mamba 
     conda config --add channels bioconda
     conda config --add channels conda-forge
@@ -185,16 +196,35 @@ From: rocker/rstudio:latest
     mamba install -y -f bioconda::bioconductor-biovizbase 
     mamba install -y -f bioconda::bioconductor-singler 
     mamba install -y -f bioconda::bioconductor-batchelor
+    mamba install -y -f bioconda::bioconductor-rccparmadillo
+    mamba install -y -f bioconda::bioconductor-batchelor
 
     #Funner stuff!
     R --slave -e 'install.packages("rliger", repos="http://cran.us.r-project.org")' #
-    R --slave -e 'devtools::install_github("welch-lab/RcppPlanc")'
-    R --slave -e 'devtools::install_github("navinlabcode/copykat")'
     R --slave -e 'install.packages("Seurat", repos="http://cran.us.r-project.org")' #
     R --slave -e 'install.packages("harmony", repos="http://cran.us.r-project.org")'
     R --slave -e 'install.packages("R.utils", repos="http://cran.us.r-project.org")'
-    R --slave -e 'remotes::install_github("satijalab/seurat-wrappers")'
 
+    #liger stuff
+    #mamba install -y -f conda-forge::r-rcpparmadillo
+    #mamba install -y -f conda-forge::r-rcpp
+    #R --slave -e 'devtools::install_github("welch-lab/RcppPlanc")'
+    #wget -O rcppplac.zip https://github.com/welch-lab/RcppPlanc/archive/refs/heads/master.zip
+    #R --slave -e 'devtools::install_local("rcppplac.zip", repos = NULL)' 
+
+    #copykat
+    #R --slave -e 'devtools::install_github("navinlabcode/copykat")'
+    mamba install -y -f conda-forge::r-mcmcpack
+    mamba install -y -f conda-forge::r-mixtools
+    R --slave -e 'install.packages("dlm", repos="http://cran.us.r-project.org")'
+    wget -O copykat.zip https://github.com/navinlabcode/copykat/archive/refs/heads/master.zip
+    R --slave -e 'devtools::install_local("copykat.zip", repos = NULL)' 
+
+    #seurat wrappers
+    #R --slave -e 'remotes::install_github("satijalab/seurat-wrappers")'
+    wget -O seuratwrappers.zip https://github.com/satijalab/seurat-wrappers/archive/refs/heads/master.zip
+    R --slave -e 'devtools::install_local("seuratwrappers.zip", repos = NULL)' 
+    
     #install scvi-tools for integration
     conda create -n scvi-env \
     python=3.9 \
@@ -214,19 +244,40 @@ From: rocker/rstudio:latest
 
 ```
 
-To build the container and push to public repo:
+</details>
 
 ```bash
-sudo singularity build scrna.sif scrna.def
-
-singularity key newpair #run once, generate key pair for signing sifs
-#passphrase is cshl
-singularity sign scrna.sif
-
-singularity push scrna.sif library://rmulqueen/cshl_course/scrna:latest #push
-singularity singularity pull --name cshl_scrna.sif library://rmulqueen/cshl_course/scrna #test pull
+sudo singularity build --sandbox scrna/ docker://ubuntu:latest
+sudo singularity shell --writable scrna/
 ```
 
+To build the container and push to public repo:
+
+<details>
+  <summary>scrna_addfiles.def</summary>
+
+scrna_addfiles.def
+```bash
+Bootstrap: localimage
+From: scrna.sif
+
+%environment
+    # set up all essential environment variables
+    export LC_ALL=C
+    export PATH=/opt/miniconda3/bin:$PATH
+    export PYTHONPATH=/opt/miniconda3/lib/python3.9/:$PYTHONPATH
+
+%files
+    /volumes/USR1/yiyun/Project/CSHL_workshop/input/ /input
+
+```
+
+</details>
+
+```bash
+singularity build --fakeroot scrna2.sif scrna_addfiles.def
+sudo singularity build scrna.sif scrna.def
+```
 
 ## Spatial transcriptomics
 
@@ -250,10 +301,25 @@ Files:
 * Allen Brainspan reference file. Location in container: /data/allen_scRNAseq_ref.Rds
 * Preprocessed Spatial data file. Location in container: /data/braindataset.Rds
 
-spatial.def
+Building as sandbox due to github pull issues
+```bash
+sudo singularity build --sandbox spatial/ docker://ubuntu:latest
+sudo singularity shell --writable spatial/
+
+```
+
+<details>
+  <summary>spatial.def</summary>
+
 ```bash
 Bootstrap: docker
-From: rocker/rstudio:latest
+From: ubuntu:latest
+
+%environment
+    # set up all essential environment variables
+    export LC_ALL=C
+    export PATH=/opt/miniconda3/bin:$PATH
+    export PYTHONPATH=/opt/miniconda3/lib/python3.9/:$PYTHONPATH
 
 #%files
     #/volumes/USR2/Aatish/Projects/Curiodata/allen_scRNAseq_ref.Rds /data/allen_scRNAseq_ref.Rds
@@ -275,9 +341,9 @@ From: rocker/rstudio:latest
     curl
 
     # download, install, and update miniconda3
-    wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
-    bash Miniconda3-latest-Linux-x86_64.sh -b -f -p /opt/miniconda3/
-    rm Miniconda3-latest-Linux-x86_64.sh
+    wget -O Miniconda3.sh https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
+    bash Miniconda3.sh -b -f -p /opt/miniconda3/
+    rm Miniconda3.sh
 
     # install dependencies via conda
     export PATH="/opt/miniconda3/bin:$PATH"
@@ -303,25 +369,237 @@ From: rocker/rstudio:latest
     R --slave -e 'install.packages("RColorBrewer", repos="http://cran.us.r-project.org")' #
     mamba install -y -f conda-forge::r-hdf5r #
     mamba install -y -f conda-forge::r-arrow #
+
     #Funner stuff!
     R --slave -e 'install.packages("Seurat", repos="http://cran.us.r-project.org")' #
     R --slave -e 'install.packages("SeuratObject", repos="http://cran.us.r-project.org")' #
     R --slave -e 'install.packages("harmony", repos="http://cran.us.r-project.org")'
     R --slave -e 'install.packages("R.utils", repos="http://cran.us.r-project.org")'
-    R --slave -e 'remotes::install_github("satijalab/seurat-wrappers")'
-    R --slave -e 'remotes::install_github("prabhakarlab/Banksy",ref="devel")'
-    R --slave -e 'devtools::install_github("dmcable/spacexr", build_vignettes = FALSE)'
 
+    #SeuratWrappers Install
+    mamba install -y -f conda-forge::r-rsvd #
+    #R --slave -e 'remotes::install_github("satijalab/seurat-wrappers")'
+    wget -O seuratwrappers.zip https://github.com/satijalab/seurat-wrappers/archive/refs/heads/master.zip
+    R --slave -e 'devtools::install_local("seuratwrappers.zip", repos = NULL)' 
+
+    #Banksy install
+    mamba install -y -f conda-forge::r-dbscan #
+    mamba install -y -f conda-forge::r-leidenAlg #
+    mamba install -y -f conda-forge::r-mclust #
+    mamba install -y -f bioconda::bioconductor-complexheatmap 
+    mamba install -y -f conda-forge::r-ggalluvial #
+    mamba install -y -f conda-forge::r-pals #
+    mamba install -y -f bioconductor-summarizedexperiment #
+    mamba install -y -f conda-forge::r-doparallel #
+    R --slave -e 'install.packages("RcppHungarian", repos="http://cran.us.r-project.org")'
+    #R --slave -e 'remotes::install_github("prabhakarlab/Banksy",ref="devel")'
+    wget -O Banksy.tar.gz https://github.com/prabhakarlab/Banksy/archive/refs/tags/v0.1.6.tar.gz
+    R --slave -e 'install.packages("Banksy.tar.gz", repos = NULL)' 
+
+    #Spacexr install
+    #R --slave -e 'devtools::install_github("dmcable/spacexr", build_vignettes = FALSE)'
+    wget -O spacexr.zip https://github.com/dmcable/spacexr/archive/refs/heads/master.zip
+    R --slave -e 'install.packages(c("quadprog","fields","CompQuadForm","locfdr","metafor"), repos="http://cran.us.r-project.org")'
+    mamba install -y -f conda-forge::r-rfast #
+    R --slave -e 'devtools::install_local("spacexr.zip", repos = NULL)' 
 
 %labels
     Author Ryan Mulqueen
     Version v0.1
     MyLabel SpatialTranscriptomics
 ```
+
+</details>
+
+
+
 ```bash
+sudo singularity build spatial.sif spatial/
 sudo singularity build spatial.sif spatial.def
 ```
 
+<details>
+  <summary>spatial_addfiles.def</summary>
+
+```bash
+Bootstrap: localimage
+From: spatial.sif
+
+%environment
+    # set up all essential environment variables
+    export LC_ALL=C
+    export PATH=/opt/miniconda3/bin:$PATH
+    export PYTHONPATH=/opt/miniconda3/lib/python3.9/:$PYTHONPATH
+
+%files
+    /volumes/USR2/Aatish/Projects/Curiodata/allen_scRNAseq_ref.Rds /data/allen_scRNAseq_ref.Rds
+    /volumes/USR2/Aatish/Projects/Curiodata/PingBraindatasetsketcheddownsampledwithBANKSYandRCTD.rds /data/braindataset.Rds
+
+```
+
+</details>
+
+```bash
+singularity build --fakeroot spatial.sif spatial_geofiles.def
+```
+
+
+## Spatial transcriptomics celltrek
+
+Built off the rocker/rstudio docker file to have Rstudio support.
+Build on AWS and then add files on geo. This is because MDA blocked conda...
+
+Contains:
+library(hdf5r)
+library(Seurat)
+library(dplyr)
+library(RColorBrewer)
+library(paletteer)
+library(CellTrek)
+library(ggplot2)
+library(spacexr)
+
+Files: 
+#rds files
+
+Building as sandbox due to github pull issues, 
+    then containerizing with env variables. 
+    then moving to geo to add files.
+
+
+```bash
+sudo singularity build --sandbox spatial_celltrek/ docker://ubuntu:latest
+sudo singularity shell --writable spatial_celltrek/
+
+```
+
+<details>
+  <summary>spatial_celltrek.def</summary>
+
+spatial.def
+```bash
+Bootstrap: docker
+From: ubuntu:latest
+
+%environment
+    # set up all essential environment variables
+    export LC_ALL=C
+    export PATH=/opt/miniconda3/bin:$PATH
+    export PYTHONPATH=/opt/miniconda3/lib/python3.9/:$PYTHONPATH
+
+%post
+    # update and install essential dependencies
+    apt-get -y update
+    apt-get update && apt-get install -y automake \
+    build-essential \
+    bzip2 \
+    wget \
+    git \
+    default-jre \
+    unzip \
+    zlib1g-dev \
+    parallel \
+    libglpk40 \
+    gfortran \
+    curl 
+
+    # download, install, and update miniconda3
+    wget -O Miniconda3.sh https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
+    bash Miniconda3.sh -b -f -p /opt/miniconda3/
+    rm Miniconda3.sh
+
+    # install dependencies via conda
+    export PATH="/opt/miniconda3/bin:$PATH"
+    conda install -y -c conda-forge mamba 
+
+    #install R packages
+    mamba install -y -f conda-forge::r-base=4.1
+    mamba install -y -f conda-forge::r-devtools
+    mamba install -y -f conda-forge::r-remotes
+    mamba install -y -f conda-forge::r-essentials
+    mamba install -y -f conda-forge::r-biocmanager=1.30.19
+    mamba install -y -f conda-forge::r-rlang
+    mamba install -y -f conda-forge::r-ggplot2 
+
+    #R utility libraries
+    R --slave -e 'install.packages("remotes", repos="http://cran.us.r-project.org")' #
+    R --slave -e 'install.packages("circlize", repos="http://cran.us.r-project.org")' #
+    R --slave -e 'install.packages("optparse", repos="http://cran.us.r-project.org")' #
+    R --slave -e 'install.packages("patchwork", repos="http://cran.us.r-project.org")' #
+    R --slave -e 'install.packages("plyr", repos="http://cran.us.r-project.org")' #
+    R --slave -e 'install.packages("stringr", repos="http://cran.us.r-project.org")' #
+    R --slave -e 'install.packages("tidyverse", repos="http://cran.us.r-project.org")' #
+    R --slave -e 'install.packages("RColorBrewer", repos="http://cran.us.r-project.org")' #
+    R --slave -e 'install.packages("paletteer", repos="http://cran.us.r-project.org")'
+    R --slave -e 'install.packages("ggpubr", repos="http://cran.us.r-project.org")'
+    mamba install -y -f conda-forge::r-hdf5r 
+    mamba install -y -f conda-forge::r-arrow 
+    mamba install -y -f conda-forge::r-rcppannoy 
+    #Funner stuff!
+    R --slave -e 'install.packages("Seurat", repos="http://cran.us.r-project.org")' #
+    R --slave -e 'install.packages("SeuratObject", repos="http://cran.us.r-project.org")' #
+    R --slave -e 'install.packages("R.utils", repos="http://cran.us.r-project.org")'
+
+    #SeuratWrappers Install with
+    R --slave -e 'remotes::install_github("satijalab/seurat-wrappers")' #able to use direct install_github 
+
+    #Spacexr install
+    R --slave -e 'devtools::install_github("dmcable/spacexr", build_vignettes = FALSE)'
+    #wget -O spacexr.zip https://github.com/dmcable/spacexr/archive/refs/heads/master.zip
+    #R --slave -e 'install.packages(c("quadprog","fields","CompQuadForm","locfdr","metafor"), repos="http://cran.us.r-project.org")'
+    #mamba install -y -f conda-forge::r-rfast #
+    #R --slave -e 'devtools::install_local("spacexr.zip", repos = NULL)' 
+
+    #Celltrek install
+    mamba install -y -f conda-forge::r-ggpubr 
+    R --slave -e 'devtools::install_github("navinlabcode/CellTrek")'
+    R --slave -e 'remotes::install_version("Seurat", "4.3.0",repos="http://cran.us.r-project.org")'
+
+
+%labels
+    Author Ryan Mulqueen
+    Version v0.1
+    MyLabel SpatialTranscriptomics_Celltrek
+```
+
+</details>
+
+```bash
+sudo singularity build spatial_celltrek.sif spatial_celltrek/
+sudo singularity build spatial.sif spatial.def
+```
+
+build on geo with files
+
+<details>
+  <summary>spatial_celltrek_data.def</summary>
+
+```bash
+Bootstrap: localimage
+From: spatial_celltrek.sif
+
+%environment
+    # set up all essential environment variables
+    export LC_ALL=C
+    export PATH=/opt/miniconda3/bin:$PATH
+    export PYTHONPATH=/opt/miniconda3/lib/python3.9/:$PYTHONPATH
+
+%files
+    /volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/DCIS_SC.rds /data/DCIS_SC.rds
+    /volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/DCIS_ST.rds /data/DCIS_ST.rds
+    /volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/DCIS_traint.rds /data/DCIS_traint.rds
+    /volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/DCIS_celltrek.rds /data/DCIS_celltrek.rds
+    /volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/Processed_DCIS_ST.rds /data/Processed_DCIS_ST.rds
+    /volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/RCTD.rds /data/RCTD.rds 
+    /volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/RCTD_full.rds /data/RCTD_full.rds
+
+```
+
+</details>
+
+```bash
+singularity build --fakeroot spatial_celltrek_2.sif spatial_celltrek_data.def
+```
 
 
 ## Single cell DNA 
@@ -331,11 +609,12 @@ Contains:
 * seurat
 * copykit
 
-scdna.def
+<details>
+  <summary>scdna.def</summary>
 
 ```bash
 Bootstrap: docker
-From: rocker/rstudio:latest
+From: ubuntu:latest
 
 %environment
     # set up all essential environment variables
@@ -343,6 +622,7 @@ From: rocker/rstudio:latest
     export PATH=/opt/miniconda3/bin:$PATH
     export PYTHONPATH=/opt/miniconda3/lib/python3.9/:$PYTHONPATH
     export LC_ALL=C.UTF-8
+
 %post
     # update and install essential dependencies
     apt-get -y update
@@ -358,10 +638,12 @@ From: rocker/rstudio:latest
     libglpk40 \
     gfortran
 
+    
     # download, install, and update miniconda3
-    wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
-    bash Miniconda3-latest-Linux-x86_64.sh -b -f -p /opt/miniconda3/
-    rm Miniconda3-latest-Linux-x86_64.sh
+    wget -O Miniconda3.sh https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
+    bash Miniconda3.sh -b -f -p /opt/miniconda3/
+    rm Miniconda3.sh
+
 
     # install dependencies via conda
     export PATH="/opt/miniconda3/bin:$PATH"
@@ -399,6 +681,47 @@ From: rocker/rstudio:latest
     Version v0.1
     MyLabel Copykit 
 ```
+
 ```bash
 sudo singularity build scdna.sif scdna.def
+```
+
+<details>
+  <summary>scdna_addfiles.def</summary>
+
+```bash
+Bootstrap: localimage
+From: scdna.sif
+
+%environment
+    # set up all essential environment variables
+    export LC_ALL=C
+    export PATH=/opt/miniconda3/bin:$PATH
+    export PYTHONPATH=/opt/miniconda3/lib/python3.9/:$PYTHONPATH
+    export LC_ALL=C.UTF-8
+
+%files
+    /volumes/USR1/junke/Projects/copykit/workshop/sample_obj.rds /data/sample_obj.rds
+    /volumes/USR1/junke/Projects/copykit/workshop/pmtc6_raw.rds /data/pmtc6_raw.rds
+
+```
+
+</details>
+
+```bash
+singularity build --fakeroot scdna.sif scdna_addfiles.def
+```
+
+```bash
+singularity key newpair #run once, generate key pair for signing sifs, enter passphrase
+singularity sign scrna2.sif
+singularity sign scdna.sif
+
+
+singularity push scrna2.sif library://rmulqueen/cshl_course/scrna:latest #push
+singularity push scdna.sif library://rmulqueen/cshl_course/scdna:latest #push
+
+singularity pull --name cshl_scrna.sif library://rmulqueen/cshl_course/scrna #test pull
+singularity pull --name cshl_spatial.sif library://kris69w/cshl_course/spatial:latest #test pull
+
 ```
