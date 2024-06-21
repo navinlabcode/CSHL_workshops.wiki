@@ -417,11 +417,6 @@ merged_dat <- IntegrateLayers(
   object = merged_dat, method = FastMNNIntegration,
   orig.reduction = "pca", new.reduction = "integrated.mnn",verbose=FALSE)
 
-merged_dat <- IntegrateLayers(
-  object = merged_dat, method = scVIIntegration,
-  orig.reduction = "pca", new.reduction = "integrated.scvi",
-  conda_env = "/opt/miniconda3/envs/scvi-env", verbose = FALSE)
-
 plot_integrations<-function(integration_method){
 	merged_dat <- RunUMAP(merged_dat, dims = 1:10, 
 		reduction = integration_method,
