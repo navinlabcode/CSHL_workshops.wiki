@@ -682,6 +682,8 @@ From: ubuntu:latest
     MyLabel Copykit 
 ```
 
+</details>
+
 ```bash
 sudo singularity build scdna.sif scdna.def
 ```
