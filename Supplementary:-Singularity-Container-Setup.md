@@ -1,18 +1,3 @@
-TODO:
-* Set sifs to public repos
-* Check Rstudio run
-
-I think this is how to do it...
-
-```bash
-export PORT=9019 #or some other port
-export PASSWORD=cshl ; echo $PASSWORD
-
-singularity exec --fakeroot library://rmulqueen/cshl_course/scrna:latest rserver \
---www-port=9019 \
---auth-none=0 \
---auth-pam-helper-path=pam-helper
-```
 
 # For students:
 Download the singularity images off of sylabs singularity hub with commands:
