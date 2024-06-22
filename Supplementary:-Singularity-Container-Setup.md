@@ -18,8 +18,9 @@ singularity exec --fakeroot library://rmulqueen/cshl_course/scrna:latest rserver
 Download the singularity images off of sylabs singularity hub with commands:
 ```bash
 singularity pull library://rmulqueen/cshl_course/scrna:latest #for scrna workshops
-#singularity pull library://rmulqueen/cshl_course/scdna:latest #for scdna workshops, not yet hosted
-#singularity pull library://rmulqueen/cshl_course/spatial:latest #for spatial workshops, not yet hosted
+singularity pull library://rmulqueen/cshl_course/scdna:latest #for scdna workshops
+singularity pull library://kris69w/cshl_course/spatial_celltrek:latest #for visium spatial workshops
+#singularity pull library://rmulqueen/cshl_course/spatial:latest #for curio spatial workshops #not yet hosted
 
 ```
 
