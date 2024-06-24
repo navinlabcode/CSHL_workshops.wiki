@@ -16,8 +16,7 @@ devtools::install_github("broadinstitute/infercnv")
 ```
 <br />
 <br />
-<br />
-<br />
+
 
 
 ## Overview of the CopyKAT analysis workflow.
@@ -73,17 +72,29 @@ normal = rownames(raw@meta.data[raw@meta.data$celltype %in% c('Fibro', 'Mye', 'T
 ### step 2: run copykat
 Now we have prepared the input (raw UMI count matrix). we are ready to run copykat.\
 __parameters:__\
-__id.type = 'S'__ (input matrix gene_id is gene symbol);\
+<br />
+__id.type = 'S'__ (input matrix gene_id is gene symbol)\
+<br />
 __ngene.chr = 5__ (cell filter: at least 5 genes in each chromosome to calculate DNA copy numbers, to keep more cells, we can tune this down to ngene.chr=1)\
+<br />
 __win.size = 25__ (gene window: 25 genes per window)\
+<br />
 __LOW.DR = 0.05__, __UP.DR__=0.2 (gene filter: keep genes expressed in >5%(LOW.DR) cells for data quality control. use gene expressed in >20%(UP.DR) cells for segmentation)\
+<br />
 __sam.name = "test"__ (your sample name)\
+<br />
 __distance = "euclidean"__ (distance parameters for clustering that include "euclidean" distance and correlational distance, ie. 1-"pearson" and "spearman" similarity. In general, corretional distances tend to favor noisy data, while euclidean distance tends to favor data with larger CN segments.)\
+<br />
 __norm.cell.names = "" __ (if you already identify the stromal cells such as fribroblast, meyloids, t cell, endothelial cells, you can output the cell anmes in the matrix to tell copykat here we have a reference data, you can use to calculate the baseline ratio. Default is "", meaning NOT input any normal reference)\
+<br />
 __output.seg = "FALSE"__ (output seg file which can be directly loaded to IGV viewer for visualization. Default is FALSE)\
+<br />
 __plot.genes = "TRUE"__ (plot of single cell copy number results, using gene by cell matrix. This is by default, plot.genes="TRUE". Gene names are labelled at the bottom of heatmap. Need to zoom in to read the tiny fonts)\
+<br />
 __genome = "hg20"__ (the input data genome annotation version, if it's a mouse data, use "mm10")\
+<br />
 __n.cores=20__ (parallel computation)\
+<br />
 
 ```r
 library(copykat)
@@ -144,8 +155,7 @@ print(plotHeatmap_copykatST(cpkobj,n_threads = 30, pt.name = 'test', order_cells
                         label = c('copykat.pred','cell.types')))
 dev.off()
 ```
-![copykat heatmap annotated with cell type.](/volumes/USR1/yiyun/Project/CSHL_workshop/output_copykat_noref_normal/heatmap_celltype.png){width=65%}.
-
+<img width="784" alt="heatmap_celltype" src="https://github.com/navinlabcode/CSHL_workshops/assets/62557585/5f79c397-1ca7-45d8-885d-409cfca73aa0">
 
 ### step 5: clustering to identify subclones
 ```r
@@ -170,12 +180,15 @@ print(plotHeatmap_copykatST(tumor,n_threads = 30, pt.name = 'test', order_cells 
                               label = c('hclust_10','cell.types')))
 dev.off()
 ```
-![copykat heatmap annotated with subclones.](/volumes/USR1/yiyun/Project/CSHL_workshop/output_copykat_noref_normal/heatmap_tumor_subclones.png){width=65%}.
+
+<img width="868" alt="heatmap_tumor_subclones" src="https://github.com/navinlabcode/CSHL_workshops/assets/62557585/fa49e76d-6c2a-4160-98f7-b82ede6b409c">
 
 ### step 6: comparing the result with ground truth
 copykat not captured:					
 chr2q gain,	chr3p loss,	chr4 loss,	chr6 loss,	chr18 loss,	chrX gain & chrX loss
-![check results with ground truth](/volumes/USR1/yiyun/Project/CSHL_workshop/output_copykat_noref_normal/comparing_GT.png)
+
+<img width="1694" alt="comparing_GT" src="https://github.com/navinlabcode/CSHL_workshops/assets/62557585/4fba1e8b-3ba5-4659-a034-509050ae2755">
+
 <br />
 <br />
 <br />
@@ -265,12 +278,12 @@ raw$celltype %>% table()
 
 subclone$Dendrogram.Group %>% table() # the number of subclone identified by inferCNV
 ```  
-![inferCNV heatmap annotated with subclones.](/volumes/USR1/yiyun/Project/CSHL_workshop/output_infercnv_noref_normal/infercnv.png){width=65%}.
+<img width="900" alt="infercnv" src="https://github.com/navinlabcode/CSHL_workshops/assets/62557585/3b3e8014-5caf-4c22-9c82-e5364a9c6c23">
 
 ### step 5: comparing the result with ground truth
 inferCNV not captured:					
 chr2q gain,	chr3p loss,	chr4 loss,	chr6 loss, chr10 loss, chr11 loss, chr18 loss,	chrX gain & chrX loss
-![check results with ground truth](/volumes/USR1/yiyun/Project/CSHL_workshop/output_infercnv_noref_normal/comparing_GT.png)
+<img width="1608" alt="comparing_GT" src="https://github.com/navinlabcode/CSHL_workshops/assets/62557585/e10d36f8-98d1-4e5a-943e-21226eb6f8fb">
 
 <br />
 <br />
@@ -288,7 +301,8 @@ copykat: copy number ratios in 220k genomic bin, easily take by copykit\
 
 ### plot
 inferCNV:fail to capture chr10 & chr11 loss comparing to copykat
-![copykat and inferCNV comparison](/volumes/USR1/yiyun/Project/CSHL_workshop/copykat_inferCNV.png)
+<img width="1600" alt="copykat_inferCNV" src="https://github.com/navinlabcode/CSHL_workshops/assets/62557585/7d66c580-b1e5-4f17-afdd-e33ef76dea92">
+
 
 
 
