@@ -1,7 +1,9 @@
 # Introduction to Spatial Transcriptomics
 <img width="1352" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/4a545eea-cf59-439b-a2ae-6532379fc9b4">
 <img width="1353" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/1d9ca32c-6799-4039-9bd5-168116b85530">
+
 ## Overview of ST methods
+
 <img width="1352" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/f50b9f8f-9c87-4831-bdfd-61b0421027b8">
 <img width="1354" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/2d3dd16e-a99f-41dd-8ef7-6153abc0ae28">
 <img width="1355" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/e0d10aca-02a4-4d3b-ab94-eab37a1fd49e">
@@ -16,8 +18,9 @@
 <img width="1212" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/dce0aa9a-96aa-40f9-98f0-bd7acc81d8f8">
 
 For more details, you can refer to [this video](https://cdn.10xgenomics.com/video/upload/f_auto,q_auto/v1708963511/products/Xenium/Mosaic_update_platform_page.mp4)
+
 <img width="1347" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/279d1c2a-3e95-48c7-8d21-e1edfd077939">
-<img width="1350" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/e5744125-eedd-4dbc-b6e6-bbf8df1dff2a">
+<img width="1688" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/ede6fbee-6bc5-41d7-9802-4c7029fe2fed">
 <img width="1353" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/93e9f523-645b-426d-9528-0ba3172b38ba">
 <img width="1352" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/03ccfe4a-7fb4-46d3-bdda-8d9103a95568">
 <img width="1354" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/459e21ef-3976-4bae-ac14-39d69db04143">
@@ -31,9 +34,13 @@ For more details, you can refer to [this video](https://cdn.10xgenomics.com/vide
 <img width="1348" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/1093a7db-e491-4430-8cd5-e56ff4e95fb1">
 <img width="1350" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/f4107a4d-f8b4-457a-940f-55b8c008300d">
 <img width="1350" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/e173d050-9420-4fc0-a4df-95dd7d302079">
+
 For more details, you can refer to [Publications](https://www.nature.com/collections/fgihbeccbd)
+
 ## Showcase of Applications
+
 For more details, you can refer to [Zhang, Meng, et al. Nature (2023)](https://www.nature.com/articles/s41586-023-06808-9)
+
 <img width="1353" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/19e52353-8254-42ae-bffb-2555ba3de65b">
 <img width="1338" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/b81cf719-7929-4daf-beca-45fdf26e9f0b">
 <img width="1341" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/159ac323-0dbb-4b54-8049-406b359129b4">
