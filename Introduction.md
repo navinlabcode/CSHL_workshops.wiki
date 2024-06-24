@@ -4,6 +4,8 @@
 
 We'll be covering most of the single-cell RNA seq/spatial transcriptomics parts of the course.
 Here are the workshops we'll be covering:
+
+
 | Workshop | Instructors |
 | :--- | :--- |
 | [scDNA Copy Number Calling](https://github.com/navinlabcode/CSHL_workshops/wiki/scDNA-CopyKit-workshop) | Kris Wang |
@@ -11,6 +13,10 @@ Here are the workshops we'll be covering:
 | [scRNA Integration](https://github.com/navinlabcode/CSHL_workshops/wiki/RNA-Integration-Workshop) | Ryan Mulqueen and Yiyun Lin |
 | [Visium Spatial Transcriptomics Processing](https://github.com/navinlabcode/CSHL_workshops/wiki/Introduction-to-Visium-Spatial-Transcriptomics-Processing) | Ping Xu and Aatish Thennavan |
 | Curio Spatial Transcriptomics Processing | Ping Xu and Aatish Thennavan |
+
+| Lecture | Instructors |
+| :--- | :--- |
+| [Introduction to Spatial Transcriptomics](https://github.com/navinlabcode/CSHL_workshops/wiki/Introduction-to-Spatial-Transcriptomics) | Ping Xu |
 
 All workshops will be run on the CSHL cluster through singularity images (though they can be pulled to any environment with singularity). 
 
