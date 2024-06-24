@@ -6,9 +6,10 @@ The data for this part (DCIS data from 10X Visium and scRNA data from 10X 3' che
 
 ## Workshop Goals
 
-1. Become familiar with the ST data format and the major processing steps, including filtering, dimensionality reduction, clustering, and visualization.
+1. Become familiar with the Visium ST data format and the major processing steps, including filtering, dimensionality reduction, clustering, and visualization.
 2. Explore different methods to understand the spatial heterogeneity of cancer cells and the tumor microenvironment (TME) in DCIS.
 
+<br>*(The spatial analysis covered in this workshop can also be applied to other types of spatial data and sample types, such as the Curio Brain data.)*
 ## Main Sections
 
 1. **Introduction to DCIS and the 10X Visium Platform**
@@ -41,6 +42,8 @@ The data for this part (DCIS data from 10X Visium and scRNA data from 10X 3' che
 
 ### 10X Visium
 **10X Visium** is a technology developed by 10x Genomics for spatial gene expression profiling. It allows researchers to measure gene expression across tissue sections while preserving the spatial context of the tissue architecture.
+<br> The capture area is **6.5 x 6.5 mm**. There are a total of **4992 total spots** per capture area and each spot is **55 µm** in diameter with a **100 µm** center to center distance between spots.
+
 
 <img src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/58bb91c3-fab3-4f30-adca-739e53ad7a4a" width="80%">
 
@@ -120,7 +123,7 @@ head(DCIS_ST@meta.data)
 * **orig.ident:** this often contains the sample identity if known, but will default to project as we had assigned it
 * **nCount_Spatial:** number of UMIs per cell.
 UMIs, or Unique Molecular Identifiers, are short sequences of random nucleotides that are used in sequencing experiments to label individual molecules. They help in reducing biases and errors during the amplification process by allowing for the identification and removal of duplicates. This ensures a more accurate quantification of the original molecules present in a sample.
-* **nFeature_Spatial:** number of genes detected per cell.
+* **nFeature_Spatial:** number of genes detected per spot (~55um).
 
 <br />*We need to calculate some additional metrics for quality control (QC) checks.* <br />
 
@@ -139,7 +142,7 @@ DCIS_ST$mitoRatio <- DCIS_ST@meta.data$mitoRatio / 100
 ### nCount_Spatial
 
 ```R
-# Visualize the number of transcripts per cell
+# Visualize the number of transcripts per spot (~55um).
 DCIS_ST@meta.data %>% 
   ggplot(aes( x=nCount_Spatial, fill= 'orig.ident')) + 
   geom_density(alpha = 0.2) + 
@@ -154,7 +157,7 @@ DCIS_ST@meta.data %>%
 
 ### nFeature_Spatial
 ```R
-# Visualize the distribution of genes detected per cell
+# Visualize the distribution of genes detected per spot (~55um).
 DCIS_ST@meta.data  %>% 
   ggplot(aes( x=nFeature_Spatial, fill= 'orig.ident')) + 
   geom_density(alpha = 0.2) + 
@@ -191,7 +194,7 @@ DCIS_ST@meta.data %>%
 
 ### Filtering out low-quality spots
 
-Now that we have visualized the various metrics, we can set thresholds to filter out low-quality cells. It's important to note that different tissues or experimental settings may require different quality control (QC) thresholds. Feel free to try different thresholds. For this analysis, we will apply the following thresholds:
+Now that we have visualized the various metrics, we can set thresholds to filter out low-quality spots. It's important to note that different tissues or experimental settings may require different quality control (QC) thresholds. Feel free to try different thresholds. For this analysis, we will apply the following thresholds:
 <br /> - **nCount_Spatial** > 200
 <br /> - **nFeature_Spatial** > 200
 <br /> - **log10GenesPerUMI** > 0.8
@@ -259,7 +262,7 @@ SpatialFeaturePlot(DCIS_ST, features = NULL, pt.size.factor = 0, crop = F)+ NoLe
 <img width="35%" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/52e1908a-764d-429c-b4be-9dc82ea3df85">
 
 ### Spatially Visualize nFeature_Spatial & nCount_Spatial
-The **nFeature_Spatial** and **nCount_Spatial** metrics are influenced by the cell density across the tissue. <br>We can compare these parameters with the **H&E image** above. 
+The **nFeature_Spatial** and **nCount_Spatial** metrics are influenced by the spot density across the tissue. <br>We can compare these parameters with the **H&E image** above. 
 
 
 ```R
@@ -390,8 +393,9 @@ Generally speaking, immune cells tend to have lower nCount and nFeature values c
 ## Check scRNA-seq object
 ### Annotation
 This dataset has already been preprocessed and includes annotation information.
-Based on Copykat inference, three subclones were identified, each exhibiting distinct CNVs (copy number variations).
-This heatmap is from Figure 4a of the original publication. For more details, please visit the [CellTrek publication](https://www.nature.com/articles/s41587-022-01233-1). For more information about Copykat, visit the [Copykat](https://github.com/navinlabcode/copykat).
+Based on CopyKAT inference, three subclones were identified, each exhibiting distinct CNVs (copy number variations).
+CopyKAT is a method to infer the genomic copy number and subclonal structure from single-cell RNA sequencing (scRNA-seq) or sequence based spatial transcriptomic data.
+This heatmap is from Figure 4a of the original publication. For more details, please visit the [CellTrek publication](https://www.nature.com/articles/s41587-022-01233-1). For more information about CopyKAT, visit the [CopyKAT](https://github.com/navinlabcode/copykat).
 
 <img width="50%" alt="Subclone_heatmap" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/169f1ab0-8184-435b-940e-5dd04f85bd3a">
 
@@ -726,3 +730,84 @@ CellTrek::scoloc_vis(DCIS_celltrek_coloc_mst_cons, meta_data=DCIS_cell_class)
 
 ![](/volumes/USR1/pingxu/CSHL_course_2024_Summer/Spatial_transcriptomics/VISIUM_ST/VISIUM_Plot/Shiny_plot2.png)
 <img width="989" alt="Shiny_plot2" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/75cf2174-e27a-4fe9-9fd5-45d6e78ee77f">
+## Session info
+```R
+sessionInfo()
+```
+
+```R
+## R version 4.1.2 (2021-11-01)
+## Platform: x86_64-pc-linux-gnu (64-bit)
+## Running under: Red Hat Enterprise Linux
+## 
+## Matrix products: default
+## BLAS/LAPACK: /usr/lib64/libopenblasp-r0.3.3.so
+## 
+## locale:
+##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+##  [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+##  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+##  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+##  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+## 
+## attached base packages:
+## [1] stats     graphics  grDevices utils     datasets  methods   base     
+## 
+## other attached packages:
+##  [1] paletteer_1.5.0         spacexr_2.2.1           ggplot2_3.4.2          
+##  [4] CellTrek_0.0.94         RColorBrewer_1.1-3      dplyr_1.1.2            
+##  [7] SeuratObject_4.1.3.9001 Seurat_4.3.0            hdf5r_1.3.7            
+## [10] klippy_0.0.0.9500      
+## 
+## loaded via a namespace (and not attached):
+##   [1] backports_1.4.1        plyr_1.8.8             igraph_1.5.0.1        
+##   [4] lazyeval_0.2.2         sp_2.0-0               splines_4.1.2         
+##   [7] listenv_0.9.0          scattermore_0.8        digest_0.6.34         
+##  [10] foreach_1.5.1          htmltools_0.5.4        fansi_1.0.4           
+##  [13] magrittr_2.0.3         doParallel_1.0.14      tensor_1.5            
+##  [16] cluster_2.1.2          ROCR_1.0-11            limma_3.50.3          
+##  [19] globals_0.16.2         fastcluster_1.2.3      matrixStats_0.63.0    
+##  [22] spatstat.sparse_3.0-0  rmdformats_1.0.4       colorspace_2.1-0      
+##  [25] ggrepel_0.9.2          xfun_0.37              jsonlite_1.8.4        
+##  [28] progressr_0.13.0       spatstat.data_3.0-0    iterators_1.0.14      
+##  [31] survival_3.6-4         zoo_1.8-11             glue_1.6.2.9000       
+##  [34] polyclip_1.10-4        gtable_0.3.1           leiden_0.4.3          
+##  [37] car_3.1-0              future.apply_1.10.0    abind_1.4-5           
+##  [40] scales_1.2.1           DBI_1.2.2              data.tree_1.0.0       
+##  [43] rstatix_0.7.1          spatstat.random_3.1-3  miniUI_0.1.1.1        
+##  [46] Rcpp_1.0.10            viridisLite_0.4.1      xtable_1.8-4          
+##  [49] magic_1.6-0            reticulate_1.28        bit_4.0.5             
+##  [52] akima_0.6-3.4          randomForestSRC_3.2.0  htmlwidgets_1.5.4     
+##  [55] httr_1.4.5             DiagrammeR_1.0.9       ellipsis_0.3.2        
+##  [58] ica_1.0-3              farver_2.1.1           pkgconfig_2.0.3       
+##  [61] sass_0.4.2             uwot_0.1.14            deldir_1.0-6          
+##  [64] utf8_1.2.3             dynamicTreeCut_1.63-1  labeling_0.4.2        
+##  [67] tidyselect_1.2.0       rlang_1.1.0            reshape2_1.4.4        
+##  [70] later_1.3.0            munsell_0.5.0          tools_4.1.2           
+##  [73] visNetwork_2.1.0       cachem_1.0.7           cli_3.6.2             
+##  [76] dbscan_1.1-11          generics_0.1.3         broom_1.0.4           
+##  [79] ggridges_0.5.4         geometry_0.4.5         evaluate_0.23         
+##  [82] stringr_1.5.0          fastmap_1.1.1          yaml_2.3.7            
+##  [85] goftest_1.2-3          rematch2_2.1.2         knitr_1.41            
+##  [88] bit64_4.0.5            fitdistrplus_1.1-11    purrr_1.0.1           
+##  [91] RANN_2.6.1             pbapply_1.7-0          future_1.32.0         
+##  [94] nlme_3.1-155           mime_0.12              ggrastr_1.0.1         
+##  [97] compiler_4.1.2         rstudioapi_0.14        beeswarm_0.4.0        
+## [100] plotly_4.10.0          png_0.1-8              ggsignif_0.6.3        
+## [103] spatstat.utils_3.0-1   tibble_3.2.1           bslib_0.4.0           
+## [106] stringi_1.7.12         highr_0.10             lattice_0.20-45       
+## [109] Matrix_1.5-4           vctrs_0.6.2            pillar_1.9.0          
+## [112] lifecycle_1.0.3        spatstat.geom_3.0-6    lmtest_0.9-40         
+## [115] jquerylib_0.1.4        RcppAnnoy_0.0.20       data.table_1.15.0     
+## [118] cowplot_1.1.1          irlba_2.3.5.1          httpuv_1.6.8          
+## [121] patchwork_1.1.2        R6_2.5.1               bookdown_0.30         
+## [124] promises_1.2.0.1       KernSmooth_2.23-20     gridExtra_2.3         
+## [127] vipor_0.4.5            parallelly_1.35.0      codetools_0.2-18      
+## [130] MASS_7.3-60            assertthat_0.2.1       philentropy_0.7.0     
+## [133] withr_2.5.0            sctransform_0.3.5      parallel_4.1.2        
+## [136] grid_4.1.2             tidyr_1.2.1            rmarkdown_2.14        
+## [139] carData_3.0-5          packcircles_0.3.5      Rtsne_0.16            
+## [142] ggpubr_0.5.0           spatstat.explore_3.0-6 shiny_1.7.2           
+## [145] ggbeeswarm_0.6.0
+```
