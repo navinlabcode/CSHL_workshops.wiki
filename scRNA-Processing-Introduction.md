@@ -95,15 +95,14 @@ We will be using the following libraries.
 These should be available if you are using the server. However, you might need to install them.
 
 Note, this tutorial was prepared using `R version 4.4.1 (2024-06-14)` and
-Seurat 4, but should work fine with version 5.
+Seurat 5, but should work fine with version 4.
 
 Most of R packages can install XXX pacakge using:
 `install.packages('XXX')`, alternative ways `BiocManager::install('XXX')` or `remotes::install_github('XXX')`
 
-Install multiple packages using:
-`install.packages(c("P1","P2","P3",dependencies = TRUE)` 
-Install packages with specific version using:
-`remotes::install_version('XXX',version=1.2-3)`
+Install multiple packages using: `install.packages(c("P1","P2","P3",dependencies = TRUE)` 
+
+Install packages with specific version using: `remotes::install_version('XXX',version=1.2-3)`
 
 ``` r
 {
@@ -568,14 +567,10 @@ Data <- CreateSeuratObject(data_Raw, min.cells = 3, min.features = 100, project 
 
 QC_ratio <- round(ncol(Data)/ncol(Data_Raw) * 100, 2)
 
-gauge(QC_ratio, min = 0, max = 100, symbol = "%", gaugeSectors(success = c(50, 100),
+flexdashboard::gauge(QC_ratio, min = 0, max = 100, symbol = "%", gaugeSectors(success = c(50, 100),
     danger = c(0, 50)))
 ```
-
-    ## PhantomJS not found. You can install it with webshot::install_phantomjs(). If it is installed, please make sure the phantomjs executable can be found via the PATH variable.
-
-<div class="gauge html-widget html-fill-item" id="htmlwidget-69cf6e117b6f3c19a28f" style="width:672px;height:480px;"></div>
-<script type="application/json" data-for="htmlwidget-69cf6e117b6f3c19a28f">{"x":{"value":100,"min":0,"max":100,"customSectors":{"percents":false,"ranges":[{"lo":50,"hi":100,"color":"rgba(63, 182, 24, 0.7)"},{"lo":0,"hi":50,"color":"rgba(255, 0, 57, 0.7)"}]},"symbol":"%","label":null,"humanFriendly":true,"humanFriendlyDecimal":1,"href":null},"evals":[],"jsHooks":[]}</script>
+<img width="263" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/137085081/2c954413-9144-4e19-a21d-7ca92cd2dd9e">
 
 ## Data Normalization
 
@@ -1094,7 +1089,7 @@ P_L2 <- DimPlot(Data, reduction = "umap", group.by = "Label_SingleR_L2", label =
     theme(legend.position = "none")
 P_L1 + P_L2
 ```
-![SingleR-1](https://github.com/navinlabcode/CSHL_workshops/assets/137085081/dc5bf20b-d917-46bf-99da-3f977cbd6970)
+<img width="1607" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/137085081/5d038747-d6c6-4433-a796-b5d77dae04dc">
 
 ## Exam the largest (or any) cell-type at higher resolution
 ``` r
@@ -1107,12 +1102,12 @@ pyramidal_SS_indices <- WhichCells(Data, idents = c("pyramidal SS"))
 P_L3 <- DimPlot(Data, reduction = "umap",  label = TRUE, cells.highlight = pyramidal_SS_indices, cols.highlight = "red")
 P_L1 + P_L3
 ```
+<img width="1577" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/137085081/988dba83-9a53-4d0a-bb7c-7178b89fc64f">
 
 ### re-cluster the pyramidal SS
 ``` r
 
 Data_pyramidalSS <- subset(x = Data, subset = Label_SingleR_L1 == "pyramidal SS")
-
 
 Data_pyramidalSS <- FindNeighbors(Data_pyramidalSS, dims = 1:10)
 Data_pyramidalSS <- FindClusters(Data_pyramidalSS, resolution = 0.1)
@@ -1123,8 +1118,8 @@ P_Data_pyramidalSS <- DimPlot(Data_pyramidalSS, label = TRUE) + theme(legend.pos
 P_Data_pyramidalSS_L2 <- DimPlot(Data_pyramidalSS, group.by = "Label_SingleR_L2", label = TRUE) + theme(legend.position="none")
 
 P_Data_pyramidalSS + P_Data_pyramidalSS_L2
-
 ```
+<img width="1583" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/137085081/3533d549-332f-47d1-94ad-e8b9de06b081">
 
 ## Manual assignment/refine based on top genes (Canonical Genes )
 
@@ -1144,6 +1139,28 @@ particularly T cells and B cells. Therefore it is good to have both
 markers for what you expect to be there and what you expect to be
 removed namely you expect to have less Endothelial and Epithelial genes.
 
+``` r
+
+brainspan_markers=list()
+brainspan_markers[["GABAergic"]]=c("Gad1","Gad2","Slc32a1")  ## **
+brainspan_markers[["Glutamatergic"]]=c("Slc17a7","Lamp5","Rorb","Fezf2")  ## **
+brainspan_markers[["Granule"]]=c("Zic1","Neurod1","Etv1")
+brainspan_markers[["Astrocytes"]]=c("Aqp4","Aldh1l1","Gfap")
+brainspan_markers[["OPC"]]=c("Pdgfra","Cspg4")
+brainspan_markers[["Oligodendrocyte"]]=c("Opalin","Prox1","Olig1","Mbp")
+brainspan_markers[["Microglia"]]=c("Fyb","C1qa","C1qc")
+brainspan_markers[["Endothelial"]]=c("Cldn5") 
+brainspan_markers 
+features<-llply(brainspan_markers, unlist) #lets put it into a grouped format for seurat plotting
+
+
+plt_Orig <- DotPlot(Data,features, dot.scale = 10,cluster.idents = TRUE, group.by= "SCT_snn_res.0.1") +  RotatedAxis()
+plt_SingleR <-DotPlot(Data,features, dot.scale = 10,cluster.idents = TRUE) + RotatedAxis()
+plt_Orig + plt_SingleR +  plot_layout(ncol = 1)
+
+```
+<img width="1602" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/137085081/cf6e5d1a-cdef-4496-bd09-fc7d71441b5a">
+
 **Note** Combining SingleR and Canonical Markers could improve the
 confidence in cell type identification
 
@@ -1155,19 +1172,26 @@ markers You can do this for other genes and cell type as well.
 ``` r
 VlnPlot(Data, features = brainspan_markers[["GABAergic"]], group.by= "SCT_snn_res.0.1")
 ```
+<img width="1542" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/137085081/8bde7da9-78cc-4241-b452-8c2f067bc738">
+
 ### feature plot
 
 This plots a umap but colors the item based on the number. Color scale
 and what assay is ploted can be changed among other items.
 
 ``` r
-FeaturePlot(Data, features = brainspan_markers[["GABAergic"]])
+FeaturePlot(Data, features = brainspan_markers[["GABAergic"]], ncol=3)
 ```
+<img width="1589" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/137085081/98315797-32d0-42b7-b549-6c2a17555bdb">
+
 ### Heatmaps Plots
 
 ``` r 
-DoHeatmap(subset(Data, downsample = 5000), features = brainspan_markers[["GABAergic"]], size = 3, group.by= "SCT_snn_res.0.1")
+## DoHeatmap(subset(Data, downsample = 5000), features = brainspan_markers[["GABAergic"]], size = 3, group.by= "SCT_snn_res.0.1") ## downsample if data size too larger
+DoHeatmap(Data, features = brainspan_markers[["GABAergic"]], size = 3, group.by= "SCT_snn_res.0.1")
 ```
+<img width="1557" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/137085081/0f043112-6a6d-4574-9f74-2ded206a7c75">
+
 
 ## Cluster Naming Manual
 
