@@ -120,18 +120,20 @@ head(DCIS_ST@meta.data)
 
 
 <br />Three columns are shown in the metadata of the ST object.
-* **orig.ident:** this often contains the sample identity if known, but will default to project as we had assigned it
-* **nCount_Spatial:** number of UMIs per cell.
-UMIs, or Unique Molecular Identifiers, are short sequences of random nucleotides that are used in sequencing experiments to label individual molecules. They help in reducing biases and errors during the amplification process by allowing for the identification and removal of duplicates. This ensures a more accurate quantification of the original molecules present in a sample.
+* **orig.ident:** this often contains the sample identity.
+* **nCount_Spatial:** number of UMIs per spot.
 * **nFeature_Spatial:** number of genes detected per spot (~55um).
+
+UMIs, or Unique Molecular Identifiers, are short sequences of random nucleotides that are used in sequencing experiments to label individual molecules. They help in reducing biases and errors during the amplification process by allowing for the identification and removal of duplicates. This ensures a more accurate quantification of the original molecules present in a sample.
+
 
 <br />*We need to calculate some additional metrics for quality control (QC) checks.* <br />
 
 * **number of genes detected per UMI:** this metric with give us an idea of the complexity of our dataset (more genes detected per UMI, more complex our data).
-* **mitochondrial ratio:** this metric will give us a percentage of cell reads originating from the mitochondrial genes.
+* **mitochondrial ratio:** this metric will give us a percentage of reads originating from the mitochondrial genes.
 
 ```R
-# Add number of genes per UMI for each cell to metadata
+# Add number of genes per UMI for each spot to metadata
 DCIS_ST$log10GenesPerUMI <- log10(DCIS_ST$nFeature_Spatial) / log10(DCIS_ST$nCount_Spatial)
 # Compute percent mito ratio
 DCIS_ST$mitoRatio <- PercentageFeatureSet(object = DCIS_ST, pattern = "^MT-")
