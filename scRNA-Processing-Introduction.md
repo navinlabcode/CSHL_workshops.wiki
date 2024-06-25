@@ -1083,13 +1083,13 @@ table(rownames(Pred_L2_Data_SR) == colnames(Data))
 Data$Label_SingleR_L2 <- Pred_L2_Data_SR$labels
 
 ## check labels on UMAP
-P_L1 <- DimPlot(Data, reduction = "umap", group.by = "Label_SingleR_L1", label = TRUE) +
+P_L1 <- DimPlot(Data, reduction = "umap", group.by = "Label_SingleR_L1", label = TRUE, repel=TRUE) +
     theme(legend.position = "none")
-P_L2 <- DimPlot(Data, reduction = "umap", group.by = "Label_SingleR_L2", label = TRUE) +
+P_L2 <- DimPlot(Data, reduction = "umap", group.by = "Label_SingleR_L2", label = TRUE, repel=TRUE) +
     theme(legend.position = "none")
 P_L1 + P_L2
 ```
-<img width="1607" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/137085081/5d038747-d6c6-4433-a796-b5d77dae04dc">
+<img width="1595" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/137085081/f9d0f78e-8b04-4f52-a916-2a7228fc5447">
 
 ## Exam the largest (or any) cell-type at higher resolution
 ``` r
@@ -1102,7 +1102,7 @@ pyramidal_SS_indices <- WhichCells(Data, idents = c("pyramidal SS"))
 P_L3 <- DimPlot(Data, reduction = "umap",  label = TRUE, cells.highlight = pyramidal_SS_indices, cols.highlight = "red")
 P_L1 + P_L3
 ```
-<img width="1577" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/137085081/988dba83-9a53-4d0a-bb7c-7178b89fc64f">
+<img width="1596" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/137085081/74a68279-1ca2-42c0-9e47-95f3aa970dd9">
 
 ### re-cluster the pyramidal SS
 ``` r
@@ -1114,12 +1114,12 @@ Data_pyramidalSS <- FindClusters(Data_pyramidalSS, resolution = 0.1)
 Data_pyramidalSS <- RunUMAP(Data_pyramidalSS, dims = 1:10, reduction.name = "umap.cca.SS")
 
 
-P_Data_pyramidalSS <- DimPlot(Data_pyramidalSS, label = TRUE) + theme(legend.position="none")
-P_Data_pyramidalSS_L2 <- DimPlot(Data_pyramidalSS, group.by = "Label_SingleR_L2", label = TRUE) + theme(legend.position="none")
+P_Data_pyramidalSS <- DimPlot(Data_pyramidalSS, label = TRUE, repel=TRUE ) + theme(legend.position="none")
+P_Data_pyramidalSS_L2 <- DimPlot(Data_pyramidalSS, group.by = "Label_SingleR_L2", label = TRUE, repel=TRUE ) + theme(legend.position="none")
 
 P_Data_pyramidalSS + P_Data_pyramidalSS_L2
 ```
-<img width="1583" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/137085081/3533d549-332f-47d1-94ad-e8b9de06b081">
+<img width="1596" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/137085081/28855243-78bc-4d2a-a3d0-9edd34185d2a">
 
 ## Manual assignment/refine based on top genes (Canonical Genes )
 
