@@ -1096,9 +1096,35 @@ P_L1 + P_L2
 ```
 ![SingleR-1](https://github.com/navinlabcode/CSHL_workshops/assets/137085081/dc5bf20b-d917-46bf-99da-3f977cbd6970)
 
-### Exam the largest (or any) cell-type at higher resolution
+## Exam the largest (or any) cell-type at higher resolution
+``` r
 
-## re-cluster the pyramidal SS
+### subset the largest group -- pyramidal CA1
+Idents(Data) <- Data$Label_SingleR_L1
+table(Idents(Data))
+
+pyramidal_SS_indices <- WhichCells(Data, idents = c("pyramidal SS"))
+P_L3 <- DimPlot(Data, reduction = "umap",  label = TRUE, cells.highlight = pyramidal_SS_indices, cols.highlight = "red")
+P_L1 + P_L3
+```
+
+### re-cluster the pyramidal SS
+``` r
+
+Data_pyramidalSS <- subset(x = Data, subset = Label_SingleR_L1 == "pyramidal SS")
+
+
+Data_pyramidalSS <- FindNeighbors(Data_pyramidalSS, dims = 1:10)
+Data_pyramidalSS <- FindClusters(Data_pyramidalSS, resolution = 0.1)
+Data_pyramidalSS <- RunUMAP(Data_pyramidalSS, dims = 1:10, reduction.name = "umap.cca.SS")
+
+
+P_Data_pyramidalSS <- DimPlot(Data_pyramidalSS, label = TRUE) + theme(legend.position="none")
+P_Data_pyramidalSS_L2 <- DimPlot(Data_pyramidalSS, group.by = "Label_SingleR_L2", label = TRUE) + theme(legend.position="none")
+
+P_Data_pyramidalSS + P_Data_pyramidalSS_L2
+
+```
 
 ## Manual assignment/refine based on top genes (Canonical Genes )
 
@@ -1126,12 +1152,22 @@ confidence in cell type identification
 Often there are a few genes that we like to examine based on canonical
 markers You can do this for other genes and cell type as well.
 
+``` r
+VlnPlot(Data, features = brainspan_markers[["GABAergic"]], group.by= "SCT_snn_res.0.1")
+```
 ### feature plot
 
 This plots a umap but colors the item based on the number. Color scale
 and what assay is ploted can be changed among other items.
 
+``` r
+FeaturePlot(Data, features = brainspan_markers[["GABAergic"]])
+```
 ### Heatmaps Plots
+
+``` r 
+DoHeatmap(subset(Data, downsample = 5000), features = brainspan_markers[["GABAergic"]], size = 3, group.by= "SCT_snn_res.0.1")
+```
 
 ## Cluster Naming Manual
 
