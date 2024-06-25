@@ -25,8 +25,7 @@ For more details, you can refer to [this video](https://cdn.10xgenomics.com/vide
 <img width="1352" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/03ccfe4a-7fb4-46d3-bdda-8d9103a95568">
 <img width="1354" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/459e21ef-3976-4bae-ac14-39d69db04143">
 <img width="1355" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/6de109e2-009a-4c7b-83af-832b6264769b">
-<img width="1124" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/dcecad1b-9b13-4ac9-9859-d761e24bc92a">
-
+<img width="874" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/6e3c45f2-6518-41e5-aa55-66f47571f8f6">
 <img width="1355" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/759d5fa7-f0d1-452b-a0b3-946158db124e">
 <img width="1349" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/19c011cf-5bb6-4740-9724-1528659f0f55">
 <img width="1347" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/a2c1a504-4920-44b8-8364-915241a5aefc">
