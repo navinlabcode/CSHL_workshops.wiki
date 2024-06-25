@@ -553,10 +553,10 @@ plot3 + plot4
 
 ## QC
 
-Filtering criterion： 1) genes detected in \< 3 cells were excluded 2)
-cells with \< 100 total detected genes were excluded 3) (skip for now)
-cells with \>= 20% of mitochondria-expressed genes were excluded High
-content of mitochondrial RNA may indicate apoptosis.
+Filtering criterion： 
+1) genes detected in \< 3 cells were excluded 
+2) cells with \< 100 total detected genes were excluded 
+3) (skip for now)cells with \>= 20% of mitochondria-expressed genes were excluded High content of mitochondrial RNA may indicate apoptosis.
 
 ``` r
 Data <- CreateSeuratObject(data_Raw, min.cells = 3, min.features = 100, project = "snRNA")
