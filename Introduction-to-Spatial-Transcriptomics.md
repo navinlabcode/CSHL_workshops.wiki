@@ -12,8 +12,8 @@
 <img width="1355" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/39383032-f137-402d-ad94-f952e111ba93">
 <img width="1352" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/4e16ee47-60e1-4412-af47-dc7ba9b2a54d">
 <img width="1357" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/10a22666-cf85-4860-b2d7-27aa88873a69">
-<img width="1355" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/a764d50c-0599-47cf-9e79-0a66a2096eed">
-<img width="1355" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/8368a314-7e4a-410e-8e03-496b82e5364f">
+<img width="876"  alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/b4204e5e-f75c-46ad-95b7-b32a65518372">
+<img width="875"  alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/806cb272-4f4a-41c4-b587-3f93abc12af2">
 <img width="1356" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/7dd76a3e-d2c8-4915-a905-e4e7a11f2627">
 <img width="1212" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/dce0aa9a-96aa-40f9-98f0-bd7acc81d8f8">
 
