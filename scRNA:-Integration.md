@@ -1,8 +1,8 @@
 TODO:
-* Add section on cell type labelling
-* scVI isn't working so maybe just remove it? or replace with liger
+* Add section on cell type labeling
+* scVI isn't working so maybe just remove it? or replace with LIGER
 
-# RNA Integration across data types
+# RNA Integration Across Data Types
 
 ## The Goal
 
