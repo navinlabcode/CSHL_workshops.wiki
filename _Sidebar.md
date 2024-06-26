@@ -1,4 +1,4 @@
-[Introduction](https://github.com/navinlabcode/CSHL_workshops/wiki/Introduction)
+[Home](https://github.com/navinlabcode/CSHL_workshops/wiki/Home)
 
 [Supplementary: Container Setup 1](https://github.com/navinlabcode/CSHL_workshops/wiki/Suplementary:-AWS-Based-Singularity-Container-Setup)
 
