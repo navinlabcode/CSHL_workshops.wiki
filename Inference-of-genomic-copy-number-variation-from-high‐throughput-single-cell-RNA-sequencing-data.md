@@ -113,12 +113,27 @@ library(Seurat)
 library(readr)
 library(dplyr)
 
-pred.test <- read.table('./test_copykat_prediction.txt',header = T)
 head(pred.test)
-# 1989 aneuploid cells (some cells were classified as not defined because of low quality)
+```
+  ## cell.names copykat.pred
+  ## 1 Tumor_ARTC26_AAACCCACAAGTATCC    aneuploid
+  ## 2 Tumor_ARTC26_AAACCCACATAGCACT    aneuploid
+  ## 3 Tumor_ARTC26_AAACGAACAAAGGATT    aneuploid
+  ## 4 Tumor_ARTC26_AAACGAACAAGATGTA    aneuploid
+  ## 5 Tumor_ARTC26_AAACGAATCGTGTCAA    aneuploid
+  ## 6 Tumor_ARTC26_AAACGCTAGAGCAAGA    aneuploid
+
+```r
 table(pred.test$copykat.pred) 
+# 1989 aneuploid cells (some cells were classified as not defined because of low quality)
+```
+  ## aneuploid     diploid   not.defined 
+  ##   1989         918         120 
+
+```r
 pred.test <- pred.test[-which(pred.test$copykat.pred=="not.defined"),] 
 head(pred.test)
+```
 
 raw = readRDS('/volumes/USR1/yiyun/Project/CSHL_workshop/input/input_seu.rds')
 raw$celltype %>% table() 
