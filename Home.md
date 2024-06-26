@@ -2,8 +2,8 @@
 
 # Welcome to the 2024 Cold Spring Harbor Single Cell Course wiki! (Navin lab parts).
 
-We'll be covering most of the single-cell RNA seq/spatial transcriptomics parts of the course.
-Here are the workshops we'll be covering:
+We'll be covering most of the single-cell RNA seq and spatial transcriptomics parts of the course.
+Here are the list of workshops:
 
 
 | Workshop | Instructors |
@@ -20,7 +20,15 @@ Here are the workshops we'll be covering:
 | [Introduction to Spatial Transcriptomics](https://www.dropbox.com/scl/fi/jgedvo57hjuk9hs3vrw2u/CSHL_ST_Introduction_0703.pptx?rlkey=j0jxi4euw42mgn1rs9w6gp73d&st=y8jlk7vg&dl=0) | Ping Xu |
 | [scDNA data analysis using CopyKit](https://www.dropbox.com/scl/fi/xsd8n64qav7mow1yqurzj/CSHL_copykit.pdf?rlkey=e8ceum5ub2s44klkqmm0dsqgv&dl=0) | Kris Wang |
 
-All workshops will be run on the CSHL cluster through singularity images (though they can be pulled to any environment with singularity). 
+All workshops can also be run the CSHL cluster through singularity images / containers which can pulled to other environment with singularity. However, this is not supported on older version of Mac OS. 
+
+Therefore, the older iMac workstations have had Rstudio and R 4.4* or 4.2* installed as well as the requirement for the different libraries requirements for different hands on workshops. If you would like to install items on your own computer, we will only be able to assist in off hours for the course, because different versions of R and different library dependencies are required for each workshop it is suggested you first try and use the singularity containers. 
+
+Installing instructions for singularity can be found here: [https://docs.sylabs.io/guides/3.0/user-guide/installation.html](https://docs.sylabs.io/guides/3.0/user-guide/installation.html).
+
+Macs and Windows will require different VM in order to have the correct Linux Kernel to run singularity.
+
+After the VM works you can install each of the environments. 
 
 ## To download the environments just run the following code:
 
