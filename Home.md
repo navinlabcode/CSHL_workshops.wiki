@@ -8,16 +8,17 @@ Here are the workshops we'll be covering:
 
 | Workshop | Instructors |
 | :--- | :--- |
-| [3.1 scDNA: CopyKit](https://github.com/navinlabcode/CSHL_workshops/wiki/3.1-scDNA:-CopyKit) | Kris Wang |
 | [1.1 scRNA: Processing Basics](https://github.com/navinlabcode/CSHL_workshops/wiki/1.1-scRNA:-Processing-Basics) | Yiyun Lin, Anna Casasent, and Chenling Tang |
 | [1.2 scRNA: Copy Number Inference](https://github.com/navinlabcode/CSHL_workshops/wiki/1.2-scRNA:-Copy-Number-Inference)| Yiyun Lin |
 | [1.3 scRNA: Integration](https://github.com/navinlabcode/CSHL_workshops/wiki/1.3-scRNA:-Integration)| Ryan Mulqueen and Yiyun Lin |
 | [2.1 Spatial RNA: Visium](https://github.com/navinlabcode/CSHL_workshops/wiki/2.1-Spatial-RNA:-Visium) | Ping Xu and Aatish Thennavan |
 | [2.2 Spatial RNA: Curio Seeker](https://github.com/navinlabcode/CSHL_workshops/wiki/2.2-Spatial-RNA:-Curio-Seeker) | Ping Xu and Aatish Thennavan |
+| [3.1 scDNA: CopyKit](https://github.com/navinlabcode/CSHL_workshops/wiki/3.1-scDNA:-CopyKit) | Kris Wang |
 
 | Lecture | Instructors |
 | :--- | :--- |
 | [Introduction to Spatial Transcriptomics](https://www.dropbox.com/scl/fi/jgedvo57hjuk9hs3vrw2u/CSHL_ST_Introduction_0703.pptx?rlkey=j0jxi4euw42mgn1rs9w6gp73d&st=y8jlk7vg&dl=0) | Ping Xu |
+| [scDNA data analysis using CopyKit](https://github.com/user-attachments/files/15991071/CSHL_copykit.pdf) | Kris Wang |
 
 All workshops will be run on the CSHL cluster through singularity images (though they can be pulled to any environment with singularity). 
 
