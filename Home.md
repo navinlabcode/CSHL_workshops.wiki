@@ -8,12 +8,12 @@ Here are the workshops we'll be covering:
 
 | Workshop | Instructors |
 | :--- | :--- |
-| [scDNA Copy Number Calling](https://github.com/navinlabcode/CSHL_workshops/wiki/scDNA-CopyKit-workshop) | Kris Wang |
-| [scRNA Processing Introduction](https://github.com/navinlabcode/CSHL_workshops/wiki/scRNA-Processing-Introduction) | Yiyun Lin, Anna Casasent, and Chenling Tang |
-| [Inference of copy number variation scRNAseq data](https://github.com/navinlabcode/CSHL_workshops/wiki/Inference-of-genomic-copy-number-variation-from-high%E2%80%90throughput-single-cell-RNA-sequencing-data)| Yiyun Lin |
-| [scRNA Integration](https://github.com/navinlabcode/CSHL_workshops/wiki/RNA-Integration-Workshop) | Ryan Mulqueen and Yiyun Lin |
-| [Visium Spatial Transcriptomics Processing](https://github.com/navinlabcode/CSHL_workshops/wiki/Visium-Spatial-Transcriptomics-Processing) | Ping Xu and Aatish Thennavan |
-| [Curio Spatial Transcriptomics Processing](https://github.com/navinlabcode/CSHL_workshops/wiki/Curio-Seeker-Analysis) | Ping Xu and Aatish Thennavan |
+| [3.1 scDNA: CopyKit](https://github.com/navinlabcode/CSHL_workshops/wiki/3.1-scDNA:-CopyKit) | Kris Wang |
+| [1.1 scRNA: Processing Basics](https://github.com/navinlabcode/CSHL_workshops/wiki/1.1-scRNA:-Processing-Basics) | Yiyun Lin, Anna Casasent, and Chenling Tang |
+| [1.2 scRNA: Copy Number Inference](https://github.com/navinlabcode/CSHL_workshops/wiki/1.2-scRNA:-Copy-Number-Inference)| Yiyun Lin |
+| [1.3 scRNA: Integration](https://github.com/navinlabcode/CSHL_workshops/wiki/1.3-scRNA:-Integration)| Ryan Mulqueen and Yiyun Lin |
+| [2.1 Spatial RNA: Visium](https://github.com/navinlabcode/CSHL_workshops/wiki/2.1-Spatial-RNA:-Visium) | Ping Xu and Aatish Thennavan |
+| [2.2 Spatial RNA: Curio Seeker](https://github.com/navinlabcode/CSHL_workshops/wiki/2.2-Spatial-RNA:-Curio-Seeker) | Ping Xu and Aatish Thennavan |
 
 | Lecture | Instructors |
 | :--- | :--- |
