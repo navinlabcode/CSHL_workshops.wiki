@@ -1,5 +1,5 @@
 
-# Mouse brain Curio Seeker data analysis workflow
+# Mouse Brain Curio Seeker Data Analysis Workflow
 
 In this part, we will focus on the Curio Mouse Brain data, which is generated with the Curio Seeker platform. The Curio Seeker platform is designed for high-resolution (10μm) spatial transcriptomics, providing detailed insights into gene expression patterns within tissue samples.
 
@@ -161,8 +161,9 @@ filtered_Brain <- ProjectData(
 )
 # Save the rds file
 saveRDS(filtered_Brain, file = 'filtered_Brain_sketched.rds')
-
 ```
+**Sketched UMAP of mouse brain cell types identified**
+![Sketch_UMAPplot](https://github.com/navinlabcode/CSHL_workshops/assets/124947246/910335b3-8821-43ab-b03b-ddba2eab37fa)
 
 # Curio Mouse Brain Data Part 2
 
