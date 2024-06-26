@@ -22,7 +22,7 @@ Here are the list of workshops:
 
 All workshops can also be run the CSHL cluster through singularity images / containers which can pulled to other environment with singularity. However, this is not supported on older version of Mac OS. 
 
-Therefore, the older iMac workstations have had Rstudio and R 4.4* or 4.2* installed as well as the requirement for the different libraries requirements for different hands on workshops. If you would like to install items on your own computer, we will only be able to assist in off hours for the course, because different versions of R and different library dependencies are required for each workshop it is suggested you first try and use the singularity containers. 
+Therefore, the older iMac workstations have had RStudio and R 4.4* or 4.2* installed as well as the libraries required for each of hands on workshops. If you would like to install R, RStudio or singularity and on your own computer, we will only be able to assist in off hours for the course. Note different versions of R and different library dependencies are required for each workshop, therefore we suggested you first try and use the singularity containers. If you only want to install one version, install R 4.4 and Seurat-5 as that will work best for the data analysis part of the workshops.
 
 Installing instructions for singularity can be found here: [https://docs.sylabs.io/guides/3.0/user-guide/installation.html](https://docs.sylabs.io/guides/3.0/user-guide/installation.html).
 
