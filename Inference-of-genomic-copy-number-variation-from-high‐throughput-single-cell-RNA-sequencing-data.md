@@ -115,13 +115,13 @@ library(dplyr)
 
 head(pred.test)
 ```
-  ## cell.names copykat.pred
-  ## 1 Tumor_ARTC26_AAACCCACAAGTATCC    aneuploid
-  ## 2 Tumor_ARTC26_AAACCCACATAGCACT    aneuploid
-  ## 3 Tumor_ARTC26_AAACGAACAAAGGATT    aneuploid
-  ## 4 Tumor_ARTC26_AAACGAACAAGATGTA    aneuploid
-  ## 5 Tumor_ARTC26_AAACGAATCGTGTCAA    aneuploid
-  ## 6 Tumor_ARTC26_AAACGCTAGAGCAAGA    aneuploid
+    ## cell.names copykat.pred
+    ## 1 Tumor_ARTC26_AAACCCACAAGTATCC    aneuploid
+    ## 2 Tumor_ARTC26_AAACCCACATAGCACT    aneuploid
+    ## 3 Tumor_ARTC26_AAACGAACAAAGGATT    aneuploid
+    ## 4 Tumor_ARTC26_AAACGAACAAGATGTA    aneuploid
+    ## 5 Tumor_ARTC26_AAACGAATCGTGTCAA    aneuploid
+    ## 6 Tumor_ARTC26_AAACGCTAGAGCAAGA    aneuploid
 
 ```r
 table(pred.test$copykat.pred) 
