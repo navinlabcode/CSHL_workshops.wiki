@@ -1,6 +1,6 @@
-# Introduction
+# Introduction to Seurat
 
-This is an R Markdown document that was designed to review Seurat and
+This is an R Markdown document that was designed to review Seurat and 
 basic analysis of single cell RNA-seq (scRNA) data. 
  
 For this tutorial we will be using a mouse brain samples from 10X
@@ -9,9 +9,9 @@ and Flex
 (<https://www.10xgenomics.com/datasets/10k-mouse-forebrain-ffpe-tissue-dissociated-using-gentlemacs-dissociator-singleplex-sample-1-standard>).
 
 This tutorial will review the following items in standard analysis of
-using the Suerat package: 
+using the Seurat package: 
 
-1. Create Suerat objects \* single sample \* a
+1. Create Seurat objects \* single sample \* a
 list of samples
 
 1.  Examine basic quality control
@@ -210,7 +210,7 @@ system("tar -xzvf 5k_mouse_brain_CNIK_3pv3_fastqs.tar")
 system("/path/to/your/cellranger count --id=mousebrain5k --reference=/path/to/your/reference/refdata-gex-GRCm39-2024-A/ --fastqs=/path/to/your/fastq/5k_mouse_brain_CNIK_3pv3_fastqs --sample=mousebrain5k")
 ```
 
-## Create Suerat Objects from h5
+## Create Seurat Objects from h5
 
 You can read in data from `Read10X_h5 (h5) / read_h5ad (h5ad)` format or
 from more basic output of `Read10X` which takes the input of a directory
@@ -419,7 +419,7 @@ Functions:
 
 2.  `tail` function that starts from the bottom instead of the top.
 
-This specifically examine the meta data in the suerat object and looks
+This specifically examine the meta data in the Seurat object and looks
 at top 5 items.
 
 If you wanted to look at the whole thing you can use `view` but it can
