@@ -227,6 +227,7 @@ write.table(gene_anno,'/volumes/USR1/yiyun/Project/CSHL_workshop/input/input_gen
 ### step 2: Creating an InferCNV object based on inputs
 ```r
 #with ref
+library(infercnv)
 infercnv_obj = CreateInfercnvObject(raw_counts_matrix= './input_count_matrix.txt',
                                       annotations_file="./input_cell_annotation.txt",
                                       delim="\t",
