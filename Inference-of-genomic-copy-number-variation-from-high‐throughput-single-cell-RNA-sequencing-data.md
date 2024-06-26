@@ -62,7 +62,7 @@ exp.rawdata[1:5,1:5] #rownames: gene symbol; colnames: cell id
 ```
 option2.prepare from processed seurat obejct.
 ```r
-raw = read_rds('/volumes/USR1/yiyun/Project/CSHL_workshop/input/input_seu.rds')
+raw <- read_rds('/volumes/USR1/yiyun/Project/CSHL_workshop/input/input_seu.rds')
 library(Seurat)
 exp.rawdata <- as.matrix(raw@assays$RNA@counts)
 raw@meta.data$celltype %>% table()
@@ -99,10 +99,10 @@ __n.cores=20__ (parallel computation)\
 ```r
 library(copykat)
 #with ref
-copykat.test <- copykat(rawmat=exp.rawdata, id.type="S", ngene.chr=5, win.size=25, KS.cut=0.1, LOW.DR=0.05, UP.DR=0.2, sam.name="test", distance="euclidean", norm.cell.names=normal, output.seg="FLASE", plot.genes="TRUE", genome="hg20",n.cores=20)
+copykat.test <- copykat(rawmat=exp.rawdata, id.type="S", ngene.chr=5, win.size=25, KS.cut=0.1, LOW.DR=0.05, UP.DR=0.2, sam.name="test", distance <- "euclidean", norm.cell.names=normal, output.seg="FLASE", plot.genes="TRUE", genome="hg20",n.cores=20)
 
 #without ref
-copykat.test <- copykat(rawmat=exp.rawdata, id.type="S", ngene.chr=5, win.size=25, KS.cut=0.1, LOW.DR=0.05, UP.DR=0.2, sam.name="test", distance="euclidean", norm.cell.names="", output.seg="FLASE", plot.genes="TRUE", genome="hg20",n.cores=20)
+copykat.test <- copykat(rawmat=exp.rawdata, id.type="S", ngene.chr=5, win.size=25, KS.cut=0.1, LOW.DR=0.05, UP.DR=0.2, sam.name="test", distance <- "euclidean", norm.cell.names="", output.seg="FLASE", plot.genes="TRUE", genome="hg20",n.cores=20)
 ```
 
 ### step 3: read copykat results
@@ -127,21 +127,40 @@ head(pred.test)
 table(pred.test$copykat.pred) 
 # 1989 aneuploid cells (some cells were classified as not defined because of low quality)
 ```
-  ## aneuploid     diploid   not.defined 
-  ##   1989         918         120 
+    ## aneuploid     diploid   not.defined 
+    ## 1989         918         120 
 
 ```r
 pred.test <- pred.test[-which(pred.test$copykat.pred=="not.defined"),] 
 head(pred.test)
 ```
+    ## cell.names copykat.pred
+    ## 1 Tumor_ARTC26_AAACCCACAAGTATCC    aneuploid
+    ## 2 Tumor_ARTC26_AAACCCACATAGCACT    aneuploid
+    ## 3 Tumor_ARTC26_AAACGAACAAAGGATT    aneuploid
+    ## 4 Tumor_ARTC26_AAACGAACAAGATGTA    aneuploid
+    ## 5 Tumor_ARTC26_AAACGAATCGTGTCAA    aneuploid
+    ## 6 Tumor_ARTC26_AAACGCTAGAGCAAGA    aneuploid
 
-raw = readRDS('/volumes/USR1/yiyun/Project/CSHL_workshop/input/input_seu.rds')
+```r
+raw <- readRDS('/volumes/USR1/yiyun/Project/CSHL_workshop/input/input_seu.rds')
 raw$celltype %>% table() 
-
-CNA.test <- read.table('./test_copykat_CNA_results.txt',header = T)
-CNA.test[1:5,1:5]
-dim(CNA.test)
 ```
+    ## Fibro   Mye     T Tumor 
+    ## 60   592   384  1991 
+
+```r
+CNA.test <- read.table('./test_copykat_CNA_results.txt',header = T)
+CNA.test[1:5,1:5]; dim(CNA.test)
+```
+    ## chrom chrompos  abspos Tumor_ARTC26_AAACCCACAAGTATCC Tumor_ARTC26_AAACCCACATAGCACT
+    ## 1     1  1042457 1042457                    -0.1365976                     -0.097993
+    ## 2     1  1265484 1265484                    -0.1365976                     -0.097993
+    ## 3     1  1519859 1519859                    -0.1365976                     -0.097993
+    ## 4     1  1826619 1826619                    -0.1365976                     -0.097993
+    ## 5     1  2058465 2058465                    -0.1365976                     -0.097993
+    ## 1] 12167  2910
+
 
 ### step 4: input copykat ratio matrix to copykit for further analysis
 ```r
@@ -212,7 +231,7 @@ chr2q gain,	chr3p loss,	chr4 loss,	chr6 loss,	chr18 loss,	chrX gain & chrX loss
 ## Running inferCNV
 ### step 1: prepare inferCNV input file
 ```r
-raw = read_rds('/volumes/USR1/yiyun/Project/CSHL_workshop/input/input_seu.rds')
+raw <- read_rds('/volumes/USR1/yiyun/Project/CSHL_workshop/input/input_seu.rds')
 library(Seurat)
 library(readr)
 library(dplyr)
@@ -222,20 +241,20 @@ exp.rawdata <- as.matrix(raw@assays$RNA@counts)
 write.table(exp.rawdata,'/volumes/USR1/yiyun/Project/CSHL_workshop/input/input_count_matrix.txt',row.names = T,quote = F,sep = '\t')
 
 #cell type annotation dataframe
-anno = raw@meta.data %>% select(cellname, celltype)
+anno <- raw@meta.data %>% select(cellname, celltype)
 colnames(anno) = NULL
 write.table(anno,'/volumes/USR1/yiyun/Project/CSHL_workshop/input/input_cell_annotation.txt',row.names = F,quote = F,sep = '\t')
   
 gene chromosomal position annotation dataframe
 full.anno <- read.delim("/volumes/USR1/yiyun/Project/CSHL_workshop/input/gencode.hg38.v28.annotation.abs.band.bed", header = TRUE, stringsAsFactors=FALSE)
-gene_anno = full.anno %>% 
+gene_anno <- full.anno %>% 
     select(hgnc_symbol,chromosome_name,start_position, end_position) %>% 
     filter(hgnc_symbol %in% rownames(exp.rawdata)) %>% 
     filter(!duplicated(hgnc_symbol))
-rownames(gene_anno) = gene_anno$hgnc_symbol
-gene_anno = gene_anno %>% select(hgnc_symbol,chromosome_name,start_position,end_position)
-gene_anno$chromosome_name = paste0('chr',gene_anno$chromosome_name)
-colnames(gene_anno) = NULL
+rownames(gene_anno) <- gene_anno$hgnc_symbol
+gene_anno <- gene_anno %>% select(hgnc_symbol,chromosome_name,start_position,end_position)
+gene_anno$chromosome_name <- paste0('chr',gene_anno$chromosome_name)
+colnames(gene_anno) <- NULL
 write.table(gene_anno,'/volumes/USR1/yiyun/Project/CSHL_workshop/input/input_gene_annotation.txt',row.names = F,quote = F,sep = '\t')
 ```
 
@@ -243,13 +262,13 @@ write.table(gene_anno,'/volumes/USR1/yiyun/Project/CSHL_workshop/input/input_gen
 ```r
 #with ref
 library(infercnv)
-infercnv_obj = CreateInfercnvObject(raw_counts_matrix= './input_count_matrix.txt',
+infercnv_obj <- CreateInfercnvObject(raw_counts_matrix= './input_count_matrix.txt',
                                       annotations_file="./input_cell_annotation.txt",
                                       delim="\t",
                                       gene_order_file="./input_gene_annotation.txt",
                                       ref_group_names=c('Fibro', 'Mye', 'T'))
 #without ref
-infercnv_obj = CreateInfercnvObject(raw_counts_matrix= './input_count_matrix.txt',
+infercnv_obj <- CreateInfercnvObject(raw_counts_matrix= './input_count_matrix.txt',
                                       annotations_file="./input_cell_annotation.txt",
                                       delim="\t",
                                       gene_order_file="./input_gene_annotation.txt",
@@ -258,7 +277,7 @@ infercnv_obj = CreateInfercnvObject(raw_counts_matrix= './input_count_matrix.txt
 
 ### step3: After creating the infercnv_obj, you can then run the standard infercnv procedure via the built-in 'infercnv::run()' function
 ```r
-infercnv_obj = infercnv::run(infercnv_obj,
+infercnv_obj <- infercnv::run(infercnv_obj,
                                cutoff=0.1,  # use 1 for smart-seq, 0.1 for 10x-genomics
                                out_dir="/volumes/USR1/yiyun/Project/CSHL_workshop/output_infercnv_ref_normal/",  # dir is auto-created for storing outputs
                                cluster_by_groups=T,   # cluster
@@ -289,7 +308,7 @@ head(subclone)
 nrow(subclone) 
 
 #nrow(subclone) match to the number of Tumor cells previous annotated.
-raw = readRDS('/volumes/USR1/yiyun/Project/CSHL_workshop/input/input_seu.rds')
+raw <- readRDS('/volumes/USR1/yiyun/Project/CSHL_workshop/input/input_seu.rds')
 raw$celltype %>% table()
 
 subclone$Dendrogram.Group %>% table() # the number of subclone identified by inferCNV
