@@ -31,8 +31,14 @@ data(iris)                                      #Load a pre-built dataset
 ```
 
 # Basic Operators in R
+Rules for making variables in R:
+ * It must not start with a number
 
-# Math operators in R
+
+```R
+NumA=1                #Make a numeric variable NumA, and give it a value 1
+NumB=2                #Make a numeric variable NumB, and give it a value 2
+```
 
 # Data Structures in R
 
