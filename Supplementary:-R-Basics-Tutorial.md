@@ -92,10 +92,21 @@ table(VecA)
 VecG = rep(c(2,3),3) 
 table(VecG)
 unique(VecG)
+length(VecG)                                   # Show the number of elements in matrix VecG
 ```
-
+ 
 ### Matrices
-
+```R
+matrix(1:9)                                    # Make a matrix
+matrix(1:9,nrow=3,ncol=3)                      # How does it differ from the last command?
+matrix(1:9, 3, 3)                              # This will deliver the same outcome
+matrix(1:9,nrow=3,ncol=3,byrow=TRUE)           # How does it differ from the last command?
+MaxA <- matrix(1:9,nrow=3,ncol=3,byrow=TRUE)   # Make a matrix MaxA with 3rows and 3 columns 
+diag(c(6, 1, 6), 3, 3)                         # Make a diagonal matrix with 3 rows and 3 columns, filled by elements (6, 1, 6)
+diag(1, 3, 3)                                  # Make a diagonal matrix with 3 rows and 3 columns, filled by element 1
+dim(MaxA)                                      # Show the dimensions of matrix MaxA
+length(MaxA)                                   # Show the number of elements in matrix MaxA
+```
 ### List
 
 ### Data frames
