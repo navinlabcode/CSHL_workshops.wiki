@@ -43,3 +43,8 @@ NumB=2                #Make a numeric variable NumB, and give it a value 2
 # Data Structures in R
 
 # How to use loop in R
+
+# References
+https://www.r-project.org/about.html
+https://www.geeksforgeeks.org/r-tutorial/?ref=lbp
+https://www.codecademy.com/resources/docs/r/variables
