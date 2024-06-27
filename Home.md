@@ -20,15 +20,15 @@ Here are the list of workshops:
 | [Introduction to Spatial Transcriptomics](https://www.dropbox.com/scl/fi/jgedvo57hjuk9hs3vrw2u/CSHL_ST_Introduction_0703.pptx?rlkey=j0jxi4euw42mgn1rs9w6gp73d&st=y8jlk7vg&dl=0) | Ping Xu |
 | [scDNA data analysis using CopyKit](https://www.dropbox.com/scl/fi/xsd8n64qav7mow1yqurzj/CSHL_copykit.pdf?rlkey=e8ceum5ub2s44klkqmm0dsqgv&dl=0) | Kris Wang |
 
-All workshops can also be run the CSHL cluster through singularity images / containers which can pulled to other environment with singularity. However, this is not supported on older version of Mac OS. 
+All workshops can also be run on the CSHL cluster through Singularity images/containers, which can be pulled to other environments with Singularity. However, this is not supported on older versions of macOS. 
 
-Therefore, the older iMac workstations have had RStudio and R 4.4* or 4.2* installed as well as the libraries required for each of hands on workshops. If you would like to install R, RStudio or singularity and on your own computer, we will only be able to assist in off hours for the course. Note different versions of R and different library dependencies are required for each workshop, therefore we suggested you first try and use the singularity containers. If you only want to install one version, install R 4.4 and Seurat-5 as that will work best for the data analysis part of the workshops.
+Therefore, the older iMac workstations have had RStudio and R 4.4* or 4.2* installed, as well as the libraries required for each of the hands-on workshops. If you would like to install R, RStudio, or Singularity on your own computer, TAs may be able to assist during off-hours for the course. 
+
+**Note:** different versions of R and different library dependencies are required for each workshop; therefore, we suggest you first try using the Singularity containers. If you only want to install one version, install R 4.4 and Seurat 5, as that will work best for the data analysis part of the workshops.
 
 Installing instructions for singularity can be found here: [https://docs.sylabs.io/guides/3.0/user-guide/installation.html](https://docs.sylabs.io/guides/3.0/user-guide/installation.html).
 
-Macs and Windows will require different VM in order to have the correct Linux Kernel to run singularity.
-
-After the VM works you can install each of the environments. 
+Macs and Windows machines require different virtual machines (VMs) in order to have the correct Linux kernel to run Singularity. After the VM is operational, you can install each of the environments.
 
 ## To download the environments just run the following code:
 
