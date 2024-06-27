@@ -70,10 +70,10 @@ Creating Vectors:
 VecA = c(10,20,30,40,50)                               # Make a numeric vector VecA
 VecB = c("R2-D2","C-3PO","BB-8","IG-11","K-2SO")       # Make a string vector VecB
 VecC = 1:5                                             # Make a numeric vector between 2 numbers
-VecD = 1.1:5.5                                         # You can see that elements are 1 apart from each others
-VecE = seq(2,8, by=2)                                  
-VecF = rep(2,3)                                        
-VecG = rep(c(2,3),3)
+VecD = 1.1:5.5                                         # You can see that elements have an interval 1
+VecE = seq(2,8, by=2)                                  # Make a vector between 2 and 8, with interval 2
+VecF = rep(2,3)                                        # Make a vector with 2 repeated for 3 times
+VecG = rep(c(2,3),3)                                   # Make a vector with a combination repeated for 3 times
 ```
 ![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/5e4ad976-51ca-4f61-a71f-479f2bf1e748)
 ![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/3210062a-d0e5-4b36-a811-5f70253e0efb)
