@@ -35,3 +35,5 @@ data(iris)                                      #Load a pre-built dataset
 # Math operators in R
 
 # Data Structures in R
+
+# How to use loop in R
