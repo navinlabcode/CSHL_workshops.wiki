@@ -13,6 +13,22 @@
       * Memory-intensive
       * Not ideal for big data
 
+Options for running R:
+  * R console
+  * Rstudio IDE
+
+Some basic commands in R:
+```R
+?ls                                             #Get help of a specific function
+help.search                                     #Search R help files for a word or phrase
+heap(package = 'Seurat')                        #Find help for a package
+getwd()                                         #Get the current working directory
+setwd('/path/to/desired/directory')             #Set a new working directory as desired
+install.packages('Seurat')                      #Download and install packages from CRAN
+library(Seurat)                                 #Load packages
+Seurat::RunPCA                                  #Call a specific function from a specific package
+data(iris)                                      #Load a pre-built dataset
+```
 
 # Basic Operators in R
 
