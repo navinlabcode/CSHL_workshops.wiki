@@ -1,10 +1,10 @@
 # Introduction to R
 
-* R is one of the most used programming languages for statistical computing , data analysis and visualization
-* R is free and open-source
+* R is one of the most used programming languages for statistical computing, data analysis and visualization
+* Free and open-source
 * Runs on all major platforms
 * Can import Python modules and/or scripts
-* Pros and Cons for R:
+* Pros and Cons of R:
   * Pros:
       * Ideal for data visualization
       * Huge community for developers
@@ -19,9 +19,9 @@ Options for running R:
 
 Some basic commands in R:
 ```R
-?ls                                             #Get help of a specific function
+?ls                                             #Get help on a specific function
 help.search                                     #Search R help files for a word or phrase
-heap(package = 'Seurat')                        #Find help for a package
+help(package = 'Seurat')                        #Find help for a package
 getwd()                                         #Get the current working directory
 setwd('/path/to/desired/directory')             #Set a new working directory as desired
 install.packages('Seurat')                      #Download and install packages from CRAN
