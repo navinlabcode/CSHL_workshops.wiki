@@ -1,10 +1,10 @@
 # Introduction to R
 
-* R is one of the most used programming languages for statistical computing, data analysis and visualization
-* Free and open-source
+* R is one of the most used programming languages for statistical computing , data analysis and visualization
+* R is free and open-source
 * Runs on all major platforms
 * Can import Python modules and/or scripts
-* Pros and Cons of R:
+* Pros and Cons for R:
   * Pros:
       * Ideal for data visualization
       * Huge community for developers
@@ -19,9 +19,9 @@ Options for running R:
 
 Some basic commands in R:
 ```R
-?ls                                             #Get help on a specific function
+?ls                                             #Get help of a specific function
 help.search                                     #Search R help files for a word or phrase
-help(package = 'Seurat')                        #Find help for a package
+heap(package = 'Seurat')                        #Find help for a package
 getwd()                                         #Get the current working directory
 setwd('/path/to/desired/directory')             #Set a new working directory as desired
 install.packages('Seurat')                      #Download and install packages from CRAN
@@ -32,19 +32,65 @@ data(iris)                                      #Load a pre-built dataset
 
 # Basic Operators in R
 Rules for making variables in R:
- * It must not start with a number
+ * It must not start with a number or underscore(_).
+ * The name can be a combination of letters, numbers, period(.) and underscore(_). (no hyphen(-))
+ * Variable names are case-sensitive.
+ * If the first letter of name is period, the second letter cannot be a number.
+ * Words that are already in use (such as TRUE / FALSE / print) cannot be used as variable names.
 
 
 ```R
-NumA=1                #Make a numeric variable NumA, and give it a value 1
-NumB=2                #Make a numeric variable NumB, and give it a value 2
+NumA=24                # Make a numeric variable NumA, and give it a value 24
+NumB=37                # Make a numeric variable NumB, and give it a value 37
+NumA <- 24             # Assign value with arrow sign
+24   -> NumA           # Forward assignment
+NumA + NumB            # Sum two variables
+NumA - NumB            # Subtract two variables
+NumA * NumB            # Multiply two variables
+NumA / NumB            # Divide two variables
+NumA ^ 2               # Exponentiation of a variable
+
 ```
 
 # Data Structures in R
+## The most essential data structures used in R include: 
+* Arrays
+  * Vectors  (uni-dimensional array)
+  * Matrices (two-dimensional array)
+* Lists
+* Dataframes
+* Tibbles
+* Factors
+
+### Vectors
+Vectors are Uni-dimentional array of **fixed data type**
+
+Creating Vectors:
+```R
+VecA = c(10,20,30,40,50)                               # Make a numeric vector VecA
+VecB = c("R2-D2","C-3PO","BB-8","IG-11","K-2SO")       # Make a string vector VecB
+VecC = 1:5                                             # Make a numeric vector between 2 numbers
+VecD = 1.1:5.5                                         # You can see that elements are 1 apart from each others
+VecE = seq(2,8, by=2)                                  
+VecF = rep(2,3)                                        
+VecG = rep(c(2,3),3)
+```
+![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/5e4ad976-51ca-4f61-a71f-479f2bf1e748)
+![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/3210062a-d0e5-4b36-a811-5f70253e0efb)
+![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/ed5b55f2-c684-4c6c-86b2-fe7d400f0a21)
+![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/74b810b9-6a5a-48ae-a8c8-41be05642aca)
+![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/10771358-6c8f-4cab-af63-c1a89a5ba3da)
+
+
+
 
 # How to use loop in R
 
 # References
-https://www.r-project.org/about.html
-https://www.geeksforgeeks.org/r-tutorial/?ref=lbp
+https://www.r-project.org/about.html 
+
+https://www.geeksforgeeks.org/r-tutorial/?ref=lbp 
+
 https://www.codecademy.com/resources/docs/r/variables
+
+https://www.starwars.com/databank/
