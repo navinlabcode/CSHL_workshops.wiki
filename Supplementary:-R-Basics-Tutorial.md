@@ -81,7 +81,28 @@ VecG = rep(c(2,3),3)                                   # Make a vector with a co
 ![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/74b810b9-6a5a-48ae-a8c8-41be05642aca)
 ![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/10771358-6c8f-4cab-af63-c1a89a5ba3da)
 
+Functions you can do with vectors:
+```R
+VecB = c("R2-D2","C-3PO","BB-8","IG-11","K-2SO")
+sort(VecB)
+rev(VecB)
+VecB<-sort(VecB)
+VecA = c(10,20,30,40,50)
+table(VecA)
+VecG = rep(c(2,3),3) 
+table(VecG)
+unique(VecG)
+```
 
+### Matrices
+
+### List
+
+### Data frames
+
+### Tibbles
+
+### Factors
 
 
 # How to use loop in R
