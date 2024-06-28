@@ -438,8 +438,46 @@ for (i in 1:5) {                         # create a histogram for each column�
 ![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/73224d33-5519-4c8f-a848-47ac70a0ed09)
 --
 
+# Functions in R
+```R
+function_name <- function(parameters){
+  function body 
+}
+
+hello_world <- function(){
+    'Hello, World!'
+}
+print(hello_world())
+
+circumference <- function(r=1){
+    2*pi*r
+}
+print(circumference())
+print(circumference(2))
+
+sum_two_nums <- function(x, y){
+    x + y
+}
+print(sum_two_nums(1, 2))
+
+mean_median <- function(vector){
+    mean <- mean(vector)
+    median <- median(vector)
+    return(c(mean, median))
+}
+print(mean_median(c(1, 1, 1, 2, 3)))
+
+subtract_two_nums <- function(x, y){
+    x - y
+}
+print(subtract_two_nums(x=3, y=1))
+print(subtract_two_nums(y=1, x=3))
 
 
+calculate_calories_women <- function(weight, height, age){
+    (10 * weight) + (6.25 * height) - (5 * age) - 161
+}
+print(calculate_calories_women(age=30, 60, 165))
 ```
 
 # References
