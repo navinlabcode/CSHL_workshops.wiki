@@ -98,6 +98,9 @@ VecG = rep(c(2,3),3)
 table(VecG)
 unique(VecG)
 length(VecG)                                   # Show the number of elements in matrix VecG
+append(VecG, 8)
+VecG = append(VecG, 8)
+print(VecG)
 ```
  
 ### Matrices
@@ -151,16 +154,43 @@ ListA = c(Count, Friends)
 print(ListA)
 ListB = list(Count, Friends) 
 print(ListB) 
-ListC = list(number = Count, name = Friends) 
+ListC = list("number" = Count, "name" = Friends) 
 str(ListC)
 print(ListC) 
 ```
 
-Commands for accessing elements in R list:
+Commands for accessing components in R list:
 ```R
-print(ListC$Friends)
-print(ListC$Count)
+print(ListC$name)
+print(ListC$number)
+print(ListC[[1]])
+print(ListC[[2]])
+print(ListC[[1]][c(1,6)])
 ```
+Commands for modifying components in a R list:
+```R
+print(ListC$number)
+ListC[[1]][7]=7
+print(ListC)
+append(ListC[[1]], 8)
+print(ListC)
+```
+Commands for concatenating / merging R lists
+```R
+VecA = c(1,2,3,4,5)                                
+VecB = c("R2-D2","C-3PO","BB-8","IG-11","K-2SO")       
+SW <- list(index = VecA, Android = VecB)
+print(SW)
+Count = 1:6
+Names = c("Rachel", "Monica", "Phoebe", "Joey", "Chandler", "Ross")
+Friends = list("index" = Count, "Names" = Names) 
+print(Friends)
+ListD = c(SW, Friends)
+str(ListD)
+ListE = list(SW, Friends)
+str(ListE)
+```
+
 ### Data frames
 Data frames are collection of vectors with same lengths. It can be similar to matrices, but each column can be of different data type.
 
