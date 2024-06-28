@@ -155,15 +155,21 @@ ListC = list(number = Count, name = Friends)
 str(ListC)
 print(ListC) 
 ```
+
+Commands for accessing elements in R list:
+```R
+print(ListC$Friends)
+print(ListC$Count)
+```
 ### Data frames
 Data frames are collection of vectors with same lengths. It can be similar to matrices, but each column can be of different data type.
 
 Commands for creating data frames:
 ```R
-MatA<-matrix(1:9,nrow=3,ncol=3,byrow=TRUE) 
+MatA <- matrix(1:9,nrow=3,ncol=3,byrow=TRUE) 
 MatA[which(a$d %in% 5),] 
 MatA[which(as.data.frame(MatA)$d %in% 5),] 
-dfA<-as.data.frame(MatA) 
+dfA <- as.data.frame(MatA) 
 print(dfA)
 ```
 ### Tibbles
