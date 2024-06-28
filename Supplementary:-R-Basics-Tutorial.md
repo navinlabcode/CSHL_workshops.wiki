@@ -195,7 +195,7 @@ str(ListE)
 ### Data frames
 Data frames are collection of vectors with same lengths. It can be similar to matrices, but each column can be of different data type.
 
-Commands for creating data frames:
+Comparison of matrices and data frames:
 ```R
 MatA <- matrix(1:9,nrow=3,ncol=3,byrow=TRUE) 
 MatA[which(a$d %in% 5),] 
@@ -203,10 +203,112 @@ MatA[which(as.data.frame(MatA)$d %in% 5),]
 dfA <- as.data.frame(MatA) 
 print(dfA)
 ```
+Commands for creating R data frames:
+```R
+dfA <- data.frame(
+	id = c(1:6), 
+	name = c("Rachel", "Monica", "Phoebe", "Joey", "Chandler", "Ross")
+)
+summary(dfA)
+print(dfA$name)
+dfA$LastName<-c("Green", "Geller", "Buffay", "Tribbiani", "Bing", "Geller")
+print(dfA)
+```
+
+Commands for accessing items in data frames:
+```R
+print(dfA)
+dfA[1]
+dfA[[1]]
+dfA[['name']]
+dfA$name
+dim(dfA)
+```
+Commands for adding / removing data in data frame
+```R
+# Adding a new row
+NewRow<-c(7, "Jack", "Geller")
+dfA <- rbind(dfA, NewRow)
+dfA
+# Adding a new column
+NewColumn <- c(234, 234, 234, 234, 234, 234, 22)
+dfA <- cbind(dfA, NewColumn)
+dfA
+colname(dfA)[ncol[dfA]] <- "Episodes"
+dfA
+# making subsets from data frames
+subset(dfA, id != 7)
+dfA[,-ncol(dfA)]
+```
 ### Tibbles
+Tibble is considered an enhanced version of data frame in R
+ * A Tibble never alters the input type.
+ * With Tibble, there is no need for us to be bothered about the automatic changing of characters to strings.
+ * Tibbles can also contain columns that are the lists.
+ * We can also use non-standard variable names in Tibble.
+ * We can start the name of a Tibble with a number, or we can also contain space.
+ * To utilize these names, we must mention them in backticks.
+ * Tibble only recycles the vectors with a length of 1.
+ * Tibble has no row names.
+ * When printing the content of a tibble object, only top 10 rows will be shown.
+
+Commands for tibbles:
+```R
+# To use tibble, we will need to load tibble package 
+library(tibble)
+mtcars
+as_tibble(mtcars)
+class(mtcars)
+
+dfA <- data.frame(
+	id = c(1:6), 
+	name = c("Rachel", "Monica", "Phoebe", "Joey", "Chandler", "Ross"),
+        LastName= c("Green", "Geller", "Buffay", "Tribbiani", "Bing", "Geller")
+)
+row.names(dfA)<-c("one","two","three","four","five","six")
+dfA
+> as.tibble(dfA)
+tblA <- as.tibble(dfA)
+tblA
+```
 
 ### Factors
+Factor is a data structure that categorically representing the data.
 
+For more information, please check https://www.geeksforgeeks.org/r-factors/?ref=lbp 
+
+Commands for creating R factors
+```R
+VecA <- c("female", "male", "male", "female")
+VecA
+## [1] "female" "male"   "male"   "female"
+FacA <- factor(VecA)
+FacA
+## [1] female male   male   female
+## Levels: female male
+
+FacB <- factor(c("female", "male", "male", "female"), levels = c("female", "transgender", "male"))
+FacB
+## [1] female male   male   female
+## Levels: female transgender male
+levels(FacB)
+```
+Commands for accessing elements of a R factor
+```R
+FacB <- factor(c("female", "male", "male", "female"))
+FacB[3]
+## [1] male
+## Levels: female male
+```
+Factors in data frames:
+```R
+age <- c(40, 49, 48, 40, 67, 52, 53) 
+salary <- c(103200, 106200, 150200, 10606, 10390, 14070, 10220) 
+gender <- factor(c("male", "male", "transgender", "female", "male", "female", "transgender")) 
+employee<- data.frame(age, salary, gender) 
+print(employee) 
+print(is.factor(employee$gender))
+```
 
 # How to use loop in R
 
@@ -218,3 +320,7 @@ https://www.geeksforgeeks.org/r-tutorial/?ref=lbp
 https://www.codecademy.com/resources/docs/r/variables
 
 https://www.starwars.com/databank/
+
+https://www.educative.io/answers/what-is-tibble-versus-data-frame-in-r
+
+https://github.com/rstudio/cheatsheets/blob/main/data-import.pdf
