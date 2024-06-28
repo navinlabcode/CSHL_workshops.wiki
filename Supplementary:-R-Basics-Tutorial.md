@@ -81,9 +81,12 @@ VecG = rep(c(2,3),3)                                   # Make a vector with a co
 ![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/74b810b9-6a5a-48ae-a8c8-41be05642aca)
 ![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/10771358-6c8f-4cab-af63-c1a89a5ba3da)
 
-Functions you can do with vectors:
+Commands to modify vectors:
 ```R
 VecB = c("R2-D2","C-3PO","BB-8","IG-11","K-2SO")
+VecB[1]
+VecB[-4]
+Vec[1:3]
 sort(VecB)
 rev(VecB)
 VecB<-sort(VecB)
@@ -96,16 +99,42 @@ length(VecG)                                   # Show the number of elements in 
 ```
  
 ### Matrices
+Matrices are 2-dimensional array with fixed data type. It can be all numbers or all letters.
+
+Commands for creating matrices:
 ```R
 matrix(1:9)                                    # Make a matrix
 matrix(1:9,nrow=3,ncol=3)                      # How does it differ from the last command?
 matrix(1:9, 3, 3)                              # This will deliver the same outcome
 matrix(1:9,nrow=3,ncol=3,byrow=TRUE)           # How does it differ from the last command?
-MaxA <- matrix(1:9,nrow=3,ncol=3,byrow=TRUE)   # Make a matrix MaxA with 3rows and 3 columns 
 diag(c(6, 1, 6), 3, 3)                         # Make a diagonal matrix with 3 rows and 3 columns, filled by elements (6, 1, 6)
 diag(1, 3, 3)                                  # Make a diagonal matrix with 3 rows and 3 columns, filled by element 1
-dim(MaxA)                                      # Show the dimensions of matrix MaxA
-length(MaxA)                                   # Show the number of elements in matrix MaxA
+MatA <- matrix(1:9,nrow=3,ncol=3,byrow=TRUE)   # Make a matrix MaxA with 3rows and 3 columns 
+dim(MatA)                                      # Show the dimensions of matrix MaxA
+length(MatA)                                   # Show the number of elements in matrix MaxA
+rownames(MatA) = c("a", "b", "c")              # Assign row names to matrix MaxA
+colnames(MatA) = c("d", "e", "f")              # Assign column names to matrix MaxA
+print(MatA)
+```
+Commands for accessing elements in a matrix:
+```R
+MatA[2,]                                       # Accessing the 2nd row of matrix MaxA
+MatA[,2]                                       # Accessing the 2nd column of matrix MaxA
+MatA[2,2]                                      # Accessing the element of matrix MaxA on 2nd row, 2nd column
+MatA["b",3]                                    # Search for row named "b", and print the element on 3rd column
+MatA[1:2,1:3]                                  # Show a subset of matrix MaxA subtracted from first 2 rows, first 3 columns
+```
+
+Commands for modifying a matrix:
+```R
+MatA <- matrix(1:9, 3, 3, byrow=TRUE)
+MatB <- matrix(10:12, 1, 3, byrow=TRUE)
+MatC <- rbind(MatA, MatB)
+print(MatC)
+MatD <- matrix(10:12, 3, 1, byrow=TRUE)
+MatE <- cbind(MatA, MatD)
+print(MatE)
+t(MatA)                                        # Transpose MaxA
 ```
 ### List
 
