@@ -311,6 +311,133 @@ print(is.factor(employee$gender))
 ```
 
 # How to use loop in R
+What is a loop?
+The term _looping_, _cycling_, _iterating_ are all equivalent to replicating steps. There are 3 ways to execute automated multi-step processes in R:
+ 1. For loop
+ 2. While loop
+ 3. Repeat loop
+
+![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/af89e7af-bd14-4763-aa8c-643df59cfdc7)
+
+For loop in R:
+```R
+for (var in vector)
+ {
+   statement(s)    
+}
+# For example
+for(i in 1:5){
+    print(i)
+}
+## [1] 1
+## [1] 2
+## [1] 3
+## [1] 4
+## [1] 5
+
+# example 2 
+for (i in 1: 4)
+{
+    print(i ^ 2)
+}
+## [1] 1
+## [1] 4
+## [1] 9
+## [1] 16
+
+# example 3
+for (i in c("John", "Jeff", "Joseph", "Mary")){
+    print(i)
+}
+
+# example 4
+for (i in c("John", "Jeff", "Joseph", "Mary")){
+    print(paste(i," has a little lamb"))
+}
+
+# example 5
+VecX <- c(-8, 9, 11, 45)
+for (i in VecX)
+{
+    print(i)
+}
+## [1] -8
+## [1] 9
+## [1] 11
+## [1] 45
+```
+For loop can have nested structure
+```R
+for (i in 1:3)
+{
+    for (j in 1:i)
+    {
+        print(i * j)
+    }
+}
+## [1] 1
+## [1] 2
+## [1] 4
+## [1] 3
+## [1] 6
+## [1] 9
+```
+
+Jump statements in R for loop
+```R
+for (i in c(3, 6, 23, 19, 0, 21))
+{
+    if (i == 0)
+    {
+        break
+    }
+   print(i)
+}
+print("Outside Loop")
+## [1] 3
+## [1] 6
+## [1] 23
+## [1] 19
+## [1] "Outside Loop"
+```
+Next statements in R for loops:
+```R
+for (i in c(3, 6, 23, 19, 0, 21))
+{
+    if (i == 0)
+    {
+        next
+    }
+    print(i)
+}
+print('Outside Loop')
+## [1] 3
+## [1] 6
+## [1] 23
+## [1] 19
+## [1] 21
+## [1] "Outside Loop"
+```
+Creating multiple plots within a for loop
+```R
+# create a matrix of data
+mat <- matrix(rnorm(100), ncol = 5) 
+# set up the plot layout
+par(mfrow = c(2,3))
+
+# loop over columns of the matrix
+```R
+for (i in 1:5) {                         # create a histogram for each column  
+            hist(mat[, i], main = paste("Column", i), xlab = "Values", col = "lightorange")
+}
+```
+
+![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/73224d33-5519-4c8f-a848-47ac70a0ed09)
+--
+
+
+
+```
 
 # References
 https://www.r-project.org/about.html 
