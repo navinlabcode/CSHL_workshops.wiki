@@ -1,4 +1,6 @@
-# Introduction to R
+# Introduction to R 
+![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/6786410f-8f1c-4bfe-9f55-ef80f5fe55aa)
+
 
 * R is one of the most used programming languages for statistical computing , data analysis and visualization
 * R is free and open-source
@@ -40,15 +42,15 @@ Rules for making variables in R:
 
 
 ```R
-NumA=24                # Make a numeric variable NumA, and give it a value 24
-NumB=37                # Make a numeric variable NumB, and give it a value 37
-NumA <- 24             # Assign value with arrow sign
-24   -> NumA           # Forward assignment
-NumA + NumB            # Sum two variables
-NumA - NumB            # Subtract two variables
-NumA * NumB            # Multiply two variables
-NumA / NumB            # Divide two variables
-NumA ^ 2               # Exponentiation of a variable
+NumA = 24                # Make a numeric variable NumA, and give it a value 24
+NumB = 37                # Make a numeric variable NumB, and give it a value 37
+NumA <- 24               # Assign value with arrow sign
+24   -> NumA             # Forward assignment
+NumA + NumB              # Sum two variables
+NumA - NumB              # Subtract two variables
+NumA * NumB              # Multiply two variables
+NumA / NumB              # Divide two variables
+NumA ^ 2                 # Exponentiation of a variable
 
 ```
 
@@ -141,7 +143,7 @@ A R list is a uni-dimentional, heterogeneous data structure.
 
 It can be a list of vectors, a list of matrices, a list of characters, a list of functions… etc.
 
-
+Commands for creating a R list (and comparison to matrices)
 ```R
 Count=1:6
 Friends = c("Rachel", "Monica", "Phoebe", "Joey", "Chandler", "Ross")
@@ -150,10 +152,20 @@ print(ListA)
 ListB = list(Count, Friends) 
 print(ListB) 
 ListC = list(number = Count, name = Friends) 
+str(ListC)
 print(ListC) 
 ```
 ### Data frames
+Data frames are collection of vectors with same lengths. It can be similar to matrices, but each column can be of different data type.
 
+Commands for creating data frames:
+```R
+MatA<-matrix(1:9,nrow=3,ncol=3,byrow=TRUE) 
+MatA[which(a$d %in% 5),] 
+MatA[which(as.data.frame(MatA)$d %in% 5),] 
+dfA<-as.data.frame(MatA) 
+print(dfA)
+```
 ### Tibbles
 
 ### Factors
