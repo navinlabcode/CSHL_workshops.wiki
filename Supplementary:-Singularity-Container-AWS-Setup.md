@@ -3,7 +3,7 @@
   
 # You'll need a docker login and a AWS login.
 
-Follow this to make a EC2 instance.
+Follow this to make an EC2 instance.
 https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/get-set-up-for-amazon-ec2.html
 
 ### Set these settings for the EC2 instance.
@@ -22,7 +22,7 @@ chmod 400 ~/Downloads/newkey2.pem
 ssh -i <path to pem> ubuntu@<public ip4>
 ```bash
 ssh -i <YOURPEMKEY> ubuntu@<PUBLICIP>
- #these are my pem keys and public IPs for my EC2 instance, yours will differ
+ #these are my pem keys and public IPs for my EC2 instance, yours will be different
 ```
 
 
@@ -79,7 +79,7 @@ export VERSION=4.1.0 && \
     make -C builddir && \
     sudo make -C builddir install
 
-## Install docker and use to pull the ubuntu image. ##
+## Install docker and use it to pull the ubuntu image. ##
 #Convert ubuntu image to sif file for building our own SIFs
 cd 
 curl -fsSL https://get.docker.com -o get-docker.sh
@@ -93,8 +93,8 @@ sudo chmod 666 /var/run/docker.sock
 
 # Detailed singularity file creations.
 
-Plan is to build singularity files on AWS server to get around MDA block of conda and conda-forge. 
-Then bootstrap off that image to include the relevant data files once its on GEO.
+We plan to build singularity files on the AWS server to get around MDA block of conda and conda-forge. 
+Then, we will bootstrap off that image to include the relevant data files once its on GEO.
 I ended up using 
 
 ## Single cell RNA
