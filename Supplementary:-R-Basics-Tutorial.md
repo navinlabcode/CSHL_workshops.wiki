@@ -354,7 +354,10 @@ for (i in c("John", "Jeff", "Joseph", "Mary")){
 for (i in c("John", "Jeff", "Joseph", "Mary")){
     print(paste(i," has a little lamb"))
 }
-
+## [1] "John  has a little lamb"
+## [1] "Jeff  has a little lamb"
+## [1] "Joseph  has a little lamb"
+## [1] "Mary  has a little lamb"
 # example 5
 VecX <- c(-8, 9, 11, 45)
 for (i in VecX)
