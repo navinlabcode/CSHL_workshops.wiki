@@ -137,7 +137,21 @@ print(MatE)
 t(MatA)                                        # Transpose MaxA
 ```
 ### List
+A R list is a uni-dimentional, heterogeneous data structure.
 
+It can be a list of vectors, a list of matrices, a list of characters, a list of functions… etc.
+
+
+```R
+Count=1:6
+Friends = c("Rachel", "Monica", "Phoebe", "Joey", "Chandler", "Ross")
+ListA = c(Count, Friends) 
+print(ListA)
+ListB = list(Count, Friends) 
+print(ListB) 
+ListC = list(number = Count, name = Friends) 
+print(ListC) 
+```
 ### Data frames
 
 ### Tibbles
