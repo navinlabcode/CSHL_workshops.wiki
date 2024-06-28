@@ -139,7 +139,8 @@ print(MatC)
 MatD <- matrix(10:12, 3, 1, byrow=TRUE)
 MatE <- cbind(MatA, MatD)
 print(MatE)
-t(MatA)                                        # Transpose MaxA
+summary(MatE)
+t(MatA)                                        # Transpose MatA
 ```
 ### List
 A R list is a uni-dimentional, heterogeneous data structure.
