@@ -65,7 +65,7 @@ NumA ^ 2               # Exponentiation of a variable
 ### Vectors
 Vectors are Uni-dimentional array of **fixed data type**
 
-Creating Vectors:
+Creating Vectors: (Try print() to see the results)
 ```R
 VecA = c(10,20,30,40,50)                               # Make a numeric vector VecA
 VecB = c("R2-D2","C-3PO","BB-8","IG-11","K-2SO")       # Make a string vector VecB
