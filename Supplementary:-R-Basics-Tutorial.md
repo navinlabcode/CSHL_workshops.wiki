@@ -534,8 +534,81 @@ S4A
 
 ```
 
-# Tidyverse
+# Practive with Tidyverse: Data selection and filtering in tibbles
+![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/992cba4c-195c-4572-8ab3-7ddff4db7f89)
+Tidyverse is a collection of R packages designed for data science. It includes tools for data manipulation, visualization, and modeling, all sharing an underlying philosophy and common APIs. The core packages of Tidyverse, as shown in the graph, are:
+ * ggplot2
+ * dplyr
+ * tidyr
+ * readr
+ * purrr
+ * tibble
+ * stringr
+ * forcats
+For details, please check https://www.tidyverse.org/
+## Filterring and subsetting your data
+Tidyverse (specifically dplyr) comes with functions to manipulate your data, in which all functions take tibble as their first argument, and return a tibble as output. Selecting columns and logically subsetting your dataset play tremendous rule in most of bioinformatic data analysis.
+```R
+TibA <- tibble(
+  name = c("Timothy", "Ricky", "Bob", "Shawn", "Eric", "Tat", "Max"),
+  age = c(35, 30, 34, 42, 45, 43, 12),
+  city = c("Pittsburgh", "ShangHai", "Sacramento", "Dallas", "Irvine", "Austin", "Houston"),
+  weight = c(160, 168, 172, 195, 180, 175, 140),
+  height = c(183, 180, 181, 168, 178, 175, 132)
+)
+select(TibA, name, city, height)
+## # A tibble: 7 × 3
+##   name    city       height
+##   <chr>   <chr>       <dbl>
+## 1 Timothy Pittsburgh    183
+## 2 Ricky   ShangHai      180
+## 3 Bob     Sacramento    181
+## 4 Shawn   Dallas        168
+## 5 Eric    Irvine        178
+## 6 Tat     Austin        175
+## 7 Max     Houston       132
 
+select(TibA, 2,4)
+## # A tibble: 7 × 2
+##     age weight
+##   <dbl>  <dbl>
+## 1    35    160
+## 2    30    168
+## 3    34    172
+## 4    42    195
+## 5    45    180
+## 6    43    175
+## 7    12    140
+
+select(TibA, -city)
+
+## # A tibble: 7 × 4
+##   name      age weight height
+##   <chr>   <dbl>  <dbl>  <dbl>
+## 1 Timothy    35    160    183
+## 2 Ricky      30    168    180
+## 3 Bob        34    172    181
+## 4 Shawn      42    195    168
+## 5 Eric       45    180    178
+## 6 Tat        43    175    175
+## 7 Max        12    140    132
+
+filter(TibA, Height>=170)
+## # A tibble: 5 × 5
+##   name      age city       weight height
+##   <chr>   <dbl> <chr>       <dbl>  <dbl>
+## 1 Timothy    35 Pittsburgh    160    183
+## 2 Ricky      30 ShangHai      168    180
+## 3 Bob        34 Sacramento    172    181
+## 4 Eric       45 Irvine        180    178
+## 5 Tat        43 Austin        175    175
+
+filter(TibA, name == "Shawn")
+## # A tibble: 1 × 5
+##   name    age city   weight height
+##   <chr> <dbl> <chr>   <dbl>  <dbl>
+## 1 Shawn    42 Dallas    195    168
+```
 # References
 https://www.r-project.org/about.html 
 
