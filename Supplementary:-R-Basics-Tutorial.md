@@ -536,6 +536,7 @@ S4A
 
 # Practive with Tidyverse: Data selection and filtering in tibbles
 ![image](https://github.com/navinlabcode/CSHL_workshops/assets/21364179/992cba4c-195c-4572-8ab3-7ddff4db7f89)
+
 Tidyverse is a collection of R packages designed for data science. It includes tools for data manipulation, visualization, and modeling, all sharing an underlying philosophy and common APIs. The core packages of Tidyverse, as shown in the graph, are:
  * ggplot2
  * dplyr
