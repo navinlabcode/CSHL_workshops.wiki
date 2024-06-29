@@ -439,46 +439,102 @@ for (i in 1:5) {                         # create a histogram for each column�
 --
 
 # Functions in R
+Example 1
 ```R
 function_name <- function(parameters){
   function body 
 }
-
+```
+Example 2
+```R
 hello_world <- function(){
     'Hello, World!'
 }
 print(hello_world())
-
+```
+Example 3
+```R
 circumference <- function(r=1){
     2*pi*r
 }
 print(circumference())
 print(circumference(2))
-
+```
+Example 4
+```R
 sum_two_nums <- function(x, y){
     x + y
 }
 print(sum_two_nums(1, 2))
-
+```
+Example 5
+```R
 mean_median <- function(vector){
     mean <- mean(vector)
     median <- median(vector)
     return(c(mean, median))
 }
 print(mean_median(c(1, 1, 1, 2, 3)))
-
+```
+Example 6
+```R
 subtract_two_nums <- function(x, y){
     x - y
 }
 print(subtract_two_nums(x=3, y=1))
 print(subtract_two_nums(y=1, x=3))
-
-
+```
+Example 7
+```R
 calculate_calories_women <- function(weight, height, age){
     (10 * weight) + (6.25 * height) - (5 * age) - 161
 }
 print(calculate_calories_women(age=30, 60, 165))
 ```
+
+# S4 data
+## What is a S3 object?
+An S3 object is a base type with at least a class attribute (other attributes may be used to store other data). 
+Basically, a list with its class attribute set to some class name, is an S3 object.
+## What's the difference between S3 and S4 object?
+ * S3 is relatively simple but also informal. They don't have formal definitions for classes and methods, while S4 has rigorous definitions for them.
+ * S4 classes are defined using the setClass() function, which specifies the 'slots' used with specific data type. S3 in the other hand, is basically a list with a class attribute without formal rules.
+## What's the benefit of using S4?
+ * S4 allows for formal definition of classes and slots, which ensure that the object have a specific structure and thus provide a clear and consistent framework. This makes S4 suitable for object-oriented programming in R over S3, especially when it comes to more complex and structured applications. In contrast, the informal structure of S3 may lead to inconsistency.
+
+Commands for creating S3 and S4 objects
+```R
+S3A <- list(name = "apple", color = "red", flavor = "sweet and sour")
+class(S3A) <- "Fruit"
+S3A
+## $name
+## [1] "apple"
+## 
+## $color
+## [1] "red"
+## 
+## $flavor
+## [1] "sweet and sour"
+## 
+## attr(,"class")
+## [1] "Fruit"
+
+setClass("fruit", slots = list(name = "character", color = "character", flavor = "character"))
+S4A <- new("fruit", name = "apple", color = "red", flavor = "sweet and sour")
+S4A
+## An object of class "fruit"
+## Slot "name":
+## [1] "apple"
+## 
+## Slot "color":
+## [1] "red"
+## 
+## Slot "flavor":
+## [1] "sweet and sour"
+
+```
+
+# Tidyverse
 
 # References
 https://www.r-project.org/about.html 
