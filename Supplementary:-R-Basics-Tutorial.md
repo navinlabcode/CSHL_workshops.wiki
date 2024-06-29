@@ -624,3 +624,5 @@ https://www.educative.io/answers/what-is-tibble-versus-data-frame-in-r
 https://github.com/rstudio/cheatsheets/blob/main/data-import.pdf
 
 https://www.programiz.com/r/s4-class
+
+https://www.tidyverse.org/
