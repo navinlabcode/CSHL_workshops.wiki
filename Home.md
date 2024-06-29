@@ -17,7 +17,7 @@ Here are the list of workshops:
 
 | Lecture | Instructors |
 | :--- | :--- |
-| [Introduction to Spatial Transcriptomics](https://www.dropbox.com/scl/fi/jgedvo57hjuk9hs3vrw2u/CSHL_ST_Introduction_0703.pptx?rlkey=j0jxi4euw42mgn1rs9w6gp73d&st=y8jlk7vg&dl=0) | Ping Xu |
+| [Introduction to Spatial Transcriptomics](https://www.dropbox.com/scl/fi/opq7bjdfhohoxxp33gk5z/CSHL_ST_Introduction_0703.pptx?rlkey=u6n4bou08apf4mmcrf0cfxt2b&st=zcuzmzqj&dl=0) | Ping Xu |
 | [scDNA data analysis using CopyKit](https://www.dropbox.com/scl/fi/xsd8n64qav7mow1yqurzj/CSHL_copykit.pdf?rlkey=e8ceum5ub2s44klkqmm0dsqgv&dl=0) | Kris Wang |
 
 
