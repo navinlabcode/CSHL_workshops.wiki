@@ -20,10 +20,10 @@ Here are the list of workshops:
 | [Introduction to Spatial Transcriptomics](https://www.dropbox.com/scl/fi/jgedvo57hjuk9hs3vrw2u/CSHL_ST_Introduction_0703.pptx?rlkey=j0jxi4euw42mgn1rs9w6gp73d&st=y8jlk7vg&dl=0) | Ping Xu |
 | [scDNA data analysis using CopyKit](https://www.dropbox.com/scl/fi/xsd8n64qav7mow1yqurzj/CSHL_copykit.pdf?rlkey=e8ceum5ub2s44klkqmm0dsqgv&dl=0) | Kris Wang |
 
-Workshop materials can be easily run on the iMacs in the Hershey lab. To enable the [conda](https://docs.anaconda.com/miniconda/) environment pre-setup for the workshop, run in the terminal:
-```bash
-conda activate course4.3
-```
+
+## Running workshop in Hershey Lab
+
+Workshop materials can be easily run on the iMacs in the Hershey lab and we highly recommend you to do so. We made a [conda](https://docs.anaconda.com/miniconda/) environment with all the r-packages pre-installed for the workshop.
 [RStudio](https://posit.co/download/rstudio-desktop/) provides a user-friendly IDE for R-users. We highly recommend using RStudio IDE during the workshop. To launch RStudio, open a new terminal and make sure you are not in any conda environment by typing this in the terminal:
  ```bash
 conda deactivate 
