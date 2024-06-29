@@ -36,6 +36,8 @@ Macs and Windows machines require different virtual machines (VMs) in order to h
 singularity pull library://rmulqueen/cshl_course/scrna:latest #for scrna workshops
 singularity pull library://rmulqueen/cshl_course/scdna:latest #for scdna workshops
 singularity pull library://kris69w/cshl_course/spatial_celltrek:latest #for visium spatial workshops
+
+singularity pull --arch amd64 library://akcasasent/cshl_course/cellranger8.sif:latest
 #singularity pull library://rmulqueen/cshl_course/spatial:latest #for curio spatial workshops #not yet hosted
 ```
 
