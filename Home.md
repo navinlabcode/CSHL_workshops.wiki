@@ -20,6 +20,21 @@ Here are the list of workshops:
 | [Introduction to Spatial Transcriptomics](https://www.dropbox.com/scl/fi/jgedvo57hjuk9hs3vrw2u/CSHL_ST_Introduction_0703.pptx?rlkey=j0jxi4euw42mgn1rs9w6gp73d&st=y8jlk7vg&dl=0) | Ping Xu |
 | [scDNA data analysis using CopyKit](https://www.dropbox.com/scl/fi/xsd8n64qav7mow1yqurzj/CSHL_copykit.pdf?rlkey=e8ceum5ub2s44klkqmm0dsqgv&dl=0) | Kris Wang |
 
+Workshop materials can be easily run on the iMacs in the Hershey lab. To enable the [conda](https://docs.anaconda.com/miniconda/) environment pre-setup for the workshop, run in the terminal:
+```bash
+conda activate course4.3
+```
+[RStudio](https://posit.co/download/rstudio-desktop/) provides a user-friendly IDE for R-users. We highly recommend using RStudio IDE during the workshop. To launch RStudio, open a new terminal and make sure you are not in any conda environment by typing this in the terminal:
+ ```bash
+conda deactivate 
+```
+Then point RStudio to the R installed in the conda environment and launch RStudio IDE:
+ ```bash
+export RSTUDIO_WHICH_R=/Users/admin/miniconda3/envs/course4.3/bin/R
+open -na Rstudio
+```
+
+
 All workshops can also be run on the CSHL cluster through Singularity images/containers, which can be pulled to other environments with Singularity. However, this is not supported on older versions of macOS. 
 
 Therefore, the older iMac workstations have had RStudio and R 4.4* or 4.2* installed, as well as the libraries required for each of the hands-on workshops. If you would like to install R, RStudio, or Singularity on your own computer, TAs may be able to assist during off-hours for the course. 
@@ -30,7 +45,7 @@ Installing instructions for singularity can be found here: [https://docs.sylabs.
 
 Macs and Windows machines require different virtual machines (VMs) in order to have the correct Linux kernel to run Singularity. After the VM is operational, you can install each of the environments.
 
-## To download the environments just run the following code:
+## To download the environments just run the following code in the terminal:
 
 ```bash
 singularity pull library://rmulqueen/cshl_course/scrna:latest #for scrna workshops
