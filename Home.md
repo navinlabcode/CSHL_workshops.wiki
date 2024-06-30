@@ -24,7 +24,7 @@ Here are the list of workshops:
 ## Running workshop locally in Hershey Lab
 
 Workshop materials can be easily run on the iMacs in the Hershey lab and we highly recommend you to do so. We made a [conda](https://docs.anaconda.com/miniconda/) environment with all the r-packages pre-installed for the workshop.
-[RStudio](https://posit.co/download/rstudio-desktop/) provides a user-friendly IDE for R-users. We highly recommend using RStudio IDE during the workshop. To launch RStudio, open a new terminal and make sure you are not in any conda environment by typing this in the terminal:
+[RStudio](https://posit.co/download/rstudio-desktop/) provides a user-friendly IDE for R-users. To launch RStudio, open a new terminal and make sure you are not in any conda environment by typing this in the terminal:
  ```bash
 conda deactivate 
 ```
@@ -34,7 +34,7 @@ export RSTUDIO_WHICH_R=/Users/admin/miniconda3/envs/course4.3/bin/R
 open -na Rstudio
 ```
 
-## Running workshop on cluster
+## Running workshop on server
 
 All workshops can also be run on the CSHL cluster through Singularity images/containers, which can be pulled to other environments with Singularity. However, this is not supported on older versions of macOS. 
 
