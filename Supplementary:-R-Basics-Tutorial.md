@@ -23,7 +23,7 @@ Some basic commands in R:
 ```R
 ?ls                                             #Get help of a specific function
 help.search                                     #Search R help files for a word or phrase
-heap(package = 'Seurat')                        #Find help for a package
+help(package = 'Seurat')                        #Find help for a package
 getwd()                                         #Get the current working directory
 setwd('/path/to/desired/directory')             #Set a new working directory as desired
 install.packages('Seurat')                      #Download and install packages from CRAN
@@ -35,9 +35,9 @@ data(iris)                                      #Load a pre-built dataset
 # Basic Operators in R
 Rules for making variables in R:
  * It must not start with a number or underscore(_).
- * The name can be a combination of letters, numbers, period(.) and underscore(_). (no hyphen(-))
+ * The name can be a combination of letters, numbers, period(.) and underscore(_). (No hyphens(-))
  * Variable names are case-sensitive.
- * If the first letter of name is period, the second letter cannot be a number.
+ * If the first letter of the object name is a period, the second letter cannot be a number.
  * Words that are already in use (such as TRUE / FALSE / print) cannot be used as variable names.
 
 
@@ -65,7 +65,7 @@ NumA ^ 2                 # Exponentiation of a variable
 * Factors
 
 ### Vectors
-Vectors are Uni-dimentional array of **fixed data type**
+Vectors are Uni-dimentional array of a **fixed data type**
 
 Creating Vectors: (Try print() to see the results)
 ```R
@@ -104,7 +104,7 @@ print(VecG)
 ```
  
 ### Matrices
-Matrices are 2-dimensional array with fixed data type. It can be all numbers or all letters.
+Matrices are 2-dimensional arrays of a fixed data type. They can be all numbers or all letters.
 
 Commands for creating matrices:
 ```R
@@ -123,10 +123,10 @@ print(MatA)
 ```
 Commands for accessing elements in a matrix:
 ```R
-MatA[2,]                                       # Accessing the 2nd row of matrix MaxA
-MatA[,2]                                       # Accessing the 2nd column of matrix MaxA
-MatA[2,2]                                      # Accessing the element of matrix MaxA on 2nd row, 2nd column
-MatA["b",3]                                    # Search for row named "b", and print the element on 3rd column
+MatA[2,]                                       # Access the 2nd row of matrix MaxA
+MatA[,2]                                       # Access the 2nd column of matrix MaxA
+MatA[2,2]                                      # Access the element of matrix MaxA on 2nd row, 2nd column
+MatA["b",3]                                    # Search for row named "b", and print the element in the 3rd column
 MatA[1:2,1:3]                                  # Show a subset of matrix MaxA subtracted from first 2 rows, first 3 columns
 ```
 
@@ -143,7 +143,7 @@ summary(MatE)
 t(MatA)                                        # Transpose MatA
 ```
 ### List
-A R list is a uni-dimentional, heterogeneous data structure.
+An R list is a uni-dimentional, heterogeneous data structure.
 
 It can be a list of vectors, a list of matrices, a list of characters, a list of functions… etc.
 
@@ -193,7 +193,7 @@ str(ListE)
 ```
 
 ### Data frames
-Data frames are collection of vectors with same lengths. It can be similar to matrices, but each column can be of different data type.
+Data frames are collections of vectors with the same lengths. They can be similar to matrices, but each column can be of different data type.
 
 Comparison of matrices and data frames:
 ```R
@@ -241,12 +241,12 @@ subset(dfA, id != 7)
 dfA[,-ncol(dfA)]
 ```
 ### Tibbles
-Tibble is considered an enhanced version of data frame in R
+A Tibble is considered an enhanced version of a data frame in R
  * A Tibble never alters the input type.
  * With Tibble, there is no need for us to be bothered about the automatic changing of characters to strings.
- * Tibbles can also contain columns that are the lists.
- * We can also use non-standard variable names in Tibble.
- * We can start the name of a Tibble with a number, or we can also contain space.
+ * Tibbles can also contain columns that are lists.
+ * We can use non-standard variable names in Tibble.
+ * We can start the name of a Tibble with a number; Tibbles can also contain spaces.
  * To utilize these names, we must mention them in backticks.
  * Tibble only recycles the vectors with a length of 1.
  * Tibble has no row names.
@@ -273,7 +273,7 @@ tblA
 ```
 
 ### Factors
-Factor is a data structure that categorically representing the data.
+Factor are a data structure that categorically represents the data.
 
 For more information, please check https://www.geeksforgeeks.org/r-factors/?ref=lbp 
 
@@ -312,7 +312,7 @@ print(is.factor(employee$gender))
 
 # How to use loop in R
 What is a loop?
-The term _looping_, _cycling_, _iterating_ are all equivalent to replicating steps. There are 3 ways to execute automated multi-step processes in R:
+The term _looping_, _cycling_, and _iterating_ are all equivalent to replicating steps. There are 3 ways to execute automated multi-step processes in R:
  1. For loop
  2. While loop
  3. Repeat loop
@@ -548,7 +548,7 @@ Tidyverse is a collection of R packages designed for data science. It includes t
  * forcats
 For details, please check https://www.tidyverse.org/
 ## Filterring and subsetting your data
-Tidyverse (specifically dplyr) comes with functions to manipulate your data, in which all functions take tibble as their first argument, and return a tibble as output. Selecting columns and logically subsetting your dataset play tremendous rule in most of bioinformatic data analysis.
+Tidyverse (specifically dplyr) comes with functions to manipulate your data, in which all functions take a tibble as their first argument and return a tibble as output. Selecting columns and logically subsetting your dataset plays a tremendous role in most of bioinformatic data analysis.
 ```R
 TibA <- tibble(
   name = c("Timothy", "Ricky", "Bob", "Shawn", "Eric", "Tat", "Max"),
