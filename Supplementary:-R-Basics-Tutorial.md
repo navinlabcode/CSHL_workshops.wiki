@@ -439,20 +439,20 @@ for (i in 1:5) {                         # create a histogram for each column�
 --
 
 # Functions in R
-Example 1
+Typical structure for R function
 ```R
 function_name <- function(parameters){
   function body 
 }
 ```
-Example 2
+Example 1
 ```R
 hello_world <- function(){
     'Hello, World!'
 }
 print(hello_world())
 ```
-Example 3
+Example 2
 ```R
 circumference <- function(r=1){
     2*pi*r
@@ -460,14 +460,14 @@ circumference <- function(r=1){
 print(circumference())
 print(circumference(2))
 ```
-Example 4
+Example 3
 ```R
 sum_two_nums <- function(x, y){
     x + y
 }
 print(sum_two_nums(1, 2))
 ```
-Example 5
+Example 4
 ```R
 mean_median <- function(vector){
     mean <- mean(vector)
@@ -476,7 +476,7 @@ mean_median <- function(vector){
 }
 print(mean_median(c(1, 1, 1, 2, 3)))
 ```
-Example 6
+Example 5
 ```R
 subtract_two_nums <- function(x, y){
     x - y
@@ -484,7 +484,7 @@ subtract_two_nums <- function(x, y){
 print(subtract_two_nums(x=3, y=1))
 print(subtract_two_nums(y=1, x=3))
 ```
-Example 7
+Example 6
 ```R
 calculate_calories_women <- function(weight, height, age){
     (10 * weight) + (6.25 * height) - (5 * age) - 161
