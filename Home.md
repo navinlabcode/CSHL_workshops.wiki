@@ -54,7 +54,7 @@ singularity pull library://rmulqueen/cshl_course/scdna:latest #for scdna worksho
 singularity pull library://kris69w/cshl_course/spatial_celltrek:latest #for visium spatial workshops
 
 singularity pull --arch amd64 library://akcasasent/cshl_course/cellranger8.sif:latest
-#singularity pull library://rmulqueen/cshl_course/spatial:latest #for curio spatial workshops #not yet hosted
+singularity pull library://kris69w/cshl_course/spatial:latest #for curio spatial workshops 
 ```
 
 Thanks from the Navin lab team and hopefully it goes smoothly!!
