@@ -1,4 +1,4 @@
-# Use code in **2.1 Spatial RNA: Visium** to analysis Brain data
+# Use code in *(2.1 Spatial RNA: Visium)* to analysis Brain data
 #### Activate your Conda environment named 'course4.3' on Linux
 ```Linux
 conda activate course4.3
@@ -41,10 +41,51 @@ packageVersion("Seurat")
 ```
 
 ```R
+
+# Path to the raw output from the Curio Seeker bioinformatics pipeline
+Brain_10X10_Path <- "/Users/admin/Desktop/CSHL_2024/Curio_Brain_downsample/Mouse_brain_10by10_seurat.rds"
+
 # Path to the downsampled smaller dataset
 Brain_subset_Path <- "/Users/admin/Desktop/CSHL_2024/Curio_Brain_downsample/Brain_subset.rds"
+
+# Path to the Brain SC V4_obj
 Brain_SC_Path <- "/Users/admin/Desktop/CSHL_2024/Curio_Brain_downsample/your_working_folder/MouseBrain_snRNA_V4_obj.rds"
+
+# Path to the Processed Brain ST data
 Processed_filtered_Brain_Path <-"/Users/admin/Desktop/CSHL_2024/Curio_Brain_downsample/your_working_folder/Processed_filtered_Brain.rds"
+```
+
+```R
+# cluster from Curio Seeker bioinformatics pipeline
+DimPlot(Brain_10X10)
+```
+<img width="556" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/0332a8b2-d4e6-4f11-9014-b508b8b8659b">
+
+
+```R
+# cluster from Curio Seeker bioinformatics pipeline
+SpatialDimPlot(Brain_10X10, pt.size.factor = 0.5)
+```
+<img width="649" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/0c70e32e-bee8-43ed-a7ca-c658dbc03d3d">
+
+
+```R
+# cluster from Curio Seeker bioinformatics pipeline
+SpatialFeaturePlot(Brain_10X10, features = c('log10_nFeature_RNA','log10_nCount_RNA'), pt.size.factor = 0.5)
+```
+<img width="1009" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/83d65230-2d50-4586-a100-b70838d6f120">
+
+#### Note: Using 'Brain_subset <- subset(x = Brain_10X10, downsample = 2000)' may result in memory limit errors.
+#### Instead, let's read the pre-saved subset object.
+```R
+# Remove the raw data object to free up memory
+rm(Brain_10X10)
+```
+
+```R
+# Code used for reproducibility to create the subset ** set.seed(123)  **
+# Code used to downsample 1000 cells per identity class ** Brain_subset <- subset(x = Brain_10X10, downsample = 2000) **
+# Code used save the subset ** saveRDS(Brain_subset, file = 'Brain_subset.rds') **
 ```
 
 ##### Load data
