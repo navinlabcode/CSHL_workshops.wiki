@@ -546,6 +546,7 @@ Tidyverse is a collection of R packages designed for data science. It includes t
  * tibble
  * stringr
  * forcats
+
 For details, please check https://www.tidyverse.org/
 ## Filterring and subsetting your data
 Tidyverse (specifically dplyr) comes with functions to manipulate your data, in which all functions take a tibble as their first argument and return a tibble as output. Selecting columns and logically subsetting your dataset plays a tremendous role in most of bioinformatic data analysis.
