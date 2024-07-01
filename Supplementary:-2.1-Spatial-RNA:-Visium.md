@@ -267,31 +267,157 @@ plot2
 
 ```R
 # Check marker genes for Glutamatergic neuron
-plot1 <- SpatialFeaturePlot(filtered_Brain, features = c('Slc17a7'))+
+plot1 <- SpatialFeaturePlot(filtered_Brain, features = c('Slc17a7'), pt.size.factor = 1)+
   scale_fill_gradientn(colors = c('white', '#FF0033'))
 # Check marker genes for GABAergic neuron
-plot2 <-SpatialFeaturePlot(filtered_Brain, features = c('Slc32a1'))+
+plot2 <-SpatialFeaturePlot(filtered_Brain, features = c('Slc32a1'), pt.size.factor = 1)+
   scale_fill_gradientn(colors = c('white', '#FF0033'))
+plot1|plot2
+```
+<img width="1289" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/f3eef4db-1a36-4df8-8da7-838bf7727652">
+
+
+```R
+# Check marker gene for Cluster 0
+filtered_Brain_top5[filtered_Brain_top5$cluster == '0',]$gene
+```
+<img width="512" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/d30c56fd-814b-44b5-ad01-df7250d9ca3e">
+
+```R
+# Check marker gene for Cluster 4
+filtered_Brain_top5[filtered_Brain_top5$cluster == '4',]$gene
+```
+<img width="468" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/b5d682eb-7e87-4967-a845-9abceab2c304">
+
+
+```R
+# Check marker gene for Cluster 4
+filtered_Brain_top5[filtered_Brain_top5$cluster == '4',]$gene
+
+# Check gene expression spatially
+p1 <- SpatialFeaturePlot(filtered_Brain, features = "Vxn", pt.size.factor = 1) +
+  scale_fill_gradientn(colors = c('white', '#FF0033')) +
+  theme(legend.position = "right")
+
+p2 <- SpatialFeaturePlot(filtered_Brain, features = "Prkcd", pt.size.factor = 1) +
+  scale_fill_gradientn(colors = c('white', '#FF0033')) +
+  theme(legend.position = "right")
+
+p1|p2
+```
+<img width="1277" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/c4a3f5eb-e21b-4e70-ad4c-ebe92fbb76e3">
+
+
+```R
+# Visualize Spatial cluster
+plot1 <- SpatialDimPlot(filtered_Brain, pt.size.factor = 1, 
+                        cells.highlight = WhichCells(filtered_Brain, idents =c( '0')),
+                        cols.highlight = c("#00F5FF","white"))+ggtitle('Cluster 0 Highlighted' )+NoLegend()
+plot2 <-SpatialDimPlot(filtered_Brain, pt.size.factor = 1, 
+                       cells.highlight = WhichCells(filtered_Brain, idents =c( '4')),
+                       cols.highlight = c("#FF0C00","white"))+ggtitle('Cluster 4 Highlighted' )+NoLegend()
 plot1|plot2
 
 ```
+<img width="1280" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/796afbe2-feff-415e-8bc8-87a95b3afda4">
 
 
 ```R
+
+# Visualize nCount_RNA and nFeature_RNA in each cluster
+plot1 <- VlnPlot(filtered_Brain, 
+                 features = c("nCount_RNA", "nFeature_RNA"),
+                 pt.size = 0, 
+                 cols = colorRampPalette(brewer.pal(12,"Paired"))(16))
+plot1
+
 ```
+<img width="1334" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/eec1da44-7a98-4eda-88dd-5cd140bbc43f">
 
 ```R
+# FindSpatiallyVariableFeatures
+# Downsample to avoid Error: vector memory exhausted (limit reached)
+filtered_Brain_V2 <- FindSpatiallyVariableFeatures(subset(x = filtered_Brain, downsample = 100),
+                                                   assay = "RNA",
+                                                   features = VariableFeatures(filtered_Brain)[1:100],
+                                                   selection.method = "moransi")
+
+
+# Access the meta.features data frame
+meta_features <- filtered_Brain_V2[["RNA"]]@meta.features
+meta_features <- meta_features[!is.na(meta_features$moransi.spatially.variable.rank),]
+# Arrange features based on moransi.spatially.variable.rank
+ranked_features <- meta_features %>%
+  arrange(moransi.spatially.variable.rank)
+head(ranked_features)
 ```
+<img width="1138" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/92bd6a94-a035-4006-9996-85766196ab50">
+
+```R
+# Visualize the expression of the top 6 features identified by this measure.
+SpatialFeaturePlot(filtered_Brain, 
+                   features = rownames(ranked_features)[1:3],
+                   pt.size.factor = 1,
+                   ncol = 3)& scale_fill_gradientn(colors = c('white', '#FF0033')) 
+```
+<img width="1402" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/7da8ef7a-8015-4ebd-aa27-bc9b900ddbfa">
 
 
 ```R
+# Save the intermediate file for future use.
+saveRDS(filtered_Brain, file = 'Processed_filtered_Brain.rds')
 ```
-
+#### Check scRNA-seq object
+Note: reference data is form [10X_Brain_SC](https://www.10xgenomics.com/datasets/5k-adult-mouse-brain-nuclei-isolated-with-chromium-nuclei-isolation-kit-3-1-standard)
+<br> Our group makes annotations based on gene expression profiles.
+```R
+# Load
+Brain_SC <- readRDS(Brain_SC_Path)
+Brain_SC
+unique(Idents(Brain_SC))
+```
+<img width="1147" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/adfd8d66-2e85-4bba-aba5-03c28be32130">
 
 ```R
+# Check scRNA data UMAP
+plot1 <- DimPlot(Brain_SC, 
+                 label = T,
+                 repel = T,
+                 cols = colorRampPalette(brewer.pal(12,"Paired"))(11))
+plot1
 ```
+<img width="695" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/14d8a300-419f-4f4a-8247-f41142a0b782">
 
+#### Seurat label transfer
+```R
+# Perform label transfer
+DCIS_anchors <- FindTransferAnchors(reference = Brain_SC, query = filtered_Brain)
+# Transfer data and assign predictions
+DCIS_predictions.assay <- TransferData(anchorset = DCIS_anchors, 
+                                       refdata = Brain_SC$Annotation, 
+                                       prediction.assay = TRUE,
+                                       weight.reduction = filtered_Brain[["pca"]], 
+                                       dims = 1:30)
+filtered_Brain[["predictions"]] <- DCIS_predictions.assay
+DefaultAssay(filtered_Brain) <- "predictions"
+
+# Check the updated object
+filtered_Brain@assays$predictions@data[,1:3]
+```
+<img width="471" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/c3e13efd-a601-40f0-8198-135426ce78d2">
 
 ```R
+# Visualize cancer cells spatially
+
+plot1 <- SpatialFeaturePlot(filtered_Brain, 
+                            features = c("Glutamatergic-1",
+                                         "GABAergic-9",
+                                         "Astrocytes-4" ), 
+                            pt.size.factor = 1,
+                            ncol = 3)& scale_fill_gradientn(colors = c('white', '#FF0033')) 
+
+plot1
+
 ```
+<img width="1446" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/8146c57d-f2a4-4ca8-aa4e-d8b168675b0a">
 
