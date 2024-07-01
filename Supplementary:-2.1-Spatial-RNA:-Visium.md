@@ -149,9 +149,9 @@ Brain_subset@meta.data  %>%
   geom_vline(xintercept = 50, color = "blue") +
   geom_vline(xintercept = 200, color = "red", linetype = "dashed") +
   NoLegend()
-
-<img width="482" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/7389efb2-c093-4ba3-9f24-61e31dbdce4b">
 ```
+<img width="482" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/7389efb2-c093-4ba3-9f24-61e31dbdce4b">
+
 
 ```R
 # Visualize the overall complexity of the gene expression by visualizing the genes detected per UMI
