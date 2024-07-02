@@ -23,12 +23,12 @@ Some basic commands in R:
 ```R
 ?ls                                             #Get help of a specific function
 help.search                                     #Search R help files for a word or phrase
-help(package = 'Seurat')                        #Find help for a package
+help(package = 'tidyverse')                     #Find help for a package
 getwd()                                         #Get the current working directory
 setwd('/path/to/desired/directory')             #Set a new working directory as desired
-install.packages('Seurat')                      #Download and install packages from CRAN
-library(Seurat)                                 #Load packages
-Seurat::RunPCA                                  #Call a specific function from a specific package
+install.packages('tidyverse')                   #Download and install packages from CRAN
+library(tidyverse)                              #Load packages
+ggplot2::geom_density                           #Call a specific function from a specific package
 data(iris)                                      #Load a pre-built dataset
 ```
 
