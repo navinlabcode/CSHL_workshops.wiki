@@ -1,21 +1,19 @@
-### Data:
-Data is download from Curio Bioscience
-[The Curio Seeker bioinformatics pipeline report](https://www.dropbox.com/scl/fi/ayb2tjoylks80furw0l61/Example_Report.html?rlkey=goeiyeg54h9gcwlcn0vlcz864&st=oh2alpel&dl=0)
+
+
+# Part 1 
+<br /> (Ping Xu)
+### In the following section, we will use Seurat version 5
 
 ### Major steps covered in part1 
 **1. Filtering:** <br /> The Curio Seeker platform is a sequence-based method, so areas without tissue coverage are still retained. <br /> We can check the distribution of `nFeature_RNA`, `nCount_RNA` and `log10GenesPerUMI` to filter and keep only biologically meaningful areas. Feel free to try different thresholds, as they may vary between tissues.
 
 **2. Dimensionality reduction and Clustering** 
-
+### Data:
+Data is download from Curio Bioscience
+[The Curio Seeker bioinformatics pipeline report](https://www.dropbox.com/scl/fi/ayb2tjoylks80furw0l61/Example_Report.html?rlkey=goeiyeg54h9gcwlcn0vlcz864&st=oh2alpel&dl=0)
 
 
 Other references: <br /> - [Seurat Visium HD Analysis Vignette](https://satijalab.org/seurat/articles/visiumhd_analysis_vignette) 
-
-# Curio Mouse Brain Data Part 1 
-<br /> (Ping Xu)
-
-### In the following section, we will use Seurat version 5
-### Feel free to try the raw output from the Curio Seeker bioinformatics pipeline with the analysis covered in **2.1 Spatial RNA: Visium**
 
 #### Activate your Conda environment named 'course4.3' on Linux
 ```Linux
