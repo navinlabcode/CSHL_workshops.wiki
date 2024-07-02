@@ -23,16 +23,19 @@ Here are the list of workshops:
 
 
 
-## Running workshop locally in Hershey Lab
+## Running workshop locally
 
-Workshop materials can be easily run on the iMacs in the Hershey lab and we highly recommend you to do so. We made a [conda](https://docs.anaconda.com/miniconda/) environment with all the r-packages pre-installed for the workshop.
+Workshop materials can be easily run on the iMacs in the Hershey lab and we highly recommend you to do so. We made a [conda](https://docs.anaconda.com/miniconda/) environment with all the r-packages pre-installed for the workshop. 
 [RStudio](https://posit.co/download/rstudio-desktop/) provides a user-friendly IDE for R-users. To launch RStudio, open a new terminal and make sure you are not in any conda environment by typing this in the terminal:
  ```bash
 conda deactivate 
 ```
 Then point RStudio to the R installed in the conda environment and launch RStudio IDE:
  ```bash
+## run this if you are using iMac in Hershey Lab
 export RSTUDIO_WHICH_R=/Users/admin/miniconda3/envs/course4.3/bin/R
+## run this instead if you are using your own laptop 
+export RSTUDIO_WHICH_R=/PATH/TO/WHERE/CONDA/INSTALLED/envs/course4.3/bin/R
 open -na Rstudio
 ```
 
