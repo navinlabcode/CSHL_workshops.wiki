@@ -17,10 +17,9 @@ Here are the list of workshops:
 
 | Lecture | Instructors |
 | :--- | :--- |
-| [Introduction of R basis and Linux]
+| [Introduction of R basis and Linux] | Kris Wang|
 | [Introduction to Spatial Transcriptomics] 
-| Kris Wang |
-(https://www.dropbox.com/scl/fi/lss95o8mgaseseraohh5b/CSHL_ST_Introduction_0703.pptx?rlkey=4lty48o80bfavor74iw98cr8k&st=smeqa642&dl=0) | Ping Xu |
+|(https://www.dropbox.com/scl/fi/lss95o8mgaseseraohh5b/CSHL_ST_Introduction_0703.pptx?rlkey=4lty48o80bfavor74iw98cr8k&st=smeqa642&dl=0) | Ping Xu |
 | [scDNA data analysis using CopyKit](https://www.dropbox.com/scl/fi/xsd8n64qav7mow1yqurzj/CSHL_copykit.pdf?rlkey=e8ceum5ub2s44klkqmm0dsqgv&dl=0) | Kris Wang |
 
 
