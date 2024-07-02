@@ -1,18 +1,6 @@
-# Mouse Brain Curio Seeker Data Analysis Workflow
-
-In this part, we will focus on the *Curio Mouse Brain data*, which is generated with the Curio Seeker platform. 
-<br /> The Curio Seeker platform is designed for high-resolution (10μm) spatial transcriptomics, providing detailed insights into gene expression patterns within tissue samples.
-<br /> Working with high-resolution data in spatial transcriptomics can be both computationally intensive and time-consuming. 
-<br /> To manage this more efficiently, we will downsample a smaller dataset in this workshop.
-
 ### Data:
 Data is download from Curio Bioscience
 [The Curio Seeker bioinformatics pipeline report](https://www.dropbox.com/scl/fi/ayb2tjoylks80furw0l61/Example_Report.html?rlkey=goeiyeg54h9gcwlcn0vlcz864&st=oh2alpel&dl=0)
-### Note: 
-a: The spatial analysis covered in **2.1 Spatial RNA: Visium** can also be applied to the Curio Brain data.
-<br />b: Both Seurat 4 and Seurat 5 can be used here.
-<br />c: CellTrek is compatible with Seurat 4. 
-<br />d: Seurat 5 contains new functions, such as **sketch**. <br /> The sketch function generates a "sketch" of the dataset that retains the overall structure and main features while being smaller and easier to handle.
 
 ### Major steps covered in part1 
 **1. Filtering:** <br /> The Curio Seeker platform is a sequence-based method, so areas without tissue coverage are still retained. <br /> We can check the distribution of `nFeature_RNA`, `nCount_RNA` and `log10GenesPerUMI` to filter and keep only biologically meaningful areas. Feel free to try different thresholds, as they may vary between tissues.
@@ -21,7 +9,7 @@ a: The spatial analysis covered in **2.1 Spatial RNA: Visium** can also be appli
 
 
 
-Other references: <br /> - [Seurat Visium HD Analysis Vignette](https://satijalab.org/seurat/articles/visiumhd_analysis_vignette) <br /> - [Curio Mouse Brain Data](https://curiobioscience.com/example-data/) 
+Other references: <br /> - [Seurat Visium HD Analysis Vignette](https://satijalab.org/seurat/articles/visiumhd_analysis_vignette) 
 
 # Curio Mouse Brain Data Part 1 
 <br /> (Ping Xu)
