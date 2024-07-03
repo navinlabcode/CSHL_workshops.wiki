@@ -70,45 +70,11 @@ head(Brain_10X10@meta.data)
 <img width="1011" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/1a0b6555-e30b-433b-af98-fefdb4e1e308">
 
 
-```R
-# Visualize the number of transcripts per cell
-Brain_10X10@meta.data %>% 
-  ggplot(aes( x=nCount_RNA, fill= 'orig.ident')) + 
-  geom_density(alpha = 0.2) + 
-  scale_x_log10() + 
-  theme_classic() +
-  ylab("Cell density") +
-  geom_vline(xintercept = 50)
-```
-<img width="415" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/fdca0159-e946-43c2-9db1-1f20762b9d0c">
-
-
-```R
-# Visualize the distribution of genes detected per cell
-Brain_10X10@meta.data  %>% 
-  	 ggplot(aes( x=nFeature_RNA, fill= 'orig.ident')) + 
-  geom_density(alpha = 0.2) + 
-  scale_x_log10() + 
-  theme_classic() +
-  ylab("Cell density") +
-  geom_vline(xintercept = 50)
-```
-<img width="413" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/4b1da3d8-0593-4686-9b3c-35cc65ce8ab2">
-
 
 ```R
 # Add number of genes per UMI for each cell to metadata
 Brain_10X10$log10GenesPerUMI <- log10(Brain_10X10$nFeature_RNA) / log10(Brain_10X10$nCount_RNA)
-# Visualize the overall complexity of the gene expression by visualizing the genes detected per UMI
-Brain_10X10@meta.data %>%
-  ggplot(aes(x=log10GenesPerUMI, fill= 'orig.ident')) +
-  geom_density(alpha = 0.2) +
-  theme_classic() +
-  ylab("Cell density") +
-  geom_vline(xintercept = 0.80)
 ```
-<img width="411" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/90b813ed-cd3f-43ed-b11a-facd5bc8bc3a">
-
 
 ```R
 # cluster from Curio Seeker bioinformatics pipeline
@@ -124,14 +90,10 @@ SpatialDimPlot(Brain_10X10, pt.size.factor = 0.5)
 <img width="649" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/0c70e32e-bee8-43ed-a7ca-c658dbc03d3d">
 
 
-```R
-# cluster from Curio Seeker bioinformatics pipeline
-SpatialFeaturePlot(Brain_10X10, features = c('log10_nFeature_RNA','log10_nCount_RNA'), pt.size.factor = 0.5)
 ```
-<img width="1009" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/83d65230-2d50-4586-a100-b70838d6f120">
-
 #### Note: Using 'Brain_subset <- subset(x = Brain_10X10, downsample = 2000)' may result in memory limit errors.
 #### Instead, let's read the pre-saved subset object.
+
 ```R
 # Remove the raw data object to free up memory
 rm(Brain_10X10)
