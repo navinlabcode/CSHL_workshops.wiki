@@ -15,14 +15,18 @@ Data is download from Curio Bioscience
 
 Other references: <br /> - [Seurat Visium HD Analysis Vignette](https://satijalab.org/seurat/articles/visiumhd_analysis_vignette) 
 
+
 #### Activate your Conda environment named 'course4.3' on Linux
+
 ```Linux
 conda activate course4.3
+which R
 ```
-
-#### Open RStudio on Linux
+#### Open a new terminal window and open RStudio on Linux
 ```Linux
-open -na Rstudio
+conda deactivate
+export RSTUDIO_WHICH_R= your_course4.3_R_directory
+open -na rstudio
 ```
 
 #### R code
