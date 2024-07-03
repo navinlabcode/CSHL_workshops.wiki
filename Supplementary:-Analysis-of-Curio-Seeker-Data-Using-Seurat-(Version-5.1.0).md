@@ -76,39 +76,31 @@ head(Brain_10X10@meta.data)
 Brain_10X10$log10GenesPerUMI <- log10(Brain_10X10$nFeature_RNA) / log10(Brain_10X10$nCount_RNA)
 ```
 
-```R
-# cluster from Curio Seeker bioinformatics pipeline
-DimPlot(Brain_10X10)
-```
-<img width="556" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/0332a8b2-d4e6-4f11-9014-b508b8b8659b">
 
-
-```R
-# cluster from Curio Seeker bioinformatics pipeline
-SpatialDimPlot(Brain_10X10, pt.size.factor = 0.5)
-```
-<img width="649" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/0c70e32e-bee8-43ed-a7ca-c658dbc03d3d">
-
-
-```
 #### Note: Using 'Brain_subset <- subset(x = Brain_10X10, downsample = 2000)' may result in memory limit errors.
-#### Instead, let's read the pre-saved subset object.
 
 ```R
-# Remove the raw data object to free up memory
-rm(Brain_10X10)
+# Code used for reproducibility to create the subset
+set.seed(123) 
+# Code used to downsample 1000 cells per identity class 
+Brain_subset <- subset(x = Brain_10X10, downsample = 2000)
+# Code used save the subset
+saveRDS(Brain_subset, file = 'Brain_subset_V5.rds') 
 ```
-
+#### Instead, let's read the pre-saved subset object.
 ```R
-# Code used for reproducibility to create the subset ** set.seed(123)  **
-# Code used to downsample 1000 cells per identity class ** Brain_subset <- subset(x = Brain_10X10, downsample = 2000) **
-# Code used save the subset ** saveRDS(Brain_subset, file = 'Brain_subset.rds') **
+
 # Read the subset
 Brain_subset <- readRDS(Brain_subset_Path) 
 # Check object (52581 spots)
 Brain_subset
 ```
 <img width="419" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/73d96330-54dd-4927-9cd8-f1e3807dc634">
+
+```R
+# Remove the raw data object to free up memory
+rm(Brain_10X10)
+```
 
 ```R
 # Check SPATIAL xy information
@@ -189,7 +181,7 @@ filtered_Brain <- ProjectData(
 
 
 ```R
-
+# Check the UMAP projection
 DefaultAssay(filtered_Brain) <- "sketch"
 Idents(filtered_Brain) <- filtered_Brain$seurat_cluster.sketched
 p1 <- DimPlot(filtered_Brain, reduction = "umap.sketch", label = F) + ggtitle("Sketched clustering") + theme(legend.position = "bottom")
@@ -204,6 +196,7 @@ p1 | p2
 
 
 ```R
+# Check spatial location of each cluster
 SpatialDimPlot(filtered_Brain, label = F, pt.size.factor = 0.5)
 ```
 <img width="422" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/c6accb49-39ff-4733-87c6-c7c48dfe0049">
