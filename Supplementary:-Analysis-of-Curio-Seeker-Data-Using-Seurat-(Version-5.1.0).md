@@ -36,14 +36,8 @@ your_working_dir <- "/Users/admin/Desktop/CSHL_2024/Curio_Brain_downsample/your_
 # Set the working directory to the specified path
 setwd(your_working_dir)
 
-# Path to the raw output from the Curio Seeker bioinformatics pipeline
-Brain_10X10_Path <- "/Users/admin/Desktop/CSHL_2024/Curio_Brain_downsample/Mouse_brain_10by10_seurat.rds"
-
 # Path to the downsampled smaller dataset
 Brain_subset_Path <- "/Users/admin/Desktop/CSHL_2024/Curio_Brain_downsample/Brain_subset.rds"
-
-# Path to the filtered data after quality control (QC)
-filtered_Brain_Path <- "/Users/admin/Desktop/CSHL_2024/Curio_Brain_downsample/filtered_Brain_sketched.rds"
 
 ```
 
@@ -63,35 +57,11 @@ packageVersion("Seurat")
 # ‘5.1.0’
 ```
 
-```R
-# Load Curio Seeker data
-Brain_10X10 <- readRDS(Brain_10X10_Path) 
-# Check the Brain_10X10 details
-Brain_10X10
-head(Brain_10X10@meta.data)
-```
-<img width="446" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/db47faaa-30a3-4be7-b7d8-b8ea121a967b">
-<img width="1011" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/1a0b6555-e30b-433b-af98-fefdb4e1e308">
 
 
 
-```R
-# Add number of genes per UMI for each cell to metadata
-Brain_10X10$log10GenesPerUMI <- log10(Brain_10X10$nFeature_RNA) / log10(Brain_10X10$nCount_RNA)
-```
 
 
-#### Note: Using 'Brain_subset <- subset(x = Brain_10X10, downsample = 2000)' may result in memory limit errors.
-
-```R
-# Code used for reproducibility to create the subset
-set.seed(123) 
-# Code used to downsample 1000 cells per identity class 
-Brain_subset <- subset(x = Brain_10X10, downsample = 2000)
-# Code used save the subset
-saveRDS(Brain_subset, file = 'Brain_subset_V5.rds') 
-```
-#### Instead, let's read the pre-saved subset object.
 ```R
 
 # Read the subset
@@ -101,10 +71,7 @@ Brain_subset
 ```
 <img width="419" alt="image" src="https://github.com/navinlabcode/CSHL_workshops/assets/103017252/73d96330-54dd-4927-9cd8-f1e3807dc634">
 
-```R
-# Remove the raw data object to free up memory
-rm(Brain_10X10)
-```
+
 
 ```R
 # Check SPATIAL xy information
