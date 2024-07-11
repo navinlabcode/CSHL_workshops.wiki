@@ -422,9 +422,10 @@ In spatial data, we can plot biologically relevant spatial neighborhoods using t
 
 ```{r, class.source='klippy',eval=FALSE}
 #Running BANKSY to produce new clusterings based on spot neighborhoods
+DefaultAssay(filtered_brain)<-"RNA"
 object_subset <- RunBanksy(object_subset,
 lambda = 0.8, verbose = TRUE,
-assay = "sketch", slot = "data", features = "variable",
+assay = "RNA", slot = "data", features = "variable",
 k_geom = 50
 ) #You can try different parameters of lambda and k_geom
 object_subset <- RunPCA(object_subset, assay = "BANKSY", reduction.name = "pca.banksy", features = rownames(object_subset), npcs = 30)
