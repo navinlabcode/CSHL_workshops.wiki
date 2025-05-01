@@ -9,8 +9,8 @@ Here are the list of workshops:
 | :--- | :--- |
 | [1.1 scDNA: CopyKit](https://github.com/navinlabcode/CSHL_workshops/wiki/1.1-scDNA:-CopyKit) | Kris Wang |
 | [2.1 scRNA: Processing Basics](https://github.com/navinlabcode/CSHL_workshops/wiki/2.1-scRNA:-Processing-Basics) | Yiyun Lin, Anna Casasent, and Chenling Tang |
-| [2.2 scRNA: Copy Number Inference](https://github.com/navinlabcode/CSHL_workshops/wiki/2.2-scRNA:-Copy-Number-Inference)| Yiyun Lin |
-| [2.3 scRNA: Integration](https://github.com/navinlabcode/CSHL_workshops/wiki/2.3-scRNA:-Integration)| Ryan Mulqueen and Yiyun Lin |
+| [2.2 scRNA: Copy Number Inference](https://github.com/navinlabcode/CSHL_workshops/wiki/2.2-scRNA:-Copy-Number-Inference)| Rui Ye |
+| [2.3 scRNA: Integration](https://github.com/navinlabcode/CSHL_workshops/wiki/2.3-scRNA:-Integration)| Ryan Mulqueen and Lei Yang |
 | [3.1 Spatial RNA: VisiumHD](https://github.com/navinlabcode/CSHL_workshops/wiki/3.1-Spatial-RNA:-VisiumHD) | Chenling Tang and Aatish Thennavan |
 
 | Lecture | Instructors |
