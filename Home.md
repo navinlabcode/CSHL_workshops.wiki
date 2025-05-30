@@ -16,8 +16,7 @@ Here are the list of workshops:
 | Lecture | Instructors |
 | :--- | :--- |
 | [Single Cell Genomics Overview](https://www.dropbox.com/scl/fi/nqqgf1rpkopuqpwyqz0rb/CSHL_sIngle_cell_genomics_overview_NAVIN_2024.pdf?rlkey=1h4pjyvuewm74yujhizi1sbdo&dl=0) | Nick Navin |
-| [Introduction of R basics](https://www.dropbox.com/scl/fi/uxq1y9q4ikzd6nikogr6h/R-Tutorial.pptx?rlkey=vb69pnvcdnwn25xxfxdp1ff1o&dl=0) | Kris Wang |
-| [Introduction to Spatial Transcriptomics](https://www.dropbox.com/scl/fi/88vmnltzgkb1c3oa827ix/CSHL_ST_Introduction_07032024.pptx?rlkey=8cj2h5nz6qmcd03w5vudb14z2&st=wov2bdgl&dl=0) | Ping Xu |
+| [Introduction to Spatial Transcriptomics](https://www.dropbox.com/scl/fi/88vmnltzgkb1c3oa827ix/CSHL_ST_Introduction_07032024.pptx?rlkey=8cj2h5nz6qmcd03w5vudb14z2&st=wov2bdgl&dl=0) | Aatish Thennavan |
 | [scDNA data analysis using CopyKit](https://www.dropbox.com/scl/fi/xsd8n64qav7mow1yqurzj/CSHL_copykit.pdf?rlkey=e8ceum5ub2s44klkqmm0dsqgv&dl=0) | Kris Wang |
 
 <!--
