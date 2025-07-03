@@ -7,11 +7,11 @@ Here are the list of workshops:
 
 | Workshop | Instructors |
 | :--- | :--- |
-| [1 scRNA: Processing Basics](https://github.com/navinlabcode/CSHL_workshops/wiki/2.1-scRNA:-Processing-Basics) | Lei Yang and Jerome Lin |
-| [2 scDNA: CopyKit](https://github.com/navinlabcode/CSHL_workshops/wiki/1.1-scDNA:-CopyKit) | Kris Wang |
-| [3 scRNA: Copy Number Inference](https://github.com/navinlabcode/CSHL_workshops/wiki/2.2-scRNA:-Copy-Number-Inference)| Rui Ye |
-| [4 scRNA: Integration](https://github.com/navinlabcode/CSHL_workshops/wiki/2.3-scRNA:-Integration)| Ryan Mulqueen and Lei Yang |
-| [5 Spatial RNA: VisiumHD](https://github.com/navinlabcode/CSHL_workshops/wiki/3.1-Spatial-RNA:-VisiumHD) | Chenling Tang and Aatish Thennavan |
+| [1 scRNA: Processing Basics](https://github.com/navinlabcode/CSHL_workshops/wiki/1-scRNA:-Processing-Basics) | Lei Yang and Jerome Lin |
+| [2 scDNA: CopyKit](https://github.com/navinlabcode/CSHL_workshops/wiki/2-scDNA:-CopyKit) | Kris Wang |
+| [3 scRNA: Copy Number Inference](https://github.com/navinlabcode/CSHL_workshops/wiki/3-scRNA:-Copy-Number-Inference)| Rui Ye |
+| [4 scRNA: Integration](https://github.com/navinlabcode/CSHL_workshops/wiki/4-scRNA:-Integration)| Ryan Mulqueen and Lei Yang |
+| [5 Spatial RNA: VisiumHD](https://github.com/navinlabcode/CSHL_workshops/wiki/5-Spatial-RNA:-VisiumHD) | Chenling Tang and Aatish Thennavan |
 
 | Lecture | Instructors |
 | :--- | :--- |
