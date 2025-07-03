@@ -423,6 +423,7 @@ infercnv_obj = infercnv::run(infercnv_obj,
 
 
 ```        
+<img width="933" alt="image" src="https://github.com/user-attachments/assets/60201028-cc98-4dcc-a0f7-f5910b0d16dc" />
 
 ### step4: read inferCNV results
 ```r
