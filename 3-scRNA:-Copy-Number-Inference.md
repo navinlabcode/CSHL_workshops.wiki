@@ -126,7 +126,7 @@ dir.create(output_dir,recursive = T);setwd(output_dir)
 #with ref (you can practice with this command later by yourself)
 copykat.test <- copykat(rawmat=exp.rawdata, id.type="S", ngene.chr=5, win.size=25, KS.cut=0.1, LOW.DR=0.05, UP.DR=0.2, sam.name="test", distance <- "euclidean", norm.cell.names=normal, output.seg="FALSE", plot.genes="FALSE", genome="hg20",n.cores=4)
 
-#without ref (take ~12 min)
+#without ref (take ~10 min with 4 cores)
 copykat.test <- copykat(rawmat=exp.rawdata, id.type="S", ngene.chr=5, win.size=25, KS.cut=0.1, LOW.DR=0.05, UP.DR=0.2, sam.name="test", distance <- "euclidean", norm.cell.names="", output.seg="FALSE", plot.genes="FALSE", genome="hg20",n.cores=4)
 ```
 
@@ -391,7 +391,7 @@ write.table(anno, file="input_cell_annotation.txt", sep="\t", quote = FALSE, row
 
 ### step 2: create an InferCNV object based on inputs
 ```r
-
+#########since inferCNV will take very long time to run (~45 min with 30 cores), we won't run it in the workshop. You can practice on your own. It is recommended to run it in terminal (bash)
 infercnv_obj = CreateInfercnvObject(raw_counts_matrix="input_count_matrix.txt", #####change the count matrix file name if you named it differently
                                     annotations_file="input_cell_annotation.txt",
                                     delim="\t",
