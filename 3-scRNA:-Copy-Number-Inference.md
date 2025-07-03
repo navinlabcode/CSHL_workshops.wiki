@@ -142,7 +142,7 @@ result with reference \
 <img width="1371" alt="image" src="https://github.com/user-attachments/assets/68cc6d57-626f-49e2-9bba-b07274b375d3" /> 
  
 
-you can also input the result into copykit and check the subclones
+#######you can also input the result into copykit and check the subclones
 ```r
 #read copykat prediction
 output_dir <- "/Users/admin/Desktop/CSHL_2024/copykat/output_YOUR_INITIAL/";setwd(output_dir)
