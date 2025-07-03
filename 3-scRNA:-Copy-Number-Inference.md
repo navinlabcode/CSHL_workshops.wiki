@@ -67,10 +67,10 @@ Finally, we cluster the single-cell copy number data to identify clonal subpopul
 
 
 ## Running copykat
-### step 1: prepare the readcount input file
+### step 1: prepare the readcount input file 
 The only input file that you need to prepare to run copykat is the raw gene expression matrix, with gene ids in rows and cell names in columns. The gene ids can be gene symbol or ensemble id. The matrix values are often the count of unique molecular identifier (UMI) from high throughput single cell RNAseq data. Early generation scRNAseq data may be summarized as TPM values or total read counts, which should also work. 
 
-option1.prepare from 10X output.
+option1.prepare from 10X output (we will skip this option for the workshop).
 ```r
 data.path.to.cellranger.outs <-"your_sample/outs/filtered_feature_bc_matrix/"
 library(Seurat)
@@ -83,9 +83,11 @@ exp.rawdata[1:5,1:5] #rownames: gene symbol; colnames: cell id
 ```
 option2.prepare from processed seurat obejct.
 ```r
-input_dir = '/path/to/your/folder';setwd(input_dir)
-raw <- read_rds('/grid/singlecellcourse/home/ruiye/input_seu.rds')# data was from TNBC5 in Ruli Gao et al, NBT, 2021
-##########you can also practice for basic scRNA-seq preprocessing step with this object when you have time 
+input_dir = '/path/to/your/folder' ########create a new folder with any name you like
+dir.create(input_dir,recursive = T)
+setwd(input_dir)
+raw <- read_rds('/grid/singlecellcourse/data/scRNA_input/input_seu.rds')# data was from TNBC5 in Ruli Gao et al, NBT, 2021
+##########you can also practice for basic scRNA-seq preprocessing step with this object
 library(Seurat)
 exp.rawdata <- as.matrix(raw@assays$RNA@counts)
 raw@meta.data$celltype %>% table()
@@ -121,8 +123,10 @@ __n.cores=20__ (parallel computation)\
 
 ```r
 library(copykat)
-output_dir <- "/path/to/your/output_folder"
-dir.create(output_dir,recursive = T);setwd(output_dir)
+output_dir <- "/path/to/your/output_folder" #######create a new subfolder to store copyKAT output
+dir.create(output_dir,recursive = T)
+setwd(output_dir)
+
 #with ref (you can practice with this command later by yourself)
 copykat.test <- copykat(rawmat=exp.rawdata, id.type="S", ngene.chr=5, win.size=25, KS.cut=0.1, LOW.DR=0.05, UP.DR=0.2, sam.name="test", distance <- "euclidean", norm.cell.names=normal, output.seg="FALSE", plot.genes="FALSE", genome="hg20",n.cores=4)
 
@@ -141,11 +145,10 @@ result without reference \
 result with reference \
 <img width="1371" alt="image" src="https://github.com/user-attachments/assets/68cc6d57-626f-49e2-9bba-b07274b375d3" /> 
  
-
-#######you can also input the result into copykit and check the subclones
 ```r
 #read copykat prediction
-output_dir <- "/Users/admin/Desktop/CSHL_2024/copykat/output_YOUR_INITIAL/";setwd(output_dir)
+output_dir <- "/Path/to/your/copykay_result/folder/"  ######Or you can load the result from this path: "/grid/singlecellcourse/home/ruiye/copykat_no_reference"
+setwd(output_dir)
 library(Seurat)
 library(readr)
 library(dplyr)
@@ -189,15 +192,17 @@ head(pred.test)
 #assign the result back to the seurat object
 raw@meta.data$copykat_pred_default <- pred.test$copykat.pred[match(colnames(raw),pred.test$cell.names)]
 table(raw$copykat_pred_default) ####sanity check whether results are assigned 
-DimPlot(raw,group.by = "copykat_pred_default") #########visualize which cells are assigned to aneuploid cells
-#######better to re-run RNA clustering first, you can read in a re-clustered object here: raw_reclustered <- read_rds("/grid/singlecellcourse/home/ruiye/seurat_obj_reclustered.rds")  
+
+#########visualize which cells are assigned to aneuploid cells on umap
+#######better to re-run RNA clustering first, you can read in a re-clustered object here: 
+###raw <- read_rds("/grid/singlecellcourse/home/ruiye/seurat_obj_reclustered.rds") 
+
+DimPlot(raw,group.by = "copykat_pred_default")
+ 
 DimPlot(raw,group.by = "celltype")
 ```
 <img width="715" alt="image" src="https://github.com/user-attachments/assets/96dc7357-da44-4fe5-a9d5-3dc46b75a8e3" />
 <img width="711" alt="image" src="https://github.com/user-attachments/assets/9ec670d4-88c0-44d8-bd05-9cce5b2d8f4f" />
-
-
-
 
 ```r
 #read copykat logratio matrix
@@ -260,6 +265,7 @@ chr_bar_COPYKAT <-
     which = "column",
     col = list(df = c("1" = "grey88", "2" = "black"))
   )
+#######
 
 annotation_df <- data.frame(rownames(expression_matrix_t))
 rownames(annotation_df) <- annotation_df$rownames.expression_matrix_t.
@@ -369,9 +375,11 @@ library(Seurat)
 library(readr)
 library(dplyr)
 library(infercnv)
-input_dir = '/path/to/your/folder/';setwd(input_dir)
+input_dir = '/path/to/your/folder/' 
+dir.create(input_dir,recursive = T) ########create a folder to store inferCNV result
+setwd(input_dir)
   
-raw <- read_rds('./input_seu.rds')
+
 #####check the input file requirement here: https://github.com/broadinstitute/inferCNV/wiki/File-Definitions
   
 #count matrix
@@ -430,7 +438,7 @@ infercnv_obj = infercnv::run(infercnv_obj,
 
 library(ComplexHeatmap)
 
-inferCNV_obj <- read_rds("./output/run.final.infercnv_obj")
+inferCNV_obj <- read_rds("/grid/singlecellcourse/home/ruiye/inferCNV/output/run.final.infercnv_obj")
 
 expression_matrix <- data.frame(inferCNV_obj@expr.data)
 expression_matrix[1:5,1:5]
