@@ -28,9 +28,9 @@ RNA Processing Basic workflow:
     -   Account for different sequencing effort per cell
  
 4.  **Clustering the cells**
-    -   Reduce dimensions and project onto 2D spaces
+    -   Dimensionality reduction and projection onto 2D spaces
     -   Find clusters with different resolutions (low, medium and high)
-    -   How to choose an appropriate resolution
+    -   How to choose an appropriate clustering resolution
 
 5.  **Finding differentially expressed features**
     -   Differential gene expression between clusters
