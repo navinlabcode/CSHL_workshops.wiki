@@ -515,12 +515,11 @@ dev.off()
 <img width="761" alt="image" src="https://github.com/user-attachments/assets/fe8fedaa-609d-4285-bb4e-c3a3729d5141" />
 
 ### step 5: comparing the result with ground truth 
-use result of infercnv with parameter set ref_group_names=c('Fibro', 'Mye', 'T'))
+
 inferCNV did not capture:					
 chr2q gain,	chr3p loss,	chr4 loss,	chr6 loss, chr10 loss, chr11 loss, chr18 loss,	chrX gain & chrX loss
-<img width="1608" alt="comparing_GT" src="https://github.com/navinlabcode/CSHL_workshops/assets/62557585/e10d36f8-98d1-4e5a-943e-21226eb6f8fb">
 
-
+<img width="987" alt="image" src="https://github.com/user-attachments/assets/26cdc723-91cb-49ab-a841-768872ef0da2" />
 
 <br />
 <br />
@@ -529,8 +528,8 @@ chr2q gain,	chr3p loss,	chr4 loss,	chr6 loss, chr10 loss, chr11 loss, chr18 loss
 
 ## Comparison between copykat and inferCNV
 ### running time: 
-inferCNV: 1.5 hours (using 10 cores)\
-copykat: 20mins (using 10 cores)\
+inferCNV: 45 min (using 30 cores)\
+copykat: 10 mins (using 4 cores)\
 
 ### result format:
 inferCNV: normalized genes expression matrix, ordered by chromosome position\
@@ -540,7 +539,8 @@ copykat: copy number ratios in 220k genomic bin, easily taken by copykit \
 inferCNV: \ 
 1.wrong prediction when supply no reference group \
 2.failed to capture chr10 & chr11 loss compared to copykat \
-<img width="1600" alt="copykat_inferCNV" src="https://github.com/navinlabcode/CSHL_workshops/assets/62557585/7d66c580-b1e5-4f17-afdd-e33ef76dea92">
+<img width="1011" alt="image" src="https://github.com/user-attachments/assets/eb1ad33f-a79b-4f43-8a74-949b80fbbb38" />
+
 
 
 # Session info
