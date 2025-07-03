@@ -425,44 +425,94 @@ infercnv_obj = infercnv::run(infercnv_obj,
 ```        
 <img width="933" alt="image" src="https://github.com/user-attachments/assets/60201028-cc98-4dcc-a0f7-f5910b0d16dc" />
 
-### step4: read inferCNV results
+### step4: Regenerate inferCNV results 
 ```r
-library(readr)
-library(dplyr)
-library(inferCNV)
-library(Seurat)
-inferCNV_output_dir = '/Users/admin/Desktop/CSHL_2024/scRNA/output/infercnv//'
-setwd(inferCNV_output_dir)
-infercnv_obj <- readRDS('./preliminary.infercnv_obj')
 
-# 'infercnv_obj@ expr.data' : contains the processed expression matrix as it exists at the end of that stage for which that inferCNV object represents.
-infercnv_obj@ expr.data[1:5,1:5]
-# 'infercnv_obj@reference_grouped_cell_indices' : list containing the expression matrix column indices that correspond to each of the normal (reference) cell types.
-lapply(infercnv_obj@reference_grouped_cell_indices, head)
-# 'infercnv_obj@observation_grouped_cell_indices' : similar list as above, but corresponds to the tumor cell types.
-lapply(infercnv_obj@observation_grouped_cell_indices, head)
+library(ComplexHeatmap)
 
-#check the aneuploid cell prediction:
-subclone <- read.table('./infercnv.observation_groupings.txt')
-head(subclone)
-nrow(subclone) 
+inferCNV_obj <- read_rds("./output/run.final.infercnv_obj")
 
-#nrow(subclone) match to the number of Tumor cells previous annotated.
-input_dir = '/Users/admin/Desktop/CSHL_2024/scRNA/input/';setwd(input_dir)
-raw <- readRDS(paste0(input_dir,'/input_seu.rds'))
-raw$celltype %>% table()
+expression_matrix <- data.frame(inferCNV_obj@expr.data)
+expression_matrix[1:5,1:5]
+gene_order <- data.frame(inferCNV_obj@gene_order)
 
-subclone$Dendrogram.Group %>% table() # the number of subclones identified by inferCNV
+expression_matrix_t <- data.frame(t(expression_matrix))
+
+chr_lengths <- rle(as.numeric(gene_order$chr))$lengths
+chr_binary <- rep(c(2, 1), length(chr_lengths) / 2)
+chr <-
+  data.frame(chr = rep.int(x = chr_binary, times = chr_lengths))
+
+# getting lengths for chr numbers annotation
+chr_rl_c <- c(1, cumsum(chr_lengths))
+
+# creating a data frame to calculate rowMeans
+chr_df <-
+  data.frame(
+    a = chr_rl_c[1:length(chr_rl_c) - 1],
+    b = chr_rl_c[2:length(chr_rl_c)]
+  )
+chr_l_means <- round(rowMeans(chr_df))
+
+chrom.names <- c(1:22)
+
+# creating the vector for chr number annotations
+v <- vector(length = sum(chr_lengths), mode = "character")
+suppressWarnings(v[chr_l_means] <- chrom.names)
+v[is.na(v)] <- ""
+
+# chr bar with the chr names
+chr_bar_inferCNV <-
+  ComplexHeatmap::HeatmapAnnotation(
+    chr_text = ComplexHeatmap::anno_text(v[1:ncol(expression_matrix_t)],
+                                         gp = grid::gpar(fontsize = 14)
+    ),
+    df = as.character(chr[1:nrow(chr), ]),
+    show_legend = FALSE,
+    show_annotation_name = FALSE,
+    which = "column",
+    col = list(df = c("1" = "grey88", "2" = "black"))
+  )
+
+annotation_infercnv <- read.delim("./output/infercnv.observation_groupings.txt",sep = " ")
+
+annotation_df <- data.frame(rownames(expression_matrix_t))
+rownames(annotation_df) <- annotation_df$rownames.expression_matrix_t.
+annotation_df$sample <- ifelse(rownames(annotation_df) %in% rownames(annotation_infercnv),"sample","reference")
+table(annotation_df$sample)
+
+dist_mat <- parallelDist::parallelDist(as.matrix(expression_matrix_t),method = 'euclidean')
+
+hclust_avg <- fastcluster::hclust(dist_mat, method = 'ward.D')
+fit <- cutree(hclust_avg, k = 10)
+
+annotation_df$hclust <- fit[match(rownames(annotation_df),names(fit))]
+
+mtx_srt <- annotation_df
+
+mtx_srt <- mtx_srt[order(mtx_srt$hclust),] 
+
+ht_mtx <- expression_matrix_t[rownames(mtx_srt),]
+anno_mtx <- mtx_srt %>% dplyr::select(c("hclust","sample")) 
+rownames(anno_mtx) <- NULL
+anno_mtx$hclust <- paste0("group",anno_mtx$hclust)
+
+hclust_col <- setNames(brewer.pal(10,"Set3"),paste0("group",1:10))
+hclust_anno <- rowAnnotation(Hclust = anno_mtx$hclust,
+                             col = list(Hclust = hclust_col))
+
+sample_anno <- rowAnnotation(sample = anno_mtx$sample,na_col="white",
+                             col = list(sample = c("sample"="#8DD3C7","reference"="grey")))
+
+pdf("inferCNV_ht_regeneraetd.pdf", height = 8, width = 8,useDingbats = F)
+ComplexHeatmap::Heatmap(as.matrix(ht_mtx), cluster_columns = FALSE, border = TRUE, cluster_rows = FALSE, show_row_dend = FALSE, 
+                        row_split = anno_mtx$sample,
+                        name = "Modified Expression", show_row_names = F, show_column_names = F, row_title = paste0(nrow(ht_mtx), " single cells"),
+                        use_raster = T, raster_quality = 5, col = circlize::colorRamp2(breaks = c(0.75,1,1.25), c("dodgerblue3", "white", "firebrick3")),
+                        top_annotation = chr_bar_inferCNV, left_annotation = c(hclust_anno,sample_anno))
+dev.off()
 ```  
-go to output folder, and open infercnv.png
-result when set ref_group_names=NULL \
-this result is not desire, the non-tumor cells ('Fibro', 'Mye', 'T') were also predicted as aneuploid cells.
-<img width="900" alt="infercnv" src="https://github.com/navinlabcode/CSHL_workshops/assets/62557585/feec0ef0-e3e8-4514-bcc3-d96d66adb430">
-<br />
-result when set ref_group_names=c('Fibro', 'Mye', 'T') \
-this result is relatively reasonable all tumor cells were correctly assigned. 
-<img width="900" alt="infercnv" src="https://github.com/navinlabcode/CSHL_workshops/assets/62557585/c78d4c47-9c0f-4bb1-8a83-2d8668da51e3">
-
+<img width="761" alt="image" src="https://github.com/user-attachments/assets/fe8fedaa-609d-4285-bb4e-c3a3729d5141" />
 
 ### step 5: comparing the result with ground truth 
 use result of infercnv with parameter set ref_group_names=c('Fibro', 'Mye', 'T'))
