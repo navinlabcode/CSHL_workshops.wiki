@@ -88,7 +88,7 @@ dir.create(input_dir,recursive = T)
 setwd(input_dir)
 raw <- read_rds('/grid/singlecellcourse/data/scRNA_input/input_seu.rds')# data was from TNBC5 in Ruli Gao et al, NBT, 2021
 ##########you can also practice for basic scRNA-seq preprocessing step with this object
-library(Seurat)
+
 exp.rawdata <- as.matrix(raw@assays$RNA@counts)
 raw@meta.data$celltype %>% table()
 normal = rownames(raw@meta.data[raw@meta.data$celltype %in% c('Fibro', 'Mye', 'T'),]) #copykat can also take normal stromal cellname as reference
@@ -122,16 +122,15 @@ __n.cores=20__ (parallel computation)\
 <br />
 
 ```r
-library(copykat)
-output_dir <- "/path/to/your/output_folder" #######create a new subfolder to store copyKAT output
-dir.create(output_dir,recursive = T)
-setwd(output_dir)
+
 
 #with ref (you can practice with this command later by yourself)
 copykat.test <- copykat(rawmat=exp.rawdata, id.type="S", ngene.chr=5, win.size=25, KS.cut=0.1, LOW.DR=0.05, UP.DR=0.2, sam.name="test", distance <- "euclidean", norm.cell.names=normal, output.seg="FALSE", plot.genes="FALSE", genome="hg20",n.cores=4)
 
 #without ref (take ~10 min with 4 cores)
 copykat.test <- copykat(rawmat=exp.rawdata, id.type="S", ngene.chr=5, win.size=25, KS.cut=0.1, LOW.DR=0.05, UP.DR=0.2, sam.name="test", distance <- "euclidean", norm.cell.names="", output.seg="FALSE", plot.genes="FALSE", genome="hg20",n.cores=4)
+
+#######if running with cellline, organoids, or samples with of all tumor cells, copyKAT has a cellline mode: copykat.test <- copykat(rawmat=exp.rawdata, id.type="S", ngene.chr=5, win.size=25, KS.cut=0.1, LOW.DR=0.05, UP.DR=0.2, sam.name="test", distance <- "euclidean", norm.cell.names="", output.seg="FALSE", cell.line="yes" ,plot.genes="FALSE", genome="hg20",n.cores=4)
 ```
 
 ### step 3: read copykat results
