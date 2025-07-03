@@ -127,7 +127,6 @@ library(gypsum)
 library(Seurat)
 library(SeuratObject)
 library(SeuratWrappers)
-library(scran)
   
 ## cell annotation  
 library(BiocNeighbors)
