@@ -37,7 +37,7 @@ library(copykat)
 library(infercnv)
 
 #plot heatmap
-library(copykit)
+library(ComplexHeatmap)
 library(BiocParallel)
 ```
 
