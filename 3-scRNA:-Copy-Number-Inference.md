@@ -194,7 +194,7 @@ table(raw$copykat_pred_default) ####sanity check whether results are assigned
 
 #########visualize which cells are assigned to aneuploid cells on umap
 #######better to re-run RNA clustering first, you can read in a re-clustered object here: 
-###raw <- read_rds("/grid/singlecellcourse/home/ruiye/seurat_obj_reclustered.rds") 
+raw <- read_rds("/grid/singlecellcourse/home/ruiye/seurat_obj_reclustered.rds") 
 
 DimPlot(raw,group.by = "copykat_pred_default")
  
