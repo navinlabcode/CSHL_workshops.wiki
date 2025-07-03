@@ -13,7 +13,6 @@ user guide](https://navinlabcode.github.io/CopyKit-UserGuide/).
 
 1.  Install the stable or development version from
     [github](https://github.com/navinlabcode/copykit) using `devtools`.
-    Note that knn smoothing is only available in development version.
 
 2.  Install from package archive files, download `v0.1.3`
     [here](https://github.com/navinlabcode/copykit/archive/refs/tags/v0.1.3.tar.gz).
