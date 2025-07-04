@@ -9,13 +9,14 @@ Install copykat in R studio
 library("devtools")
 install_github("navinlabcode/copykat")
 install.packages("readr")
+BiocManager::install("ComplexHeatmap")
 ```
 Install inferCNV in R studio 
 pre-requisite: Install the [JAGS](https://sourceforge.net/projects/mcmc-jags/files/JAGS/4.x/) package. This can be installed for Mac, Windows, or Linux. Be sure to download and install the corresponding package matching your OS.)
 
 ```r
-library("devtools")
-devtools::install_github("broadinstitute/infercnv")
+#library("devtools")
+#devtools::install_github("broadinstitute/infercnv")
 ```
 <br />
 <br />
@@ -35,7 +36,7 @@ library(Seurat)
 
 #infer tools
 library(copykat)
-library(infercnv)
+#library(infercnv)
 
 #plot heatmap
 library(ComplexHeatmap)
