@@ -205,8 +205,8 @@ DimPlot(raw,group.by = "celltype")
 
 ```r
 #read copykat logratio matrix
-CNA.test <- read.table('./test_copykat_CNA_results.txt',header = T)
-CNA.test[1:5,1:5]; dim(CNA.test)
+copykat_matrix <- read.delim("test_copykat_CNA_results.txt")
+copykat_matrix[1:5,1:5]; dim(copykat_matrix)
 ```
     ## chrom chrompos  abspos Tumor_ARTC26_AAACCCACAAGTATCC Tumor_ARTC26_AAACCCACATAGCACT
     ## 1     1  1042457 1042457                    -0.1365976                     -0.097993
@@ -219,11 +219,8 @@ CNA.test[1:5,1:5]; dim(CNA.test)
 ### step 4: Regenerate the inferred copy number heatmap from copykat result
 ```r
 library(ComplexHeatmap)
-copykat_matrix <- read.delim("test_copykat_CNA_results.txt") #######load in the key matrix
-copykat_matrix <- data.frame(copykat_matrix)
-copykat_matrix[1:5,1:5] ######first 3 columns are related to chromosomal locations
 
-annotation <- copykat_matrix[,1:3]
+annotation <- copykat_matrix[,1:3] ######first 3 columns are related to chromosomal locations
 gene_order <- data.frame(annotation)
 
 copykat_matrix <- copykat_matrix[,4:ncol(copykat_matrix)] ####subset matrix to only contain inferred copy number ratios for cells
