@@ -87,7 +87,7 @@ option2.prepare from processed seurat obejct.
 input_dir = '/path/to/your/folder' ########create a new folder with any name you like
 dir.create(input_dir,recursive = T)
 setwd(input_dir)
-raw <- read_rds('/grid/singlecellcourse/data/scRNA_input/input_seu.rds')# data was from TNBC5 in Ruli Gao et al, NBT, 2021
+raw <- read_rds('~/Downloads/workshop_data/input_seu.rds')# data was from TNBC5 in Ruli Gao et al, NBT, 2021
 ##########you can also practice for basic scRNA-seq preprocessing step with this object
 
 exp.rawdata <- as.matrix(raw@assays$RNA@counts)
