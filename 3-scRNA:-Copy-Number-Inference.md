@@ -8,6 +8,7 @@ Install copykat in R studio
 ```r
 library("devtools")
 install_github("navinlabcode/copykat")
+install.packages("readr")
 ```
 Install inferCNV in R studio 
 pre-requisite: Install the [JAGS](https://sourceforge.net/projects/mcmc-jags/files/JAGS/4.x/) package. This can be installed for Mac, Windows, or Linux. Be sure to download and install the corresponding package matching your OS.)
