@@ -458,8 +458,8 @@ hbca_filtered[["umi_gene_ratio"]] <- log10(hbca_filtered@meta.data$nCount_RNA/hb
 
 hbca_filtered <- subset(x = hbca_filtered, subset =percent.mt < 20)
 
-# Addition way to filter low quality cells (for FLEX, NOT for snRNA,([500:10000],[1000,10000]))
-hbca_filtered<- subset(hbca_filtered, subset = nFeature_RNA > 1000 & nFeature_RNA < 10000)
+# Addition way to filter low quality cells (for FLEX, NOT for snRNA, you could choose the lower nFeature_RNA as initial threshold, eg: 200-500)
+# hbca_filtered<- subset(hbca_filtered, subset = nFeature_RNA > 200)
 
 # plot the QC VlnvPlot
 
