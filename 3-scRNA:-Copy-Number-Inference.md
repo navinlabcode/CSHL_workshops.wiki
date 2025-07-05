@@ -153,7 +153,7 @@ setwd(output_dir)
 library(Seurat)
 library(readr)
 library(dplyr)
-pred.test <- read.table('./test_copykat_prediction.txt',header = T)
+pred.test <- read.table('~/Downloads/workshop_data/test_copykat_prediction.txt',header = T)
 head(pred.test)
 dim(pred.test)
 table(pred.test$copykat.pred) 
@@ -196,7 +196,7 @@ table(raw$copykat_pred_default) ####sanity check whether results are assigned
 
 #########visualize which cells are assigned to aneuploid cells on umap
 #######better to re-run RNA clustering first, you can read in a re-clustered object here: 
-raw <- read_rds("/grid/singlecellcourse/home/ruiye/seurat_obj_reclustered.rds") 
+raw <- read_rds("~/Downloads/workshop_data/seurat_obj_reclustered.rds") 
 
 DimPlot(raw,group.by = "copykat_pred_default")
  
@@ -207,7 +207,7 @@ DimPlot(raw,group.by = "celltype")
 
 ```r
 #read copykat logratio matrix
-copykat_matrix <- read.delim("test_copykat_CNA_results.txt")
+copykat_matrix <- read.delim("~/Downloads/workshop_data/test_copykat_CNA_results.txt")
 copykat_matrix[1:5,1:5]; dim(copykat_matrix)
 ```
     ## chrom chrompos  abspos Tumor_ARTC26_AAACCCACAAGTATCC Tumor_ARTC26_AAACCCACATAGCACT
@@ -436,7 +436,7 @@ infercnv_obj = infercnv::run(infercnv_obj,
 
 library(ComplexHeatmap)
 
-inferCNV_obj <- read_rds("/grid/singlecellcourse/home/ruiye/inferCNV/output/run.final.infercnv_obj")
+inferCNV_obj <- read_rds("~/Downloads/workshop_data/inferCNV_output/run.final.infercnv_obj")
 
 expression_matrix <- data.frame(inferCNV_obj@expr.data)
 expression_matrix[1:5,1:5]
