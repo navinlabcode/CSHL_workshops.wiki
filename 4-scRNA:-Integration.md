@@ -471,7 +471,8 @@ saveRDS(flex, "flex.HBCA81R.seuratobj.rds")
 
 ![integration_plot6](https://github.com/user-attachments/assets/38ad56d1-efb4-42cf-8583-2c3d114c595c)
 
-# Now lets get to integrating!
+# Integration by multiple methods
+
 We can process the data with the same preprocessing function. 
 
 Running the initial preprocessing will show the problem that we face, the data, despite being the same sample, does not overlap due to the technical differences.
