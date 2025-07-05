@@ -480,7 +480,7 @@ chr_bar_inferCNV <-
     col = list(df = c("1" = "grey88", "2" = "black"))
   )
 
-annotation_infercnv <- read.delim("./output/infercnv.observation_groupings.txt",sep = " ")
+annotation_infercnv <- read.delim("~/Downloads/workshop_data/inferCNV_output/infercnv.observation_groupings.txt",sep = " ")
 
 annotation_df <- data.frame(rownames(expression_matrix_t))
 rownames(annotation_df) <- annotation_df$rownames.expression_matrix_t.
