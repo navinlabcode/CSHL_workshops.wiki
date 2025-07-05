@@ -729,7 +729,8 @@ hbca_filtered <- RunUMAP(hbca_filtered, dims=1:dim)
 DimPlot(hbca_filtered, reduction = "umap", group.by = paste0("SCT_snn_res.", c(low_res, mid_res, high_res)),label = T)
 
 ```
-![Dimplot_snn_plots](https://github.com/user-attachments/assets/f09d4395-57e0-457f-8c1f-ede7e26e2817)
+
+![resolution](https://github.com/user-attachments/assets/e505cca5-ecf0-4649-ad96-cd7f308c112d)
 
 
 ## Differentially Expressed Genes
@@ -800,7 +801,7 @@ SCT01 <- DimPlot(hbca_filtered, reduction = "umap", group.by=paste0("SCT_snn_res
 
 SCT01
 ``` 
-![SCT01](https://github.com/user-attachments/assets/d4db9f01-7c23-40d5-a252-29ac75bbed8d)
+![sct01](https://github.com/user-attachments/assets/bc09a4e9-de36-4cc5-8a6b-f38a5d374698)
 
 ``` r
 hbca_markers <- list(
@@ -843,7 +844,7 @@ FeaturePlot(hbca_filtered,
             label=TRUE)
 
 ```
-![featureplot](https://github.com/user-attachments/assets/d91b9ed8-9484-48b5-8353-a5bf566415f0)
+![featureplot](https://github.com/user-attachments/assets/e092f76c-be83-4501-b093-de2ccc8c34f1)
 
 **Note** We could loop through all these markers to generate FeaturePlots and save them as PDF files for easy reference later.
 
