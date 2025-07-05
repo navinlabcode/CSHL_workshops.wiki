@@ -118,6 +118,17 @@ Always the easiest and first step to understand your sample with XXXX_web_summar
 -----------------------------------
 # Let’s dive in !!
 
+## installing R packages
+```r
+#the extra arguments are so that it won't stop to ask you any questions
+remotes::install_github("mojaveazure/seurat-disk", upgrade = "always")
+remotes::install_github("cellgeni/schard", upgrade = "always")
+remotes::install_github("huayc09/SeuratExtend", upgrade = "always")
+BiocManager::install("spacexr", ask = FALSE)
+remotes::install_github("RubD/Giotto", upgrade = "always") 
+remotes::install_github("jinworks/CellChat", upgrade = "always")
+install.packages("arrow", repos='http://cran.us.r-project.org')
+```
 ## loading R packages
 
 <details open>
@@ -176,21 +187,6 @@ Note, this tutorial was prepared using  ***Seurat 5***
 
 you might need to install the packages if you are running your analysis on a local computer
 
-Most of R packages can be installed using:
-```r
-## from CRAN repositories
-install.packages('XXX')
-
-##alternative ways 
-BiocManager::install('XXX')
-remotes::install_github('XXX')
-
-## Install multiple packages
-install.packages(c("P1","P2","P3",dependencies = TRUE)
-
-## Install packages with a specific version using: 
-remotes::install_version('XXX',version=1.2-3)
-```
 
 ## Functions in R
 
