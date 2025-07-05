@@ -812,7 +812,8 @@ hbca_markers <- list(
   'B cells'=c('MZB1','CD79A','DERL3'),
   'Fibro'=c('DCN','APOD','COL1A1'),
   'T cells'=c('CD3D','CD3E','CD2'),
-  'Myeloid'=c('CD68','C1QC','MS4A6A')
+  'Myeloid'=c('CD68','C1QC','MS4A6A'),
+  'Mast'=c('IL18R1','HPGD','HDC')
 )
 
 library(knitr)
@@ -820,7 +821,7 @@ df <- data.frame(hbca_markers)
 kable(df)
 
 ``` 
-<img width="578" alt="Screenshot 2025-06-15 at 4 32 05 PM" src="https://github.com/user-attachments/assets/404ad429-409b-4cb0-a79d-e4f7b5650260" />
+<img width="938" alt="Screenshot 2025-07-05 at 10 24 29 AM" src="https://github.com/user-attachments/assets/106c2135-188e-41c0-9ec2-1cefa2ac1063" />
 
 >[!Note]
 >Markers are from Kumar et al, Nature, 2023
@@ -922,7 +923,8 @@ DotPlot is a intuitive way of visualizing how feature expression changes across 
 DotPlot(hbca_filtered,hbca_markers,cluster.idents = TRUE, group.by= "SCT_snn_res.0.1") +  RotatedAxis()
 
 ```
-![dotplot](https://github.com/user-attachments/assets/430e081a-8354-4371-a423-48268b815ac0)
+
+![dotplot](https://github.com/user-attachments/assets/2059032f-ea33-433c-a2b7-4bdab934265c)
 
 ## Naming Cluster
 
@@ -931,15 +933,16 @@ Now taking all of this information, we can surmise the cell types of the differe
 ```{r}
 # Rename all identities
 hbca_filtered <- RenameIdents(object = hbca_filtered, 
-                               "0" = "LumSec",
-                               "1" = "Fibro",
-                               "2" = "LumHR",
-                               "3" = "Endo",
-                               "4" = "Pericytes",
-                               "5" = "T cells",
-                               "6" = "Basal",
-                               "7" = "Mye",
-                               "8" = "B cells")
+                              "0" = "LumSec",
+                              "1" = "Fibro",
+                              "2" = "LumHR",
+                              "3" = "Endo",
+                              "4" = "Pericytes",
+                              "5" = "T cells",
+                              "6" = "Basal",
+                              "7" = "Mye",
+                              "8" = "B cells",
+                              '9'='Mast')
 
 
 # Plot the UMAP
@@ -950,7 +953,9 @@ DimPlot(object = hbca_filtered,
 
 ```
        
-![naming](https://github.com/user-attachments/assets/210d48d0-b6d5-4482-ae00-b59e00e4979d)
+![rename_cluster](https://github.com/user-attachments/assets/d053ba03-418c-4c72-8b72-f21481c4c670)
+
+
 
 ```{r}       
 # Add celltype annotation as a column in meta.data 
@@ -995,7 +1000,8 @@ plot_manual <- DimPlot(hbca_filtered, label = TRUE, repel = TRUE, reduction = "u
 plot_manual + plot_automated
 
 ```
-![singleR](https://github.com/user-attachments/assets/cbbf52c1-573c-4804-9d14-6e649effa78d)
+![singler](https://github.com/user-attachments/assets/2ea4dd06-31a0-4894-86b7-77f6613eebf6)
+
 
 Finally you can save your data!
 
