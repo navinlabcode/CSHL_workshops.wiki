@@ -509,7 +509,7 @@ plot_grid(p2_8u_BF, plot_grid(p1_8u_F,p2_8u_F,ncol=2),
 
 ## subset for 10k cell
 sampled_cells <- sample(Cells(Object_8um_filtered), size = 10000, replace = FALSE)
-Object_8um_filteredQ <- subset(Object_8um_filtered, cells = sampled_cells)}
+Object_8um_filteredQ <- subset(Object_8um_filtered, cells = sampled_cells)
 
 ## standard seurat pre-processing like scRNA
 {
@@ -535,7 +535,7 @@ Bin8_filter_VP <- VlnPlot(Object_8um_filteredQ, features = c("nCount_Spatial.008
 
 plot_grid(plot_grid(bin8_F_d,bin8_F_sd,ncol = 2), 
           Bin8_filter_VP, 
-          rel_heights=c(0.3,0.2),ncol=1))
+          rel_heights=c(0.3,0.2),ncol=1)
 
 ```
 ![image](https://github.com/user-attachments/assets/17ee797b-7b6c-4d9b-b3ac-8c63f6b26760)
