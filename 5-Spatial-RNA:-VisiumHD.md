@@ -128,6 +128,7 @@ BiocManager::install("spacexr", ask = FALSE)
 remotes::install_github("RubD/Giotto", upgrade = "always") 
 remotes::install_github("jinworks/CellChat", upgrade = "always")
 install.packages("arrow", repos='http://cran.us.r-project.org')
+remotes::install_github("immunogenomics/presto", upgrade = "always")
 ```
 ## loading R packages
 
