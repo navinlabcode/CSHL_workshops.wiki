@@ -277,24 +277,16 @@ Now, we have a UMAP projection of our cells!
 ![integration_plot1](https://github.com/user-attachments/assets/df5950a6-9844-4dcf-9cf2-644a1d39af32)
 
 
-## Wrapping it all into a function to rerun the Flex data. First lets sanity check by rerunning on the threeprime data.
+## Wrapping it all into a function to rerun the Flex data. 
+
+First lets sanity check by rerunning on the threeprime data.
+
+![R functions](https://www.learnbyexample.org/wp-content/uploads/r/r-function-syntax.png)
+
 Lets set up our function with two arguments.
 
 * 'SeuratObj' is the initial seurat object that we can pass in
 * 'cluster_name' is the name we want to add to the data set (so we can tell flex cells apart from 3prime cells)
-
->[!NOTE] 
-> In R functions are defined similar to how variables work.
->
-> [NAME OF FUNCTION] <-function([VARIABLES FOR FUNCTION]){
->
-> [DEFINED STEPS]
->
-> return([Object output])
->
-> }
-
-### Wrapping it all together in a function
 
 ```R
 
