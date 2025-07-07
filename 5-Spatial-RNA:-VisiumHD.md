@@ -383,6 +383,7 @@ DNA_col <- c("#ffe5cd","#F70373","#822E1CFF","#AA0DFEFF","#1CBE4FFF",
 ### Create Seurat spatial Objects
 
 ```r
+#params$data_path = "Path to the cell ranger output folder"
 Object <- Load10X_Spatial(data.dir = params$data_path, bin.size = c(8, 16))
 ```
 
