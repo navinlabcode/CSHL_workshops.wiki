@@ -120,11 +120,13 @@ Always the easiest and first step to understand your sample with XXXX_web_summar
 
 ## installing R packages
 ```r
+#increase timeout because some of these packages take longer to download
+options(timeout=9999999)
 #the extra arguments are so that it won't stop to ask you any questions
 remotes::install_github("mojaveazure/seurat-disk", upgrade = "always")
 remotes::install_github("cellgeni/schard", upgrade = "always")
 remotes::install_github("huayc09/SeuratExtend", upgrade = "always")
-BiocManager::install("spacexr", ask = FALSE)
+remotes::install_github("dmcable/spacexr", upgrade = "always")
 remotes::install_github("RubD/Giotto", upgrade = "always") 
 remotes::install_github("jinworks/CellChat", upgrade = "always")
 install.packages("arrow", repos='http://cran.us.r-project.org')
