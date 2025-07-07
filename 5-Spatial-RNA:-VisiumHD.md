@@ -393,7 +393,7 @@ Object <- Load10X_Spatial(data.dir = data_path, bin.size = c(8, 16))
 
 ### load 10X default graph cluster
 
-we only load and domenstrate 8um here, feel free to try other bin size.
+we only load and demonstrate 8um here, feel free to try other bin size.
 
 ```r
 ## split into 8 um and load 10X umap and cluster
