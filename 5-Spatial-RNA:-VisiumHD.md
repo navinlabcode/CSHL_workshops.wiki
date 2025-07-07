@@ -405,7 +405,7 @@ cluster_8um <- read.csv(paste0(data_path,"/binned_outputs/square_008um/analysis/
 projection_cluster_8um <- cbind(projection_8um,cluster_8um)
 #head(projection_cluster_8um)
 
-Object_8um[["umap"]] <- CreateDimReducObject(embeddings = as.matrix(projection_cluster_8um[, c("UMAP-1", "UMAP-2")]), 
+Object_8um@reductions$umap <- CreateDimReducObject(embeddings = as.matrix(projection_cluster_8um[, c("UMAP-1", "UMAP-2")]),
                                              key = "UMAP-", assay = DefaultAssay(Object_8um))
 Object_8um$default_10X_cluster <- projection_cluster_8um$Cluster[match(colnames(Object_8um), rownames(projection_cluster_8um))]
 
