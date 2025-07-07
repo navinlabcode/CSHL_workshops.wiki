@@ -384,6 +384,7 @@ DNA_col <- c("#ffe5cd","#F70373","#822E1CFF","#AA0DFEFF","#1CBE4FFF",
 
 ```r
 #params$data_path = "Path to the cell ranger output folder"
+#params$SampleName = "Your Sample Name"
 Object <- Load10X_Spatial(data.dir = params$data_path, bin.size = c(8, 16))
 ```
 
