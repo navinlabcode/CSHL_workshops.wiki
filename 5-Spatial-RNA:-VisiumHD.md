@@ -383,9 +383,9 @@ DNA_col <- c("#ffe5cd","#F70373","#822E1CFF","#AA0DFEFF","#1CBE4FFF",
 ### Create Seurat spatial Objects
 
 ```r
-#params$data_path = "Path to the cell ranger output folder"
-#params$SampleName = "Your Sample Name"
-Object <- Load10X_Spatial(data.dir = params$data_path, bin.size = c(8, 16))
+#data_path = "Path to the cell ranger output folder"
+#SampleName = "Your Sample Name"
+Object <- Load10X_Spatial(data.dir = data_path, bin.size = c(8, 16))
 ```
 
 ![image](https://github.com/user-attachments/assets/5323e02d-9b3d-4d89-92a8-cc95979872a9)
@@ -400,8 +400,8 @@ we only load and domenstrate 8um here, feel free to try other bin size.
 DefaultAssay(Object) <- "Spatial.008um"
 Object_8um <- DietSeurat(Object,
                        assays = "Spatial.008um")
-projection_8um <- read.csv(paste0(params$data_path,"/binned_outputs/square_008um/analysis/clustering/gene_expression_graphclust/clusters.csv",sep=""), row.names = 1,stringsAsFactors=F,check.names = FALSE)
-cluster_8um <- read.csv(paste0(params$data_path,"/binned_outputs/square_008um/analysis/umap/gene_expression_2_components/projection.csv"), row.names = 1,stringsAsFactors=F,check.names = FALSE)
+projection_8um <- read.csv(paste0(data_path,"/binned_outputs/square_008um/analysis/clustering/gene_expression_graphclust/clusters.csv",sep=""), row.names = 1,stringsAsFactors=F,check.names = FALSE)
+cluster_8um <- read.csv(paste0(data_path,"/binned_outputs/square_008um/analysis/umap/gene_expression_2_components/projection.csv"), row.names = 1,stringsAsFactors=F,check.names = FALSE)
 projection_cluster_8um <- cbind(projection_8um,cluster_8um)
 #head(projection_cluster_8um)
 
@@ -626,7 +626,7 @@ Object_8um_filteredQ$RCTD_CellType <- as.character(Object_8um_filteredQ$first_ty
 Object_8um_filteredQ$RCTD_CellType[is.na(Object_8um_filteredQ$RCTD_CellType)] <- "Unknown"
 
 ## Skip waiting time by load pre-run rds object
-Object_8um_filteredQ <- readRDS( paste(wd, params$SampleName,"_8um_Filtered_Subset10k.rds",sep=""))
+Object_8um_filteredQ <- readRDS( paste(wd, SampleName,"_8um_Filtered_Subset10k.rds",sep=""))
 ```
 
 ### Spot Decomposition with RCTD: Cell Type
@@ -800,7 +800,7 @@ aneuploid<-ck[which((ck$copykat.pred=="aneuploid")|(ck$copykat.pred=="c2:low.con
 Object_8um_filteredQ@meta.data[which(row.names(Object_8um_filteredQ@meta.data) %in% aneuploid$cell.names),"CopyKat"]<-"Aneuploid"
 Object_8um_filteredQ@meta.data[which(row.names(Object_8um_filteredQ@meta.data) %in% diploid$cell.names),"CopyKat"]<-"Diploid"
 
-saveRDS(Object_8um_filteredQ, paste(params$SampleName,"_8um_Filtered_Subset10k.rds",sep=""))
+saveRDS(Object_8um_filteredQ, paste(SampleName,"_8um_Filtered_Subset10k.rds",sep=""))
 
 Bin8_dimplot_copykat <- DimPlot(Object_8um_filteredQ, reduction = "umap",pt.size = 1 , group.by = c("CopyKat"), ncol = 1) + ggtitle("UMAP of RCTD clustering") + theme(plot.margin = margin(0.2, 0.2, 0.2, 0.2), aspect.ratio = 1)
 
