@@ -122,17 +122,17 @@ First lets load up all the packages we will need for this tutorial. These can be
 
 ```R
 #For plotting
-library(patchwork)
-library(ggplot2)
+library(patchwork) #install.packages("patchwork")
+library(ggplot2) #install.packages("ggplot2")
 
 #For seurat processing
-library(Seurat)
-library(SeuratData)
-library(SeuratWrappers)
+library(Seurat) #install.packages("Seurat")
+library(SeuratData) #devtools::install_github('satijalab/seurat-data')
+library(SeuratWrappers) #remotes::install_github('satijalab/seurat-wrappers')
 
 #For integration functions
-library(harmony)
-library(batchelor)
+library(harmony) #install.packages("harmony")
+library(batchelor) #BiocManager::install("batchelor")
 
 #For reproducibility
 set.seed(1234)
