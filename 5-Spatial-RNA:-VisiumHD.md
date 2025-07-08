@@ -995,7 +995,7 @@ distance_matrix = distance_matrix
 cellstateXY_TME = cellstateXY_TME
 Object_8um_filteredQ = Object_8um_filteredQ
 
-Object_8um_filteredQ_cancer <- TMEDensity(Object_8um_filteredQ,cellstateXY_TME,distance_matrix,"400","CellType")
+Object_8um_filteredQ_cancer <- TMEDensity(Object_8um_filteredQ,cellstateXY_TME,distance_matrix,"300","CellType")
 
 DimPlot2(Object_8um_filteredQ_cancer,pt.size = 0.1 ,reduction = "image", ncol = 2,theme = NoAxes(),
                  features = c("CellType","CopyKat",
