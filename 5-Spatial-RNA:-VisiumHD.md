@@ -601,6 +601,14 @@ bin8_F_C
 ```
 ![CSHLWorkshop_Dotplot](https://github.com/user-attachments/assets/a98c5f8e-e85e-4a4b-ace4-0adca0578616)
 
+```r
+## Subsetting cluster 2
+
+Object_8um_filteredQ_subset<-subset(Object_8um_filteredQ, idents = '2', invert = TRUE)
+DimPlot(Object_8um_filteredQ_subset, label = TRUE)
+
+```
+![CSHL_UMAPsubset](https://github.com/user-attachments/assets/4e9b1ffb-b5d8-4672-baf0-3ff2584309c4)
 
 ## Spot Decomposition with RCTD
 
