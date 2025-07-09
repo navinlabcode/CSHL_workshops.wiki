@@ -687,8 +687,13 @@ Bin8_RCTD_CellType_ALL
 ```
 ![image](https://github.com/user-attachments/assets/99a53cb7-c688-4905-9ec4-c6b80c10f540)
 
+![RCTD_VlnPlot](https://github.com/user-attachments/assets/ee87dfd0-b30a-4bcb-a798-2d63daa2ec79)
+
 ![CSHLRCTD_Heatmap](https://github.com/user-attachments/assets/baf8c8c1-1a4e-459f-8c6e-bf7813c68598)
 
+![UMAP_RCTD](https://github.com/user-attachments/assets/40daf9e6-12f7-429d-88fc-b1e4e91334f7)
+
+![RCTD_Tissue](https://github.com/user-attachments/assets/1f366f5b-4f3e-40e6-8141-58da30ca060b)
 
 ## Integrated Cell Type Mapping in VisiumHD
 
