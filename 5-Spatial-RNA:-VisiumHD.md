@@ -422,6 +422,8 @@ p2_8u <-SpatialDimPlot(Object_8um,
 
 
 plot_grid(p1_8u,p2_8u,ncol=1)
+
+rm(Object)
 ```
 
 ![image](https://github.com/user-attachments/assets/61aa92f6-382a-415b-a417-a282c7a72884)
