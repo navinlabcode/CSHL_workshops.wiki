@@ -569,7 +569,7 @@ Due to the probe-based chemistry (similar to FLEX) used in Visium HD, and the pl
 Major_CellType_Markers  <- list(
   Endo_genes = c("CDH5","VWF","PECAM1","ESAM","THBD","CD36", "CD34", "HEG1"),
   Immun_genes = c("PTPRC","SRGN","TYROBP"),
-  myeloid_genes = c("CD14", "CD33", "TREM1"),
+  myeloid_genes = c("CD14", "CD33", "TREM2"),
   Epi_genes = c("EPCAM","KRT5","KRT17","KRT6","KRT18","KRT19", "KRT8", "KRT14"),
   Adipo_genes = c("APMAP","ADIPOQ","ADIPOQ-AS1","TPRA1"),
   Fibro_genes = c("COL1A1","LUM","FBLN1", "DCN", "FBN1", "COL1A2", "PCOLCE")
