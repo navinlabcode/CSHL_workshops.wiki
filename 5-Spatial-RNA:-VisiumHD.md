@@ -543,7 +543,8 @@ plot_grid(plot_grid(bin8_F_d,bin8_F_sd,ncol = 2),
           rel_heights=c(0.3,0.2),ncol=1)
 
 ```
-![image](https://www.dropbox.com/scl/fi/e0s2e8j5idc01a90kdswg/UMAPplot_CSHL.jpeg?rlkey=waz4x07thqlgvn4cu5lj8uv63&st=xb4az8wo&dl=0)
+
+![UMAPplot_CSHL](https://github.com/user-attachments/assets/7b6c0a5f-ed74-44a7-b22d-5cff4478f1b1))
 
 
 ```r
@@ -559,7 +560,8 @@ bin8_F_G <- DoHeatmap(Object_8um_filteredQ, features = bin8_top10$gene, size = 2
 bin8_F_G
 ```
 
-![image](https://www.dropbox.com/scl/fi/0fijpsb0iu1kmefr24t6w/CSHL_Heatmap.jpeg?rlkey=vmg9t7xpam0awlygyl3ds7kdf&st=vya3anto&dl=0)
+![CSHL_Heatmap](https://github.com/user-attachments/assets/f1a1df5c-6449-483d-9cc9-5b4a11034b4f)
+
 
 Due to the probe-based chemistry (similar to FLEX) used in Visium HD, and the platform’s inherent characteristics (such as targeted transcript capture, limited probe design coverage, and reduced sensitivity to low-abundance transcripts), not all canonical scRNA-seq markers are reliably captured in Visium HD data.
 
