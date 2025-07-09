@@ -599,7 +599,8 @@ Dotplot_Group <- function(objectQ_subset,CellType_Markers) {
 bin8_F_C <- Dotplot_Group(Object_8um_filteredQ,Major_CellType_Markers)
 bin8_F_C
 ```
-![image](https://github.com/user-attachments/assets/9c859eee-5d8c-4e37-91da-7e5633a37427)
+![CSHLWorkshop_Dotplot](https://github.com/user-attachments/assets/a98c5f8e-e85e-4a4b-ace4-0adca0578616)
+
 
 ## Spot Decomposition with RCTD
 
