@@ -690,10 +690,10 @@ reference_path <- paste("THE_PATH_TO_Navin_HBCA_rds")
 reference <- readRDS(reference_path) #Read the mouse brain dataset - allen_scRNAseq_ref.Rds
 
 ### Create the RCTD reference object (for mouse scRNAseq data)
-Idents(ref) <- "subclass_label"
-counts <- ref[["RNA"]]$counts
-cluster <- as.factor(ref$subclass_label)
-nUMI <- ref$nCount_RNA
+Idents(reference) <- "subclass_label"
+counts <- reference[["RNA"]]$counts
+cluster <- as.factor(reference$subclass_label)
+nUMI <- reference$nCount_RNA
 levels(cluster) <- gsub("/", "-", levels(cluster))
 cluster <- droplevels(cluster)
 reference <- Reference(counts, cluster, nUMI)
