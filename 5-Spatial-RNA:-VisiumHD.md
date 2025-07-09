@@ -689,6 +689,15 @@ For the current human breast tissue VisiumHD data, we will utilize a single-cell
 reference_path <- paste("THE_PATH_TO_Navin_HBCA_rds") 
 reference <- readRDS(reference_path) #Read the mouse brain dataset - allen_scRNAseq_ref.Rds
 
+### Create the RCTD reference object (for mouse scRNAseq data)
+Idents(ref) <- "subclass_label"
+counts <- ref[["RNA"]]$counts
+cluster <- as.factor(ref$subclass_label)
+nUMI <- ref$nCount_RNA
+levels(cluster) <- gsub("/", "-", levels(cluster))
+cluster <- droplevels(cluster)
+reference <- Reference(counts, cluster, nUMI)
+
 ## prepare the query 
 counts_hd <- GetAssayData(Object_8um_filteredQ, slot = "counts")
 cortex_cells_hd <- colnames(Object_8um_filteredQ)
