@@ -200,7 +200,7 @@ Here is some pre-defined Functions will be used in this tutorial, which help to 
   
 ```r
 
-Fitler_cluster <- function(Object_8um){
+Filter_cluster <- function(Object_8um){
 ## Extract metadata with cluster info
 before <- Object_8um@meta.data %>%
   count(cluster = default_10X_cluster, name = "n_before")
@@ -486,7 +486,7 @@ table_8um
 ```r
 
 ## check the filter cell in each cluster 
-p2_8u_BF <- Fitler_cluster(Object_8um)
+p2_8u_BF <- Filter_cluster(Object_8um)
 
 Keep_cells <- colnames(Object_8um) %in% colnames(Object_8um_filtered)
 Object_8um$QC_passed <- Keep_cells
