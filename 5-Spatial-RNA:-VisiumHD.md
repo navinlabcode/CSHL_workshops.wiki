@@ -612,6 +612,72 @@ DimPlot(Object_8um_filteredQ_subset, label = TRUE)
 ```
 ![CSHL_UMAPsubset](https://github.com/user-attachments/assets/4e9b1ffb-b5d8-4672-baf0-3ff2584309c4)
 
+##Specific mouse markers to explore in your own data
+# A curated list of relevant brain cell types and the genes that define them
+# Neural
+Neural_genes <- c("Cadm2","Pcdh9","Syt1","Dlg2","Dlgap1","Negr1", "Fgf14")
+# Oligodendrocyte
+Oligo_genes <- c("Mbp","Plp1","Cnp","Mag","Mobp", "Olig1", "Mal") 
+# Astrocytes
+Astro_genes <- c("Slc39a12","Ntsr2","Fgfr3", "Bcan", "Aqp4", "Gfap") 
+# Microglial 
+Microglial_genes <- c("Hexb","C1qa","C1qb", "C1qc", "Csf1r", "Ctss") 
+# Purkinje
+Purkinje_genes <- c("Auts2","Foxp2","Ebf1","Grid2", "Dner", "Khdrsb2") 
+# Ependymal
+Ependymal_genes <- c("Dynlrb2","Tmem212","Rsph1","Foxj1", "Rarres2", "Tmem47")
+# Hypendymal
+Hypendymal_genes <- c("Rmst","Epha7","Zfhx4", "Efnb3", "Zic4", "Wls")
+# Choroid 
+Choroid_genes <- c("Rbm47","Htr2c","Enpp2", "Ttr", "Fras1", "Glis3")
+#Endothelial Mural
+Mural_genes <- c("Adap2","Pdgfrb","Pde8b", "Myo1b", "Rbpms", "Dlc1")
+#Endothelial Stalk
+Stalk_genes <- c("Slco1a4", "Adgrl4", "Abcg2", "Nostrin", "Cldn5", "Ptprb")
+
+# Granular neuron types - Location (Suggest to just use Cerbral cortex, thalamus and hypothalamus markers)
+# Cerebellar granule cell - Cerebellum
+CBgranular_genes <- c("Kcnd2","Grik2","Fgf14", "Chn2", "Tenm1", "Olfm3", "Astn2") #Not present in this section
+# Cerebellar golgi cell - Cerebellum
+CBgolgi_genes <- c("Sgcd","Lgi2","Megf11", "Elavl2", "Cacna1d", "Fgf13", "Cdh4") #Not present in this section
+# Unipolar brush cell - Cerebral cortex and Cochlear nucleus
+CTX_CN_UBC_genes <- c("Unc5c","Tmem108","Nnat","Marchf1","Ccser1", "Sorbs2")
+#Cerebral cortex neuron
+CTXneuron_genes <-  c("Vamp2","Selenow","Grin2b","Snap25","Atp6v1g2","Norad", "Syp")
+#Hippocamal neuron
+HIPneuron_genes <- c("Ncdn","Ppfia2","Rfx3", "Ahcyl2", "Epha7")
+#Cortical Interneuron
+CTXInterneuron_genes <- c("Galntl6","Gad2","Nap1l5", "Grip1", "Tspyl4", "Cplx1")
+#Medium Spiny neuron
+CTX_TH_MSN_genes <- c("Rarb","Snhg14","Rian", "Rgs9", "Ryr3", "Gnal")
+Pallium_spiny_genes <- c("Ppp1r1b")
+#Cajal-Retzius cells
+CTX_HIP_CRC_genes <- c("Ndnf","Reln","Ramp1", "Thsd7b", "Fat3", "Kcnb2")
+#Excitary projection neurons
+EP_genes <- c("Tbr1", "Neurod6", "Satb2")
+#Hypothalamus
+HY_genes <- c("Nkx2-1", "Sim1", "Lhx6", "Lhx8")
+#Thalamus
+TH_genes <- c("Tcf7l2", "Six3", "Plekhg1")
+#Midbrain and Pontine neurons
+MBP_genes <- c("Otx2", "Gata3", "Pax5", "Pax7", "Sox14")
+
+# Granular cell types - Neurotransmitters
+#GABAergic neurons
+GABAergic_genes <- c("Slc32a1","Gabra1","Gad2","Galntl6", "Grip1", "Gbx1")
+#Glutamergic neurons
+Glutamate_genes <- c("Slc17a6", "Slc17a7", "Slc17a8", "Arpp21","Car10","Sv2b","Camk4", "Pcsk2", "Brinp1")
+#Cholinergic neurons
+Choline_genes <- c("Chat","Slc18a3","Tbx20","Chrnb3","Nppb","Ush1c", "Npy4r")
+#Dopaminergic neurons
+Dopa_genes <- c("Slc6a3", "Chrna6", "Gucy2c", "Aldh1a7", "Tdh")
+#Serotonin neurons
+Sero_genes <- c("Slc6a4","Tph2") #not in this section
+#Noradrenergic neurons 
+Noradren_genes <- c("Slc6a2", "Dbh") #not in this section
+
+```
+
 ## Spot Decomposition with RCTD
 
 [Robust Cell Type Decomposition (RCTD)](https://www.nature.com/articles/s41587-021-00830-w) is a probabilistic method used to infer cell type composition in spatial transcriptomics data by mapping expression profiles to a single-cell RNA-seq reference. Each spatial bin is classified based on how confidently the model matches the expression to one or more cell types.
@@ -620,8 +686,8 @@ For the current human breast tissue VisiumHD data, we will utilize a single-cell
 
 ```r
 ## load the RCTD reference made from Navin lab HBCA scRNA data
-reference_path <- paste("THE_PATH_TO_Navin_HBCA_rds")
-reference <- readRDS(reference_path)
+reference_path <- paste("THE_PATH_TO_Navin_HBCA_rds") 
+reference <- readRDS(reference_path) #Read the mouse brain dataset - allen_scRNAseq_ref.Rds
 
 ## prepare the query 
 counts_hd <- GetAssayData(Object_8um_filteredQ, slot = "counts")
