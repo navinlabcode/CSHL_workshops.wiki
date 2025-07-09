@@ -93,7 +93,7 @@ Data can be accessed in two ways.
 
 * Data can be downloaded off the CSHL server
 ```bash 
-scp -r [USER@bamdev3.cshl.edu](mailto:USER@bamdev3.cshl.edu):/grid/singlecellcourse/home/mulqueen/integration_workshop/* ~/Downloads
+scp -r [USER]@bamdev3.cshl.edu:/grid/singlecellcourse/home/mulqueen/integration_workshop/ ~/Downloads
 ```
 
 ### 10X Flex on Human Breast Cell Atlas (HBCA) Sample 81R
