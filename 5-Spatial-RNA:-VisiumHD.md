@@ -1037,7 +1037,9 @@ p2<-SpatialDimPlot(Object_8um_filteredQ, label = F, repel = F,
 
 plot_grid(p1,p2)
 ```
-<img width="3000" height="2400" alt="Banksy_SpatialPlot" src="https://github.com/user-attachments/assets/41f71f69-5dff-4316-a48b-ac5a9a5197f9" />
+<img width="1236" height="760" alt="CelltypeCSHL" src="https://github.com/user-attachments/assets/ea91efe1-bc37-4051-b3c5-beaea65d554d" />
+
+<img width="1236" height="760" alt="BanksyCluster_CSHL" src="https://github.com/user-attachments/assets/4f4ed453-3c03-4543-a160-ac8856faaa59" />
 
 ```r
 ## Identify DE genes for the Spatial Domains and plot heatmap
