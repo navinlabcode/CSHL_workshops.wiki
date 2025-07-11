@@ -979,67 +979,79 @@ SpatialFeaturePlot(Object_8um_filteredQ,
 ```
 ![image](https://github.com/user-attachments/assets/62b95521-92df-4ab1-9539-f3a9233aa089)
 
-##  Delaunay-Based Network
+##  Spatial Domain Analysis
 
-[Giotto](https://github.com/drieslab/Giotto) is an R package for analyzing and visualizing spatial transcriptomics data. In our study, we use it to build spatial networks and perform neighborhood enrichment analysis to explore cell–cell interactions in the tumor microenvironment.
+[BANKSY](https://prabhakarlab.github.io/Banksy/) BANKSY is a method for clustering spatial omics data by augmenting the features of each cell with both an average of the features of its spatial neighbors along with neighborhood feature gradients. BANKSY is applicable to a wide array of spatial technologies (e.g. 10x Visium, Slide-seq, MERFISH, CosMX, CODEX) and scales well to large datasets.
 
-A Delaunay-based network was used to connect each spot in the Visium HD data to nearby neighbors by forming triangles without overlaps. This creates a balanced and accurate map of local spatial relationships, even when spot positions are uneven. It helps capture the tissue structure and is useful for analyzing how cells interact within their neighborhood.
-
-```r
-## convert seurat object for Giotto
-Object_8um_filteredQG<-seuratToGiottoV5(sobject =Object_8um_filteredQ, spatial_assay ="Spatial.008um")
-
-## Create Delaunay Network
-Object_8um_filteredQG <- createSpatialDelaunayNetwork(Object_8um_filteredQG)
-
-spatPlot2D(
-  gobject = Object_8um_filteredQG,
-  show_network = TRUE,
-  point_size = 1.2,
-  network_color = "grey",
-  save_plot = TRUE,
- cell_color ="CellType"
-)
-```
-![image](https://github.com/user-attachments/assets/392b7bbf-ee61-46ab-9bbd-94651eed00bc)
-
-##  Neighborhood Enrichment Analysis
-
-Neighborhood Enrichment Analysis using a Delaunay-based network was used to study how different cell types are positioned near each other in Visium HD data. By comparing real cell–cell interactions to random patterns, we identified which cell types tend to cluster together or stay apart. These spatial patterns help reveal immune infiltration, stromal changes, and cell communication in the tumor microenvironment.
+For more details, please refer to the paper - https://www.nature.com/articles/s41588-024-01664-3
 
 ```r
-Object_8um_filteredQG_Enrich <- cellProximityEnrichment(
-  gobject = Object_8um_filteredQG,
-  cluster_column = "CellType",           # column in metadata
-  spatial_network_name = "Delaunay_network",  # default name
-  adjust_method = "fdr"                   # multiple test correction
-)
+##Load the Libraries
+library(Banksy)
+library(Banksyobjecturat)
+library(BanksyobjecturatWrappers)
+library(SummarizedExperiment)
+library(SpatialExperiment)
+library(scuttle)
+
+library(scater)
+library(cowplot)
+library(ggplot2)
+
+## Read in the Seurat object as a Banksy Spatial Experiment object
+gcm1 <- Object_8um_filteredQ@assays$Spatial.008um$counts
+coords <- GetTissueCoordinates(Object_8um_filteredQ)
+coords<-coords[,-3]
+Banksyobject <- SpatialExperiment(assay = list(counts = gcm1), spatialCoords = as.matrix(coords))
+
+## Do basic normalization necessary for running Banksy
+Banksyobject <- computeLibraryFactors(Banksyobject)
+aname <- "normcounts"
+assay(Banksyobject, aname) <- normalizeCounts(Banksyobject, log = FALSE)
+
+## Run Banksy algorithm
+lambda <- c(0.2)
+k_geom <- c(15, 30)
+Banksyobject <- Banksy::computeBanksy(Banksyobject, assay_name = aname, compute_agf = TRUE, k_geom = k_geom)
+set.seed(1000)
+Banksyobject <- Banksy::runBanksyPCA(Banksyobject, use_agf = TRUE, lambda = lambda)
+Banksyobject <- Banksy::runBanksyUMAP(Banksyobject, use_agf = TRUE, lambda = lambda)
+Banksyobject <- Banksy::clusterBanksy(Banksyobject, use_agf = TRUE, lambda = lambda, resolution = 1.2)
+Banksyobject <- Banksy::connectClusters(Banksyobject)
+
+## Put Banksy spatial domain information back into the Seurat Object for plotting and DE analysis
+
+Object_8um_filteredQ$clust_M1_lam0.2_k50_res1.2<-Banksyobject$clust_M1_lam0.2_k50_res1.2
+
+p1<-SpatialDimPlot(Object_8um_filteredQ, label = F, repel = F,
+                   group.by = c("CellType"),pt.size.factor = 10,
+                   image.alpha = 0.5,stroke = 0.1) +
+  scale_fill_manual(values = DNA_col) +
+  theme(plot.margin = margin(0.2, 0.2, 0.2, 0.2), aspect.ratio = 1)
+
+p2<-SpatialDimPlot(Object_8um_filteredQ, label = F, repel = F,
+                   group.by = c("clust_M1_lam0.2_k50_res1.2"),pt.size.factor = 10,
+                   image.alpha = 0.5,stroke = 0.1) +
+  scale_fill_manual(values = DNA_col) +
+  theme(plot.margin = margin(0.2, 0.2, 0.2, 0.2), aspect.ratio = 1)
+
+plot_grid(p1,p2)
 ```
+<img width="3000" height="2400" alt="Banksy_SpatialPlot" src="https://github.com/user-attachments/assets/41f71f69-5dff-4316-a48b-ac5a9a5197f9" />
 
-```r
-## heatmap from cell-cell proximity scores
-cellProximityHeatmap( Object_8um_filteredQG, 
-                      Object_8um_filteredQG_Enrich, 
-                      save_plot =TRUE)
+## Identify DE genes for the Spatial Domains and plot heatmap
+Idents(Object_8um_filteredQ)<-"clust_M1_lam0.2_k50_res1.2"
 
-## network from cell-cell proximity scores
-cellProximityNetwork( Object_8um_filteredQG,
-                      Object_8um_filteredQG_Enrich,
-                      save_plot =TRUE)
+Banksy8_markers <- FindAllMarkers(Object_8um_filteredQ, only.pos = TRUE)
+Banksy8_markers %>%
+  group_by(cluster) %>%
+  dplyr::filter(avg_log2FC > 1) %>%
+  slice_head(n = 5) %>%
+  ungroup() -> bin8_top5
 
-## barplot from cell-cell proximity scores
-cellProximityBarplot( Object_8um_filteredQG,
-                      Object_8um_filteredQG_Enrich,
-                      save_plot =TRUE)
-
+DoHeatmap(Object_8um_filteredQ, features = bin8_top5$gene, size = 2.5) + theme(axis.text = element_text(size = 8)) + NoLegend()
 ```
-
-![image](https://github.com/user-attachments/assets/ee56cb00-364a-426a-a1bc-578c06caba05)
-
-![image](https://github.com/user-attachments/assets/24d590b8-f9a7-45ab-8d0b-348cc085db05)
-
-![image](https://github.com/user-attachments/assets/e6743e59-25b6-4bc6-86f0-6e6cf80e669e)
-
+<img width="1236" height="1200" alt="CSHLHeatmap_Banksy" src="https://github.com/user-attachments/assets/76841b94-ac6a-4ce1-847c-6b17465c5277" />
 
 ##  Tumor Microenvironment(TME) Density Analysis
 
