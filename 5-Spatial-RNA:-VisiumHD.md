@@ -1039,6 +1039,7 @@ plot_grid(p1,p2)
 ```
 <img width="3000" height="2400" alt="Banksy_SpatialPlot" src="https://github.com/user-attachments/assets/41f71f69-5dff-4316-a48b-ac5a9a5197f9" />
 
+```r
 ## Identify DE genes for the Spatial Domains and plot heatmap
 Idents(Object_8um_filteredQ)<-"clust_M1_lam0.2_k50_res1.2"
 
