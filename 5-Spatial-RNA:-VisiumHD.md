@@ -1106,7 +1106,9 @@ Object_8um_filteredQ = Object_8um_filteredQ
 
 Object_8um_filteredQ_cancer <- TMEDensity(Object_8um_filteredQ,cellstateXY_TME,distance_matrix,"300","CellType")
 
-DimPlot2(Object_8um_filteredQ_cancer,pt.size = 0.1 ,reduction = "image", ncol = 2,theme = NoAxes(),
+result_matrix_TME<-Object_8um_filteredQ_cancer@meta.data[,28:33]
+
+DimPlot2(Object_8um_filteredQ_cancer,pt.size = 0.1 ,reduction = "image", ncol = 4,theme = NoAxes(),
                  features = c("CellType","CopyKat",
                               colnames(result_matrix_TME))) + theme_umap_arrows()
 ```
