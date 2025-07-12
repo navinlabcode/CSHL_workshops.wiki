@@ -1017,7 +1017,7 @@ set.seed(1000)
 Banksyobject <- Banksy::runBanksyPCA(Banksyobject, use_agf = TRUE, lambda = lambda)
 Banksyobject <- Banksy::runBanksyUMAP(Banksyobject, use_agf = TRUE, lambda = lambda)
 Banksyobject <- Banksy::clusterBanksy(Banksyobject, use_agf = TRUE, lambda = lambda, resolution = 1.2)
-Banksyobject <- Banksy::connectClusters(Banksyobject)
+#Banksyobject <- Banksy::connectClusters(Banksyobject) [Not needed when working with just one lambda value]
 
 ## Put Banksy spatial domain information back into the Seurat Object for plotting and DE analysis
 
