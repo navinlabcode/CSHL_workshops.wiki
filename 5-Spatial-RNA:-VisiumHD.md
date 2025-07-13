@@ -780,9 +780,6 @@ In Visium HD data, we combine canonical DEGs from unbiased graph-based clusterin
 celltype_df <- Object_8um_filteredQ@meta.data %>%
   count(RCTD_CellType, seurat_clusters)
 
-  group_by(sample) %>%
-  mutate(freq = n / sum(n))
-
 celltype_df_prop <- celltype_df %>%
   group_by(seurat_clusters) %>%
   mutate(freq = n / sum(n))
