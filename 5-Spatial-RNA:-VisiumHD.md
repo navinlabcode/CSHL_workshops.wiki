@@ -612,7 +612,13 @@ DimPlot(Object_8um_filteredQ_subset, label = TRUE)
 ```
 ![CSHL_UMAPsubset](https://github.com/user-attachments/assets/4e9b1ffb-b5d8-4672-baf0-3ff2584309c4)
 
-##Specific mouse markers to explore in your own data
+### Specific mouse markers to explore in your own data
+
+<details open>
+  <summary>Click to expand mouse brain cell type markers list</summary>
+
+```r
+
 # A curated list of relevant brain cell types and the genes that define them
 # Neural
 Neural_genes <- c("Cadm2","Pcdh9","Syt1","Dlg2","Dlgap1","Negr1", "Fgf14")
@@ -677,6 +683,8 @@ Sero_genes <- c("Slc6a4","Tph2") #not in this section
 Noradren_genes <- c("Slc6a2", "Dbh") #not in this section
 
 ```
+</details>
+
 
 ## Spot Decomposition with RCTD
 
@@ -1110,6 +1118,66 @@ DimPlot2(Object_8um_filteredQ_cancer,pt.size = 0.1 ,reduction = "image", ncol = 
                               colnames(result_matrix_TME))) + theme_umap_arrows()
 ```
 ![image](https://github.com/user-attachments/assets/39be3528-1aeb-4913-a8dd-f457743b3d16)
+
+
+## Delaunay-Based Network
+
+[Giotto](https://github.com/drieslab/Giotto) is an R package for analyzing and visualizing spatial transcriptomics data. In our study, we use it to build spatial networks and perform neighborhood enrichment analysis to explore cell–cell interactions in the tumor microenvironment.
+
+A Delaunay-based network was used to connect each spot in the Visium HD data to nearby neighbors by forming triangles without overlaps. This creates a balanced and accurate map of local spatial relationships, even when spot positions are uneven. It helps capture the tissue structure and is useful for analyzing how cells interact within their neighborhood.
+
+```r
+## convert seurat object for Giotto
+Object_8um_filteredQG<-seuratToGiottoV5(sobject =Object_8um_filteredQ, spatial_assay ="Spatial.008um")
+
+## Create Delaunay Network
+Object_8um_filteredQG <- createSpatialDelaunayNetwork(Object_8um_filteredQG)
+
+spatPlot2D(
+  gobject = Object_8um_filteredQG,
+  show_network = TRUE,
+  point_size = 1.2,
+  network_color = "grey",
+  save_plot = TRUE,
+ cell_color ="CellType"
+)
+```
+
+![image](https://github.com/user-attachments/assets/392b7bbf-ee61-46ab-9bbd-94651eed00bc)
+
+## Neighborhood Enrichment Analysis
+
+Neighborhood Enrichment Analysis using a Delaunay-based network was used to study how different cell types are positioned near each other in Visium HD data. By comparing real cell–cell interactions to random patterns, we identified which cell types tend to cluster together or stay apart. These spatial patterns help reveal immune infiltration, stromal changes, and cell communication in the tumor microenvironment.
+
+```r
+Object_8um_filteredQG_Enrich <- cellProximityEnrichment(
+  gobject = Object_8um_filteredQG,
+  cluster_column = "CellType",           # column in metadata
+  spatial_network_name = "Delaunay_network",  # default name
+  adjust_method = "fdr"                   # multiple test correction
+)
+
+## heatmap from cell-cell proximity scores
+cellProximityHeatmap( Object_8um_filteredQG, 
+                      Object_8um_filteredQG_Enrich, 
+                      save_plot =TRUE)
+
+## network from cell-cell proximity scores
+cellProximityNetwork( Object_8um_filteredQG,
+                      Object_8um_filteredQG_Enrich,
+                      save_plot =TRUE)
+
+## barplot from cell-cell proximity scores
+cellProximityBarplot( Object_8um_filteredQG,
+                      Object_8um_filteredQG_Enrich,
+                      save_plot =TRUE)
+```
+
+![image](https://github.com/user-attachments/assets/ee56cb00-364a-426a-a1bc-578c06caba05)
+
+![image](https://github.com/user-attachments/assets/24d590b8-f9a7-45ab-8d0b-348cc085db05)
+
+![image](https://github.com/user-attachments/assets/e6743e59-25b6-4bc6-86f0-6e6cf80e669e)
 
 
 ##  Spatially proximal cell-cell communication (ligand-receptor Analysis)
