@@ -1242,7 +1242,7 @@ To save time, you can load the pre-processed object instead.
 ```r
 # subset the expression data of signaling genes for saving computation cost
 cellchat <- subsetData(cellchat) # This step is necessary even if using the whole database
-future::plan("multisession", workers = 80) 
+## future::plan("multisession", workers = 80), there is a bug in cellchat v2, using one core is much faster than multisession
 
 cellchat <- identifyOverExpressedGenes(cellchat)
 cellchat <- identifyOverExpressedInteractions(cellchat, variable.both = F)
