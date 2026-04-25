@@ -13,24 +13,14 @@ The **Atera In Situ** is a recently released spatial transcriptomics platform fr
 ## Technology Key Features
 
 * **Whole Transcriptome Coverage**
-  + Profiles **>18,000 genes** covering the entire protein-coding transcriptome
+  + Profiles **>18,000 genes** covering almost the entire protein-coding transcriptome
   + Available as **Atera WTA** (whole transcriptome) or **Atera Select** (targeted panels)
   + Customizable with up to **1,000 additional custom targets** via stackable panels
 
 * **High-Throughput Tissue Analysis**
   + Imageable area of **>500 mm² per slide**, supporting up to **4 slides per run**
   + Capable of analyzing up to **1,600 mm² of tissue per week**
-  + Enables processing of approximately **800 whole transcriptome samples per year**
 
-* **All-in-One Instrument**
-  + Integrates sample imaging, liquid handling, hardware stabilization, and onboard analysis
-  + Off-the-shelf slide compatibility for streamlined tissue placement and sample prep
-  + Onboard analysis delivers interpretable results directly after the run
-
-* **Flexible Data Analysis**
-  + Seamlessly store, visualize, and collaborate on data via **10x Cloud** or local infrastructure
-  + Compatible with downstream single-cell spatial analysis workflows
-  + Same-cell multiomics support coming soon
 
 ## Applications
 
