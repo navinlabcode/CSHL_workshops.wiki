@@ -71,7 +71,6 @@ packageVersion("Seurat")# v5.4.0
 # Use sequential plan to avoid globals size issues with large Xenium objects
 plan("sequential")
 options(future.globals.maxSize = 50 * 1024^3)  # 50 GB
-set.seed(42)
 ```
 
 ## Set Paths
@@ -247,6 +246,61 @@ p_spatial <- SpatialFeaturePlot(
 )
 
 print(p_spatial)
+dev.off()
+```
+<img width="1482" alt="image" src="https://github.com/user-attachments/assets/edd3899b-1fe2-4448-b130-2bd8711799dc" />
+
+## Downsample Top-Left Region 
+### To make visualization and QC faster, we downsample cells from the top-left region of the tissue.
+```{r subset_top_left}
+# Extract cell centroid coordinates
+coords <- xenium.obj@images$fov@boundaries$centroids@coords
+
+coords_df <- data.frame(
+  cell_id = Cells(xenium.obj@images$fov@boundaries$centroids),
+  x = coords[, "x"],
+  y = coords[, "y"]
+)
+
+# Define the top-left region
+x_cutoff <- quantile(coords_df$x, 0.25)
+y_cutoff <- quantile(coords_df$y, 0.75)
+
+top_left_cells <- coords_df$cell_id[
+  coords_df$x <= x_cutoff &
+  coords_df$y >= y_cutoff
+]
+
+
+# Subset the Seurat object to keep cells in the top-left region
+xenium.top_left <- subset(
+  xenium.obj,
+  cells = top_left_cells
+)
+rm(xenium.obj)
+cat("Number of cells in subset object:", ncol(xenium.top_left), "\n")
+```
+
+> Number of cells in top-left region: 11661 
+
+```{r save_top_left_object}
+# Save the top-left region Seurat object
+saveRDS(
+  xenium.top_left,
+  file = file.path(processed_path, "xenium_top_left_region.rds")
+)
+```
+
+```{r plot_top_left_spatial_qc}
+pdf(file.path(processed_path, "04_top_left_region_spatial_qc.pdf"), width = 10, height = 5)
+
+p_spatial_top_left <- ImageFeaturePlot(
+  xenium.top_left,
+  features = c("nCount_Xenium", "nFeature_Xenium")
+)
+
+print(p_spatial_top_left)
+
 dev.off()
 ```
 
