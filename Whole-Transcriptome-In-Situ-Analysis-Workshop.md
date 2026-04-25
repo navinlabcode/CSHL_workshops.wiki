@@ -125,6 +125,22 @@ head(xenium.obj,5)
 | aaabchln-1 | SeuratProject | 812           | 745             | Segmented by boundary stain (ATP1A1+CD45+E-Cadherin)     | 0                    | 0                      | 0                      | 0                        | 0                   | 0                     | 1                     | 1                        |
 | aaaccnnp-1 | SeuratProject | 2974          | 2061            | Segmented by boundary stain (ATP1A1+CD45+E-Cadherin)     | 0                    | 0                      | 0                      | 0                        | 0                   | 0                     | 3                     | 3                        |
 
+## Check cell x/y coordinates
+```{r load_data}
+coords <- xenium.obj@images$fov@boundaries$centroids@coords
+coords_df <- as.data.frame(coords)
+coords_df$cell_id <- Cells(xenium.obj@images$fov@boundaries$centroids)
+
+head(coords_df)
+```
+| cell_id    | x        | y        |
+|------------|----------|----------|
+| aaaajgij-1 | 74.00697 | 2732.648 |
+| aaaandia-1 | 152.94557| 2721.638 |
+| aaabalki-1 | 15.98353 | 2817.409 |
+| aaabchln-1 | 15.05376 | 2799.583 |
+| aaaccnnp-1 | 59.01640 | 2763.473 |
+| aaacdfgp-1 | 62.20883 | 2758.241 |
 ---
 
 # Part 2: Quality Control
@@ -137,21 +153,22 @@ Xenium data QC focuses on:
 
 ```{r qc_violin}
 # Violin plots of QC metrics
-p_qc <- VlnPlot(xenium.obj,
-        features = c("nFeature_Xenium", "nCount_Xenium"),
-        ncol = 2, pt.size = 0) &
-  theme(axis.text.x = element_blank())
-p_qc
-save_plot(p_qc, "01_qc_violin", width = 10, height = 5)
-```
+pdf(file.path(processed_path, "01_qc_violin.pdf"), width = 6, height = 4)
 
-```{r qc_scatter}
-# Scatter plot: genes vs transcripts
-FeatureScatter(xenium.obj,
-               feature1 = "nCount_Xenium",
-               feature2 = "nFeature_Xenium") +
-  geom_smooth(method = "lm", se = FALSE, color = "red")
+p_qc <- VlnPlot(
+  xenium.obj,
+  features = c("nFeature_Xenium", "nCount_Xenium"),
+  ncol = 2,
+  pt.size = 0
+) &
+  theme(axis.text.x = element_blank())
+
+print(p_qc)
+
+dev.off()
 ```
+<img width="755" height="491" alt="image" src="https://github.com/user-attachments/assets/e30bee7f-5676-4cd4-a0a4-efacae7513ba" />
+
 
 ## QC Summary Statistics
 
@@ -170,6 +187,67 @@ qc_stats <- data.frame(
   )
 )
 knitr::kable(qc_stats, caption = "QC Summary Statistics")
+```
+This table summarizes the basic QC metrics for the Xenium dataset. The median number of transcripts per cell is **2,116**, with **1,543 detected genes** per cell. The mean values (**2,948 transcripts** and **1,805 genes per cell**) are higher than the medians, indicating a right-skewed distribution where a subset of cells has elevated transcript counts.
+
+The minimum transcript count is **0**, suggesting that a small number of segmented cells have no detected transcripts. In contrast, the maximum of **26,078 transcripts** highlights substantial variability across cells, with some exhibiting much higher transcriptional activity.
+
+| Metric                    | Value  |
+|---------------------------|--------|
+| Median transcripts / cell | 2,116  |
+| Median genes / cell       | 1,543  |
+| Mean transcripts / cell   | 2,948.3|
+| Mean genes / cell         | 1,805.2|
+| Min transcripts / cell    | 0      |
+| Max transcripts / cell    | 26,078 |
+
+
+```{r filtering}
+pdf(file.path(processed_path, "02_right_skewed_distribution.pdf"), width = 7, height = 5)
+
+median_count <- median(xenium.obj$nCount_Xenium)
+mean_count <- mean(xenium.obj$nCount_Xenium)
+
+max_y <- max(
+  hist(xenium.obj$nCount_Xenium, breaks = 80, plot = FALSE)$counts
+)
+
+p_right_skew <- ggplot(xenium.obj@meta.data, aes(x = nCount_Xenium)) +
+  geom_histogram(bins = 80, fill = "gray85", color = "gray35", linewidth = 0.2) +
+  geom_vline(xintercept = median_count, color = "#2C7BB6", linewidth = 1.1) +
+  geom_vline(xintercept = mean_count, color = "#D7191C", linewidth = 1.1) +
+  annotate("label", x = median_count - 500, y = max_y * 0.95,
+           label = paste0("Median = ", round(median_count)),
+           color = "#2C7BB6", fill = "white") +
+  annotate("label", x = mean_count + 1200, y = max_y * 0.82,
+           label = paste0("Mean = ", round(mean_count, 1)),
+           color = "#D7191C", fill = "white") +
+  labs(
+    title = "Distribution of Xenium Transcript Counts per Cell",
+    subtitle = "Mean is greater than median, indicating a right-skewed distribution",
+    x = "Transcripts per cell (nCount_Xenium)",
+    y = "Number of cells"
+  ) +
+  theme_classic(base_size = 13)
+
+print(p_right_skew)
+dev.off()
+```
+<img width="884" height="624" alt="image" src="https://github.com/user-attachments/assets/33a77cb8-39c0-4fd0-8b69-9c372e61df1e" />
+
+**Note:** This plot shows the distribution of transcript counts per cell. The mean is higher than the median, and the long tail extends toward higher transcript counts, indicating a **right-skewed distribution**. This suggests that most cells have moderate transcript counts, while a smaller subset has much higher transcript abundance.
+
+```{r spatial_qc}
+pdf(file.path(processed_path, "03_spatial_qc.pdf"), width = 10, height = 5)
+
+p_spatial <- SpatialFeaturePlot(
+  xenium.obj,
+  features = c("nCount_Xenium", "nFeature_Xenium"),
+  ncol = 2
+)
+
+print(p_spatial)
+dev.off()
 ```
 
 ## Filtering
