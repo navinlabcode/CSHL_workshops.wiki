@@ -252,50 +252,77 @@ dev.off()
 
 ## Downsample Top-Left Region 
 ### To make visualization and QC faster, we downsample cells from the top-left region of the tissue.
+
 ```{r subset_top_left}
-# Extract cell centroid coordinates
-coords <- xenium.obj@images$fov@boundaries$centroids@coords
+# Define region to subset
+x_min <- 4500
+x_max <- 6500
+y_min <- 1000
+y_max <- 3000
 
-coords_df <- data.frame(
-  cell_id = Cells(xenium.obj@images$fov@boundaries$centroids),
-  x = coords[, "x"],
-  y = coords[, "y"]
-)
+coords_df$in_region <- coords_df$x >= x_min &
+  coords_df$x <= x_max &
+  coords_df$y >= y_min &
+  coords_df$y <= y_max
 
-# Define the top-left region
-x_cutoff <- quantile(coords_df$x, 0.25)
-y_cutoff <- quantile(coords_df$y, 0.75)
+# Plot all cells, highlighting selected region in red
+pdf(file.path(processed_path, "04_cell_centroid_coordinates_region_highlight.pdf"), width = 6, height = 6)
 
-top_left_cells <- coords_df$cell_id[
-  coords_df$x <= x_cutoff &
-  coords_df$y >= y_cutoff
-]
+p_coords_region <- ggplot(coords_df, aes(x = x, y = y)) +
+  geom_point(color = "gray70", size = 0.1, alpha = 0.3) +
+  geom_point(
+    data = subset(coords_df, in_region),
+    color = "red",
+    size = 0.15,
+    alpha = 0.7
+  ) +
+  coord_fixed() +
+  scale_x_continuous(breaks = seq(0, max(coords_df$x), by = 1000)) +
+  scale_y_continuous(breaks = seq(0, max(coords_df$y), by = 1000)) +
+  labs(
+    title = "Selected Spatial Region",
+    subtitle = "Highlighted region: x = 4500–6500, y = 1000–3000",
+    x = "X coordinate",
+    y = "Y coordinate"
+  ) +
+  theme_classic(base_size = 13) +
+  theme(
+    panel.grid.major = element_line(color = "gray85", linewidth = 0.3),
+    panel.grid.minor = element_blank()
+  )
 
+print(p_coords_region)
+dev.off()
+```
+<img width="624" alt="image" src="https://github.com/user-attachments/assets/2a3a8256-1cd6-4324-8d60-be987d71970b" />
 
-# Subset the Seurat object to keep cells in the top-left region
-xenium.top_left <- subset(
+```{r subset_top_left}
+# Subset cells in this region
+region_cells <- coords_df$cell_id[coords_df$in_region]
+
+xenium.region <- subset(
   xenium.obj,
-  cells = top_left_cells
+  cells = region_cells
 )
-rm(xenium.obj)
-cat("Number of cells in subset object:", ncol(xenium.top_left), "\n")
+
+cat("Number of cells in selected region:", ncol(xenium.region), "\n")
 ```
 
-> Number of cells in top-left region: 11661 
+> Number of cells in selected region: 17280
 
-```{r save_top_left_object}
-# Save the top-left region Seurat object
+```{r save_subset_object}
+# Save the top-left region Seurat object (Since this step can be time-consuming, we’ll skip it during the workshop.)
 saveRDS(
-  xenium.top_left,
-  file = file.path(processed_path, "xenium_top_left_region.rds")
+  xenium.region,
+  file = file.path(processed_path, "xenium_region_x4500_6500_y1000_3000.rds")
 )
 ```
 
 ```{r plot_top_left_spatial_qc}
-pdf(file.path(processed_path, "04_top_left_region_spatial_qc.pdf"), width = 10, height = 5)
+pdf(file.path(processed_path, "05_subset_object_spatial_qc.pdf"), width = 10, height = 5)
 
 p_spatial_top_left <- ImageFeaturePlot(
-  xenium.top_left,
+    xenium.region,
   features = c("nCount_Xenium", "nFeature_Xenium")
 )
 
@@ -303,6 +330,9 @@ print(p_spatial_top_left)
 
 dev.off()
 ```
+
+
+
 
 ## Filtering
 
