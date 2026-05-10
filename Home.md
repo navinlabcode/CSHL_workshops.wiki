@@ -12,7 +12,7 @@ Here are the list of workshops:
 | [3 scRNA: Copy Number Inference](https://github.com/navinlabcode/CSHL_workshops/wiki/3-scRNA:-Copy-Number-Inference)| Rui Ye |
 | [4 scRNA: Integration](https://github.com/navinlabcode/CSHL_workshops/wiki/4-scRNA:-Integration)| Ryan Mulqueen and Lei Yang |
 | [5 Spatial RNA: VisiumHD](https://github.com/navinlabcode/CSHL_workshops/wiki/5-Spatial-RNA:-VisiumHD) | Chenling Tang and Aatish Thennavan | 
-| [6 Spatial RNA: Xenium](https://github.com/navinlabcode/CSHL_workshops/wiki/6.-Xenium-in-situ) | Chenling Tang and Ping Xu |
+| [6 Spatial RNA: Xenium](https://github.com/navinlabcode/CSHL_workshops/wiki/6.-Xenium-(5K)-in-situ) | Ping Xu |
 
 | Lecture | Instructors |
 | :--- | :--- |
@@ -68,9 +68,10 @@ Thanks from the Navin lab team and hopefully it goes smoothly!!
 
 ## Our on-site instructors:
 
-| Nick | Aatish | Ryan | Lei | Kris | Rui |
+| Nick | Aatish | Ryan | Ping | Kris | Rui |
 | -- | -- | -- | -- | -- | -- | 
-| <img src="https://navinlabcode.github.io/img/team/nick.jpg" alt="Nick" width=100> | <img src="https://navinlabcode.github.io/img/team/Aatish.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/Ryan.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/leiyang.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/junke.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/ruiye.jpg" width=100> |
+| <img src="https://navinlabcode.github.io/img/team/nick.jpg" alt="Nick" width=100> | <img src="https://navinlabcode.github.io/img/team/Aatish.jpg" alt="Aatish" width=100> | <img src="https://navinlabcode.github.io/img/team/Ryan.jpg" alt="Ryan" width=100> | <img src="https://github.com/user-attachments/assets/f58bd130-6646-4f92-973b-3db70796876a" alt="Ping" width=100> | <img src="https://navinlabcode.github.io/img/team/junke.jpg" alt="Kris" width=100> | <img src="https://navinlabcode.github.io/img/team/ruiye.jpg" alt="Rui" width=100> |
+
 
 ## Our off-site instructors:
 
