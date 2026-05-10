@@ -68,10 +68,9 @@ Thanks from the Navin lab team and hopefully it goes smoothly!!
 
 ## Our on-site instructors:
 
-| Nick | Aatish | Ryan | Ping | Kris | Rui |
+| Nick | Aatish | Ryan | Lei | Ping | Rui |
 | -- | -- | -- | -- | -- | -- | 
-| <img src="https://navinlabcode.github.io/img/team/nick.jpg" alt="Nick" width=100> | <img src="https://navinlabcode.github.io/img/team/Aatish.jpg" alt="Aatish" width=100> | <img src="https://navinlabcode.github.io/img/team/Ryan.jpg" alt="Ryan" width=100> | <img src="https://github.com/user-attachments/assets/f58bd130-6646-4f92-973b-3db70796876a" alt="Ping" width=100> | <img src="https://navinlabcode.github.io/img/team/junke.jpg" alt="Kris" width=100> | <img src="https://navinlabcode.github.io/img/team/ruiye.jpg" alt="Rui" width=100> |
-
+| <img src="https://navinlabcode.github.io/img/team/nick.jpg" alt="Nick" width=100> | <img src="https://navinlabcode.github.io/img/team/Aatish.jpg" alt="Aatish" width=100> | <img src="https://navinlabcode.github.io/img/team/Ryan.jpg" alt="Ryan" width=100> | <img src="https://navinlabcode.github.io/img/team/leiyang.jpg" alt="Lei" width=100> | <img src="https://github.com/user-attachments/assets/f58bd130-6646-4f92-973b-3db70796876a" alt="Ping" width=100> | <img src="https://navinlabcode.github.io/img/team/ruiye.jpg" alt="Rui" width=100> |
 
 ## Our off-site instructors:
 
