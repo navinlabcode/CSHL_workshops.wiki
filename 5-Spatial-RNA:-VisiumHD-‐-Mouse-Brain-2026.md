@@ -806,15 +806,106 @@ cellProximityHeatmap( Object_8um_filteredQG,
                       Object_8um_filteredQG_Enrich, 
                       save_plot =TRUE)
 
-
-## barplot from cell-cell proximity scores
-cellProximityBarplot( Object_8um_filteredQG,
-                      Object_8um_filteredQG_Enrich,
-                      save_plot =TRUE)
 ```
 <img width="1200" height="1000" alt="1-cellProximityHeatmap" src="https://github.com/user-attachments/assets/3e989c7f-a96d-4aaf-ac60-015b9879d415" />
-<img width="1500" height="2400" alt="3-cellProximityBarplot" src="https://github.com/user-attachments/assets/b7536744-0f00-4961-95e4-02a96d1be140" />
 
+## copykat Infering CNV
 
+Copykat is the Navin lab tool that infers genome-wide copy number variations (CNVs) from single-cell RNA-seq data, distinguishing aneuploid tumor cells from diploid normal cells.
+Please refer to our published paper [Delineating copy number and clonal substructure in human tumors from single cell transcriptomes](https://www.nature.com/articles/s41587-020-00795-2)
+
+For this analysis, we will use a human breast cancer OCT VisiumHD dataset
+```r
+
+SampleName <- "BreastCancer_10X_FF_copykat_8um"
+#Read in the human breast cancer VisiumHD dataset 
+Object_8um_filteredQ <- readRDS("PATH_TO_BREAST_CANCER_DATASET")
+## run copykat
+objectQS_cpk <- copykat(rawmat=Object_8um_filteredQ@assays$Spatial.008um$counts,
+        ngene.chr=5,
+        win.size=25,
+        KS.cut=0.2, ##  segmentation parameter 0.05-0.15, Increasing KS.cut decreases sensitivity, i.e. less segments/breakpoints
+        min.gene.per.cell = 50, ## min gene
+        sam.name=SampleName, distance="euclidean", n.cores=50)
+
+knitr::include_graphics(paste0(SampleName,"_copykat_heatmap.jpeg"))
+```
+![image](https://github.com/user-attachments/assets/bde63e98-4fe2-4c18-ac88-329477048059)
+
+### Cell Ploidy Mapping
+
+```r
+ck <- read.table(paste(SampleName,"_copykat_prediction.txt",sep=""),header = T)
+
+Object_8um_filteredQ@meta.data$CopyKat<-"Undefined"
+diploid<-ck[which((ck$copykat.pred=="diploid")|(ck$copykat.pred=="c1:low.confidence")),]
+aneuploid<-ck[which((ck$copykat.pred=="aneuploid")|(ck$copykat.pred=="c2:low.confidence")),]
+
+Object_8um_filteredQ@meta.data[which(row.names(Object_8um_filteredQ@meta.data) %in% aneuploid$cell.names),"CopyKat"]<-"Aneuploid"
+Object_8um_filteredQ@meta.data[which(row.names(Object_8um_filteredQ@meta.data) %in% diploid$cell.names),"CopyKat"]<-"Diploid"
+
+saveRDS(Object_8um_filteredQ, paste(SampleName,"_8um_Filtered_Subset10k.rds",sep=""))
+
+Bin8_dimplot_copykat <- DimPlot(Object_8um_filteredQ, reduction = "umap",pt.size = 1 , group.by = c("CopyKat"), ncol = 1) + ggtitle("UMAP of RCTD clustering") + theme(plot.margin = margin(0.2, 0.2, 0.2, 0.2), aspect.ratio = 1)
+
+Bin8_Sdimplot_copykat <- SpatialDimPlot(Object_8um_filteredQ, label = F, repel = F,  
+                        pt.size.factor = 10, 
+                        image.alpha = 0.5,
+                        stroke = 0.1,
+                        group.by = c("CopyKat") ) + theme(plot.margin = margin(0.2, 0.2, 0.2, 0.2), aspect.ratio = 1)
+
+plot_grid(Bin8_dimplot_copykat, Bin8_Sdimplot_copykat, ncol=2)
+```
+![image](https://github.com/user-attachments/assets/e942f514-28fc-4cea-a340-09e65daae878)
+
+###  Input copykat ratio matrix to copykit for further analysis
+
+```r
+library(copykit)
+source('/Users/admin/Desktop/CSHL_2025/scRNA/Rscript/Copykit_copykat_functions.R')
+
+CNA.test <- read.table(paste(SampleName,"_copykat_CNA_results.txt",sep="") ,header = T, check.names = FALSE)
+colnames(CNA.test) <- sub("\\.1$", "-1", colnames(CNA.test))
+
+cpkobj <- Copykit_copykat(CNA_result = CNA.test, genome_version = 'hg19',resolution = '200k',method = 'copykat')
+assay(cpkobj, "segratio_unlog") <- 2^assay(cpkobj, "segment_ratios")
+assay(cpkobj, "logr") <- assay(cpkobj, "segment_ratios")
+
+meta <- colData(cpkobj) %>% data.frame()
+
+#add celltype annotation
+meta_8Q <- Object_8um_filteredQ@meta.data
+meta_8Q$cell.name <- rownames(meta_8Q)
+
+meta <- left_join(meta,meta_8Q)
+colData(cpkobj)$CopyKat = meta$CopyKat
+colData(cpkobj)$CellType = meta$CellType
+
+color_heat = circlize::colorRamp2(breaks = c(-0.5,0,0.5), c("dodgerblue3", "white", "firebrick3"))
+getwd()
+#subset the data for quick demonstration
+#cpkobj_sub = cpkobj[,sample(colnames(cpkobj),300,replace = F)]
+pdf('Copykit_Heatmap_celltype.pdf',width = 10,height = 10)
+print(plotHeatmap_copykatST(cpkobj,n_threads = 40, pt.name = 'test', order_cells = "hclust",
+                            use_raster = T, assay = "segratio_unlog", col = color_heat,
+                            row_split = 'CellType',
+                            label = c('CopyKat','CellType')))
+dev.off()
+
+```
+
+![image](https://github.com/user-attachments/assets/3e755f0b-09c0-4ccf-80a6-6d383c94b9ca)
+
+<img width="1608" alt="image" src="https://github.com/user-attachments/assets/568af53b-6520-4fad-8525-409d4d1d4488" />
+
+### Key Observations
+
+1. All three tumor clusters (**lumhr_1**, **lumhr_6**, **lumhr_8**) show strong CNV signals, and their spatial locations match well with pathologist annotations of IDC and DCIS, confirming their malignant nature.
+
+2. **lumhr_1** is located in the IDC region, while **lumhr_6** and **lumhr_8** are in DCIS areas. Although DCIS is non-invasive, both clusters already show clear CNV patterns, indicating early genetic changes.
+
+3. **CAFs_2** are strongly enriched around **lumhr_1** in the IDC region, suggesting stromal involvement in tumor invasion.
+
+4. The surrounding cell types differ between IDC and DCIS, reflecting changes in the tumor microenvironment during cancer progression.
 
 
