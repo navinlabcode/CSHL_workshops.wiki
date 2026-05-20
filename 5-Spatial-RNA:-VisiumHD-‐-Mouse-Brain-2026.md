@@ -451,7 +451,7 @@ strip.text = element_text(face = "bold", size = 12)
 ) +
 labs(x = "Cell Types / Clusters", y = "Marker Genes", color = "Average Expression", size = "% Expressing")
 ```
-<img width="1500" height="800" alt="DotPlot_MouseBrain" src="https://github.com/user-attachments/assets/65662dba-492c-49de-88d2-03d6880f221a" />
+<img width="1800" height="600" alt="DotPlot_MouseBrain" src="https://github.com/user-attachments/assets/65662dba-492c-49de-88d2-03d6880f221a" />
 
 We can infer some clusters that are unique to certain cell types:
 1. Cluster 5 is oligodendrocytes
