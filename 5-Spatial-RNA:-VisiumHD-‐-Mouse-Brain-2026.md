@@ -598,7 +598,7 @@ SpatialFeaturePlot(Object_8um_filteredQ,
                    features = head(SpatiallyVariableFeatures(Object_8um_filteredQ, selection.method = "moransi"), 12),
                    ncol = 4,  max.cutoff = "q95", pt.size.factor = 12)
 ```
-[Mousebrain_Moransi.pdf](https://github.com/user-attachments/files/28069966/Mousebrain_Moransi.pdf)
+<img width="1000" height="800" alt="Screenshot 2026-05-20 at 3 06 58 PM" src="https://github.com/user-attachments/assets/5db74f57-d208-4674-a246-980f6f61397e" />
 
 ##  Spatial Domain Analysis
 
