@@ -762,4 +762,59 @@ p5 | p6
 <img width="800" height="500" alt="GSEA_Car3_pval" src="https://github.com/user-attachments/assets/0a1d0c8c-8451-476b-a6fa-98a60c3e78c6" />
 <img width="800" height="500" alt="GSEA_Car3_padj" src="https://github.com/user-attachments/assets/3ca7b96c-06c8-465d-906e-cf8773d85882" />
 
+Try running the same analysis for Oligodendrocytes and generate the plot below!
+<img width="800" height="500" alt="C8celltype_signature_Oligo" src="https://github.com/user-attachments/assets/46a8011f-5406-42b7-a422-2d74ffae68fd" />
+
+## Delaunay-Based Network
+
+[Giotto](https://github.com/drieslab/Giotto) is an R package for analyzing and visualizing spatial transcriptomics data. In our study, we use it to build spatial networks and perform neighborhood enrichment analysis to explore cell–cell interactions in the tumor microenvironment.
+
+A Delaunay-based network was used to connect each spot in the Visium HD data to nearby neighbors by forming triangles without overlaps. This creates a balanced and accurate map of local spatial relationships, even when spot positions are uneven. It helps capture the tissue structure and is useful for analyzing how cells interact within their neighborhood.
+
+```r
+## convert seurat object for Giotto
+Object_8um_filteredQG<-seuratToGiottoV5(sobject =Object_8um_filteredQ, spatial_assay ="Spatial.008um")
+
+## Create Delaunay Network
+Object_8um_filteredQG <- createSpatialDelaunayNetwork(Object_8um_filteredQG)
+
+spatPlot2D(
+  gobject = Object_8um_filteredQG,
+  show_network = TRUE,
+  point_size = 1.2,
+  network_color = "grey",
+  save_plot = TRUE,
+ cell_color ="CellType"
+)
+```
+<img width="1000" height="800" alt="0-spatPlot2D" src="https://github.com/user-attachments/assets/c1781a72-d918-4f7a-ad55-c378f596a501" />
+
+## Neighborhood Enrichment Analysis
+
+Neighborhood Enrichment Analysis using a Delaunay-based network was used to study how different cell types are positioned near each other in Visium HD data. By comparing real cell–cell interactions to random patterns, we identified which cell types tend to cluster together or stay apart. These spatial patterns help reveal immune infiltration, stromal changes, and cell communication in the tumor microenvironment.
+
+```r
+Object_8um_filteredQG_Enrich <- cellProximityEnrichment(
+  gobject = Object_8um_filteredQG,
+  cluster_column = "RCTD_CellType",           # column in metadata
+  spatial_network_name = "Delaunay_network",  # default name
+  adjust_method = "fdr"                   # multiple test correction
+)
+
+## heatmap from cell-cell proximity scores
+cellProximityHeatmap( Object_8um_filteredQG, 
+                      Object_8um_filteredQG_Enrich, 
+                      save_plot =TRUE)
+
+
+## barplot from cell-cell proximity scores
+cellProximityBarplot( Object_8um_filteredQG,
+                      Object_8um_filteredQG_Enrich,
+                      save_plot =TRUE)
+```
+<img width="1200" height="1000" alt="1-cellProximityHeatmap" src="https://github.com/user-attachments/assets/3e989c7f-a96d-4aaf-ac60-015b9879d415" />
+<img width="1200" height="1000" alt="3-cellProximityBarplot" src="https://github.com/user-attachments/assets/b7536744-0f00-4961-95e4-02a96d1be140" />
+
+
+
 
