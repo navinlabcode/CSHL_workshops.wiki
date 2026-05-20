@@ -321,7 +321,7 @@ Bin8_S_Feature <- SpatialFeaturePlot(Object_8um, features = c("nFeature_Spatial.
 
 plot_grid(Bin8_QC,Bin8_Feature,Bin8_S_Feature,ncol=1)
 ```
-<img width="2000" height="2400" alt="plot2" src="https://github.com/user-attachments/assets/d876e6a1-ab83-4e58-8c6c-b887cea8c87b" />
+<img width="1000" height="800" alt="plot2" src="https://github.com/user-attachments/assets/d876e6a1-ab83-4e58-8c6c-b887cea8c87b" />
 
 ### Filtering criterion for 8um Bin
 
@@ -365,7 +365,7 @@ plot_grid(plot_grid(bin8_F_d,bin8_F_sd,ncol = 2),
           rel_heights=c(0.3,0.2),ncol=1)
 
 ```
-<img width="2400" height="2000" alt="plot4" src="https://github.com/user-attachments/assets/bcbbf15d-0d00-43d5-9cd1-d7bc7f567d2e" />
+<img width="1000" height="1200" alt="plot4" src="https://github.com/user-attachments/assets/bcbbf15d-0d00-43d5-9cd1-d7bc7f567d2e" />
 
 ### Check clustering with increased resolution
 
