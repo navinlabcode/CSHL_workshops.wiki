@@ -679,8 +679,8 @@ scale_fill_manual(values = DNA_col)
 Cell_type_Bar
 
 ```
-<img width="1394" height="1088" alt="RCTD_Celltype" src="https://github.com/user-attachments/assets/5dca20f0-eee5-4777-b672-4e404b98202f" />
-<img width="1394" height="1088" alt="Banksy_clusters" src="https://github.com/user-attachments/assets/a4661290-1ecb-4c97-ac01-bfcbe49d3840" />
-<img width="2000" height="1800" alt="Banksy_RCTDCelltype_Barplot" src="https://github.com/user-attachments/assets/a1a4b84f-6120-40b1-90e5-d3f240b1a51e" />
+<img width="1000" height="800" alt="RCTD_Celltype" src="https://github.com/user-attachments/assets/5dca20f0-eee5-4777-b672-4e404b98202f" />
+<img width="1000" height="800" alt="Banksy_clusters" src="https://github.com/user-attachments/assets/a4661290-1ecb-4c97-ac01-bfcbe49d3840" />
+<img width="1000" height="800" alt="Banksy_RCTDCelltype_Barplot" src="https://github.com/user-attachments/assets/a1a4b84f-6120-40b1-90e5-d3f240b1a51e" />
 
 
