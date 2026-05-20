@@ -579,7 +579,7 @@ Bin8_RCTD_CellType_ALL
 <img width="6000" height="1000" alt="RCTD_Heatmap2" src="https://github.com/user-attachments/assets/88cda75c-64ef-466d-919f-de9ba883456b" />
 <img width="1000" height="800" alt="RCTD_UMAPplot" src="https://github.com/user-attachments/assets/ced7a6ce-35d9-4cdd-bc4f-c002d197e0b6" />
 <img width="1000" height="800" alt="RCTD_Celltype" src="https://github.com/user-attachments/assets/9d0ef41b-0c8e-4439-a295-ec21d901d0a8" />
-<img width="1000" height="800" alt="RCTD_Spatialdimplot_Labels" src="https://github.com/user-attachments/assets/866c72fd-60cc-471c-a63e-50ce7768dfc2" />
+<img width="800" height="1000" alt="RCTD_Spatialdimplot_Labels" src="https://github.com/user-attachments/assets/866c72fd-60cc-471c-a63e-50ce7768dfc2" />
 
 ## Identification of Spatially Variable Features (Moran's I)
 
