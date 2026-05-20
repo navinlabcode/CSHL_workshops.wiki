@@ -493,10 +493,8 @@ p2 <- SpatialFeaturePlot(MousebrainNEW, features = "Hpca",pt.size.factor = 10) +
 
 p1 | p2
 ```
-<img width="1394" height="1088" alt="Spatialdimplot_mousebrain" src="https://github.com/user-attachments/assets/8fd443f5-e467-43a6-9bbf-f3c22891c379" />
-
-<img width="1394" height="1088" alt="Featurespatialplot_Mousebrain" src="https://github.com/user-attachments/assets/34e89018-0384-496e-b4b5-f72d86209bd1" />
-
+<img width="1000" height="800" alt="Spatialdimplot_mousebrain" src="https://github.com/user-attachments/assets/8fd443f5-e467-43a6-9bbf-f3c22891c379" />
+<img width="1000" height="800" alt="Featurespatialplot_Mousebrain" src="https://github.com/user-attachments/assets/34e89018-0384-496e-b4b5-f72d86209bd1" />
 </details>
 
 ## Spot Decomposition with RCTD
