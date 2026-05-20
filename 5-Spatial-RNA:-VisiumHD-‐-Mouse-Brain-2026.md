@@ -576,8 +576,7 @@ Bin8_RCTD_CellType_ALL <- plot_grid(Bin8_RCTD_celltype_VP,
 Bin8_RCTD_CellType_ALL
 ```
 <img width="1200" height="600" alt="RCTD_nCount_Violinplot" src="https://github.com/user-attachments/assets/a9451add-54dd-467d-a9e5-04768a1307f7" />
-<img width="5000" height="6000" alt="RCTD_Heatmap2" src="https://github.com/user-attachments/assets/88cda75c-64ef-466d-919f-de9ba883456b" />
-
+<img width="6000" height="3000" alt="RCTD_Heatmap2" src="https://github.com/user-attachments/assets/88cda75c-64ef-466d-919f-de9ba883456b" />
 <img width="6000" height="3000" alt="RCTD_UMAPplot" src="https://github.com/user-attachments/assets/ced7a6ce-35d9-4cdd-bc4f-c002d197e0b6" />
 <img width="1394" height="1088" alt="RCTD_Celltype" src="https://github.com/user-attachments/assets/9d0ef41b-0c8e-4439-a295-ec21d901d0a8" />
 <img width="3000" height="4000" alt="RCTD_Spatialdimplot_Labels" src="https://github.com/user-attachments/assets/866c72fd-60cc-471c-a63e-50ce7768dfc2" />
