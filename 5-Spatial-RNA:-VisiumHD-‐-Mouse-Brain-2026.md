@@ -763,7 +763,7 @@ p5 | p6
 <img width="800" height="500" alt="GSEA_Car3_padj" src="https://github.com/user-attachments/assets/3ca7b96c-06c8-465d-906e-cf8773d85882" />
 
 Try running the same analysis for Oligodendrocytes and generate the plot below!
-<img width="800" height="500" alt="C8celltype_signature_Oligo" src="https://github.com/user-attachments/assets/46a8011f-5406-42b7-a422-2d74ffae68fd" />
+<img width="500" height="500" alt="C8celltype_signature_Oligo" src="https://github.com/user-attachments/assets/46a8011f-5406-42b7-a422-2d74ffae68fd" />
 
 ## Delaunay-Based Network
 
