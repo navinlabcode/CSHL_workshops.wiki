@@ -683,4 +683,82 @@ Cell_type_Bar
 <img width="1000" height="800" alt="Banksy_clusters" src="https://github.com/user-attachments/assets/a4661290-1ecb-4c97-ac01-bfcbe49d3840" />
 <img width="1000" height="800" alt="Banksy_RCTDCelltype_Barplot" src="https://github.com/user-attachments/assets/a1a4b84f-6120-40b1-90e5-d3f240b1a51e" />
 
+##  GSEA Analysis
+
+One of the most important analysis we can use spot-level sequencing based data for is to perform gene set enrichment analysis and/or gene signature scores analysis. For this workshop we will utilize the msigdbr database curated cell type gene signatures category: C8
+(https://www.gsea-msigdb.org/gsea/msigdb/human/collection_details.jsp#C8)
+
+```r
+##Load the Libraries
+library(presto)
+library(msigdbr)
+library(fgsea)
+
+#First we need to add an RNA assay slot into the object
+Object_8um_filteredQ[["RNA"]] <- Object_8um_filteredQ[["Spatial.008um"]]
+DefaultAssay(Object_8um_filteredQ)<-"RNA"
+
+#We calculate DE genes to calculate weights for gene set enrichments
+Mousebrain.genes <- wilcoxauc(Object_8um_filteredQ, 'RCTD_CellType')
+
+#Now we can subset to our particular cell of interest e.g. let's use Car3 cells that are a major subclass of glutamatergic excitatory, intratelencephalic (IT) projection neurons associated with sensory perceptions and behavioral functions
+Car3.genes<- Mousebrain.genes %>%
+dplyr::filter(group == "Car3") %>%
+arrange(dplyr::desc(auc)) %>%
+dplyr::select(feature, auc)
+ranks<- deframe(Car3.genes)
+
+#Specify species and category of curated gene signature (You can also use 'H' for Hallmark gene sets)
+m_df<- msigdbr(species = "Mus musculus", category = "C8")
+fgsea_sets<- m_df %>% split(x = .$gene_symbol, f = .$gs_name)
+gene_data <- tibble::enframe(ranks, name = "gene", value = "stat")
+head(gene_data)
+
+gene_data_unique <- gene_data %>%
+dplyr::group_by(gene) %>%
+dplyr::summarize(stat = mean(stat, na.rm = TRUE))
+dim(gene_data)
+dim(gene_data_unique)
+ranked_genes_unique <- deframe(gene_data_unique)
+ranked_genes_unique <- sort(ranked_genes_unique, decreasing = TRUE)
+
+#Calculate GSEA
+fgseaRes<- fgsea(fgsea_sets, stats = ranked_genes_unique, nperm = 1000)
+fgseaResTidy <- fgseaRes %>%
+as_tibble() %>%
+arrange(dplyr::desc(NES))
+fgseaResTidy %>%
+dplyr::select(-leadingEdge, -ES, -nMoreExtreme) %>%
+arrange(padj) %>%
+head()
+
+#Plot the GSEA pathways most enriched with pvalues (unadjusted & adjusted)
+plot_data <- fgseaResTidy %>%
+mutate(sign = ifelse(NES > 0, "Activated", "Suppressed"),
+Count = sapply(leadingEdge, length)) %>%
+filter(pval < 0.05) %>%
+head(20) # Top 20
+
+p5<-ggplot(plot_data, aes(x = NES, y = reorder(pathway, NES), size = Count, color = pval)) +
+geom_point() +
+scale_color_continuous(low="red", high="blue") +
+theme_minimal() +
+labs(title = "GSEA Dotplot of Car3 glutamatergic neurons", y = "C8 Cell Type Signatures")
+
+plot_data <- fgseaResTidy %>%
+mutate(sign = ifelse(NES > 0, "Activated", "Suppressed"),
+Count = sapply(leadingEdge, length)) %>%
+filter(padj < 0.05) %>%
+head(20) # Top 20
+
+p6<-ggplot(plot_data, aes(x = NES, y = reorder(pathway, NES), size = Count, color = padj)) +
+geom_point() +
+scale_color_continuous(low="red", high="blue") +
+theme_minimal() +
+labs(title = "GSEA Dotplot of Car3 glutamatergic neurons", y = "C8 Cell Type Signatures")
+
+p5 | p6
+```
+<img width="1000" height="800" alt="GSEA_Car3_pval" src="https://github.com/user-attachments/assets/ce82abcd-8ac2-478a-a918-2d370cac0ea0" />
+<img width="1000" height="800" alt="GSEA_Car3_padj" src="https://github.com/user-attachments/assets/76b79b31-e540-43d3-a049-0c1ccba04ae7" />
 
