@@ -759,6 +759,7 @@ labs(title = "GSEA Dotplot of Car3 glutamatergic neurons", y = "C8 Cell Type Sig
 
 p5 | p6
 ```
-<img width="1000" height="800" alt="GSEA_Car3_pval" src="https://github.com/user-attachments/assets/ce82abcd-8ac2-478a-a918-2d370cac0ea0" />
-<img width="1000" height="800" alt="GSEA_Car3_padj" src="https://github.com/user-attachments/assets/76b79b31-e540-43d3-a049-0c1ccba04ae7" />
+<img width="1600" height="1088" alt="GSEA_Car3_pval" src="https://github.com/user-attachments/assets/0a1d0c8c-8451-476b-a6fa-98a60c3e78c6" />
+<img width="1600" height="1088" alt="GSEA_Car3_padj" src="https://github.com/user-attachments/assets/3ca7b96c-06c8-465d-906e-cf8773d85882" />
+
 
