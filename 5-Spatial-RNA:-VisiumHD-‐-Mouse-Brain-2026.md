@@ -365,7 +365,7 @@ plot_grid(plot_grid(bin8_F_d,bin8_F_sd,ncol = 2),
           rel_heights=c(0.3,0.2),ncol=1)
 
 ```
-<img width="1000" height="800" alt="plot4" src="https://github.com/user-attachments/assets/bcbbf15d-0d00-43d5-9cd1-d7bc7f567d2e" />
+<img width="1000" height="1200" alt="plot4" src="https://github.com/user-attachments/assets/bcbbf15d-0d00-43d5-9cd1-d7bc7f567d2e" />
 
 ### Check clustering with increased resolution
 
@@ -389,7 +389,7 @@ plot_grid(plot_grid(bin8_F_d,bin8_F_sd,ncol = 2),
           rel_heights=c(0.3,0.2),ncol=1)
 
 ```
-<img width="1000" height="800" alt="plot4_newresolution" src="https://github.com/user-attachments/assets/8abeeaa9-84ff-497f-979e-ec21f4e7294e" />
+<img width="1000" height="1200" alt="plot4_newresolution" src="https://github.com/user-attachments/assets/8abeeaa9-84ff-497f-979e-ec21f4e7294e" />
 
 ```r
 ## cluster markers
@@ -403,7 +403,7 @@ bin8_markers %>%
 bin8_F_G <- DoHeatmap(Object_8um_filteredQ, features = bin8_top10$gene, size = 2.5) + theme(axis.text = element_text(size = 8)) + NoLegend()
 bin8_F_G
 ```
-<img width="1000" height="800" alt="Top10heatmap_NEWresolution" src="https://github.com/user-attachments/assets/3af04c5b-a892-4ddc-ada5-43edfbab8715" />
+<img width="1000" height="1200" alt="Top10heatmap_NEWresolution" src="https://github.com/user-attachments/assets/3af04c5b-a892-4ddc-ada5-43edfbab8715" />
 
 Due to the probe-based chemistry (similar to FLEX) used in Visium HD, and the platform’s inherent characteristics (such as targeted transcript capture, limited probe design coverage, and reduced sensitivity to low-abundance transcripts), not all canonical scRNA-seq markers are reliably captured in Visium HD data.
 
