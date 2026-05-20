@@ -813,7 +813,7 @@ cellProximityBarplot( Object_8um_filteredQG,
                       save_plot =TRUE)
 ```
 <img width="1200" height="1000" alt="1-cellProximityHeatmap" src="https://github.com/user-attachments/assets/3e989c7f-a96d-4aaf-ac60-015b9879d415" />
-<img width="1200" height="2000" alt="3-cellProximityBarplot" src="https://github.com/user-attachments/assets/b7536744-0f00-4961-95e4-02a96d1be140" />
+<img width="1500" height="2400" alt="3-cellProximityBarplot" src="https://github.com/user-attachments/assets/b7536744-0f00-4961-95e4-02a96d1be140" />
 
 
 
