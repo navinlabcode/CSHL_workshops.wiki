@@ -1027,11 +1027,6 @@ hbca_filtered$singleR_hbca_main <- hbca_main_cluster$labels[match((hbca_filtered
 
 plot_automated <- DimPlot(hbca_filtered, label = TRUE, repel = TRUE, reduction = "umap", group.by = "singleR_hbca_main")
 
-# Run SingleR annotation function with the scRNA HBCA reference
-HBCA_ref <- readRDS("/data/shared/scRNA/Navin_HBCA_scRNA.rds")
-
-plot_manual <- DimPlot(hbca_filtered, label = TRUE, repel = TRUE, reduction = "umap", group.by = "celltype")
-
 plot_manual + plot_automated
 
 ```
