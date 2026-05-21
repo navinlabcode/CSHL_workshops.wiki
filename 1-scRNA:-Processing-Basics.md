@@ -142,6 +142,7 @@ required_pkgs <- c(
     library(SingleR) 
     library(celldex)
     library(scRNAseq)
+    library(scrapper)
   }
 )
 
@@ -456,13 +457,15 @@ VlnPlot(hbca_filtered, features = c("nFeature_RNA", "nCount_RNA", "umi_gene_rati
 ![QC](https://github.com/user-attachments/assets/c6fd367b-99a0-4c71-a58b-65540795633c)
 
 ``` r
-# visualize QC_ratio flexdashboard
+# visualize QC_ratio
 
 QC_ratio <- round(ncol(hbca_filtered)/ncol(hbca_raw) * 100, 2)
 
 flexdashboard::gauge(QC_ratio, min = 0, max = 100, symbol = "%", gaugeSectors(success = c(50, 100),
     danger = c(0, 50)))
 ```
+
+
 <img width="292" alt="Screenshot 2025-06-29 at 11 15 03 PM" src="https://github.com/user-attachments/assets/283fcc27-55c0-42f7-8c6e-de3f6726d5b0" />
 
 
@@ -475,8 +478,11 @@ Many of the steps we have completed have taken a long time to run. To save yours
 ```{r}
 getwd()
 #setwd(output_dir)
+
+## rember to save 
 saveRDS(hbca_raw, './objects/hbca_p85_raw.rds')
 saveRDS(hbca_filtered, './objects/hbca_p85_filtered.rds')
+
 ```
 
 
@@ -509,9 +515,9 @@ SCTransform replaces the following three early processing commands, which were u
 
 Function: 1. `SCTransform` - normalizes, scales, and regresses out specific variables.
 
-* Data is normalized via log1p(counts), changing the data shape to be more of a normal distribution.
+* Data is normalized via log1p(counts) (log(1 + x)) at each cell-level, changing the data shape to be more of a normal distribution.
 
-* The scale.data centers the data by calculating Pearson residuals and removes unwanted sources of variation from a single-cell dataset.
+* The scale.data centers the data at each gene-level by calculating Pearson residuals and removes unwanted sources of variation (mito + noise) from a single-cell dataset.
 
 * For example, we could regress out heterogeneity associated with cell cycle stage or mitochondrial contamination.
 In this case, we will be regressing out ***percentage mito***.
@@ -519,7 +525,10 @@ In this case, we will be regressing out ***percentage mito***.
 This can be slow, and often people do not look at all features. You can change the “variable.features.n” to have more items, but currently it only examines the top features.
 
 ``` r
-## this step will take a while, for our 6k dataset, it takes 2 mins
+## For training purpose, we ramdonly subset 5000 cell
+hbca_filtered <- subset(hbca_filtered, cells = sample(colnames(hbca_filtered), 5000))
+
+## this step will take a while, for our 5k dataset, it takes 5 mins
 hbca_filtered <- SCTransform(hbca_filtered, vars.to.regress = 'percent.mt', do.scale = TRUE, verbose = FALSE)
 
 DefaultAssay(hbca_filtered)  ## the default assay will automatically switch from 'RNA' to 'SCT'
@@ -559,8 +568,7 @@ var_plot <- VariableFeaturePlot(hbca_filtered)
 labtop10_plot <- LabelPoints(plot = var_plot, points = top10F, repel = TRUE)
 
 ```
-
-
+High residual variance means ***this gene still varies strongly across cells even after correcting for sequencing depth***, which often indicate this gene may be biologically informative.
 
 ``` r
 labtop10_plot
@@ -569,6 +577,8 @@ labtop10_plot
 
 
 ## Linear dimensional reduction
+
+The purpose of linear dimensional reduction in scRNA-seq is to reduce thousands of genes into a smaller number of informative dimensions while keeping the major biological variation.
 
 We need to reduce this full matrix of ```cell x gene``` into something that is interpretable, with minimal loss of information. For this we use dimensionality reduction.
 This is to group the variance of many genes into a much smaller number of groups or principle components (PC). This reduces our dimension from ```cell x gene``` to ```cell x PC```.
@@ -607,7 +617,7 @@ Here, we visualize the PCA results for the first 2 dimensions, looking at those 
 
 Function:
 
-1.  `VizDimLoadings` This examines the top genes associated with reduction components.
+1.  `VizDimLoadings` This examines the top weighted genes associated with reduction components.
 
 ``` r
 VizDimLoadings(hbca_filtered, dims = 1:2, reduction = "pca")
@@ -615,7 +625,19 @@ VizDimLoadings(hbca_filtered, dims = 1:2, reduction = "pca")
 
 ![VizDim](https://github.com/user-attachments/assets/712056ef-1aee-4973-b27b-a5daf893a98e)
 
-This next visualization is the most standard method of looking at these items.
+In the PC1 loading plot, genes with strong positive are mainly associated with fibroblast / stromal / extracellular matrix (ECM) programs:
+
+```text
+DCN, COL6A2, TIMP2, SPARC, COL1A2, LUM, COL6A3, CXCL12
+```
+
+Genes with strong negative loadings are mainly associated with epithelial / tumor epithelial programs
+
+```text
+KRT8, EPCAM, CLDN7, JUP, CD24, CDH1
+```
+
+Therefore, PC1 likely captures the separation between ***stromal/fibroblast cells and epithelial cells***.
 
 Function:
 
@@ -644,7 +666,8 @@ DimHeatmap(hbca_filtered, dims = 1:9, cells = 500, balanced = TRUE)
 
 ## Determining the best dims
 
-ElbowPlot can also be used for selecting the best number of dims to be used. If you examine the curve for a single sample, you might see more of slow progression.
+ElbowPlot can also be used for selecting the best number of dims to be used. 
+If you examine the curve for a single sample, you might see more of slow progression.
 
 Function: 1. `ElbowPlot` this plots the standard dev of the PCA to try.
 You can change which type of reduction you use too. 
@@ -664,7 +687,7 @@ Here, we find the neighbors using the selected number of dims.
 
 Function:
 
-1.`FindNeighbors` embed cells in SNN graph that calculated based on the euclidean distance in PCA space with previously defined dimensionality of the dataset (first 20 PCs) 
+1.`FindNeighbors` embed cells in Shared Nearest Neighbor graph (SNN) graph that calculated based on the euclidean distance in PCA space with previously defined dimensionality of the dataset
 
 ``` r
 # set up the dim number
@@ -757,6 +780,23 @@ saveRDS(hbca_filtered,'./objects/hbca_p85_filtered_cluster.rds' )
 # hbca_filtered <- readRDS(file = './objects/hbca_p85_filtered_cluster.rds')
 
 ```
+
+
+## Brief summary of common Seurat functions for scRNA-seq processing
+
+| Step | Function | Main purpose | Input layer/data | Output |
+|---|---|---|---|---|
+| 1 | `CreateSeuratObject()` | Create a Seurat object from raw gene-cell count matrix | Raw counts | Seurat object |
+| 2 | `NormalizeData()` | Normalize each cell by total counts and log-transform expression | `counts` | `data` layer |
+| 3 | `FindVariableFeatures()` | Select highly variable genes | Usually `data` | Variable gene list |
+| 4 | `ScaleData()` | Scale each gene across cells, usually z-score transformation | `data` | `scale.data` layer |
+| 5 | `RunPCA()` | Perform linear dimensional reduction | `scale.data` | PCA embeddings |
+| 6 | `FindNeighbors()` | Build cell-cell nearest neighbor/SNN graph | PCA dimensions | Neighbor graph / SNN graph |
+| 7 | `FindClusters()` | Identify cell clusters from the SNN graph | SNN graph | Cluster labels |
+| 8 | `RunUMAP()` | Nonlinear dimensional reduction for visualization | PCA dimensions | UMAP coordinates |
+| 9 | `DimPlot()` | Visualize clusters or metadata on PCA/UMAP | UMAP/PCA embeddings | 2D cell plot |
+| 10 | `FindAllMarkers()` | Find marker genes for each cluster | Usually `data` | Marker gene table |
+
 
 # 5. Cell Type Annotation
 
@@ -956,24 +996,28 @@ hbca_filtered$celltype <- Idents(hbca_filtered)
 We will use [SingleR](<https://bioconductor.org/books/release/SingleRBook/>) to automatically annotate our clusters. SingleR compares cells in a new dataset against curated reference profiles of known cell types, assigning each new cell to the reference type that its expression profile is most similar to.
 
 The reference we are using is [human bulk RNA-seq data]: 259 RNA-seq samples of pure stroma and immune cells as generated and supplied by Blueprint and ENCODE
+
 Other ref resources: 
 1. [Azimuth](https://azimuth.hubmapconsortium.org/)  
-```{r}
-remotes::install_github('satijalab/azimuth')
-```
 2. [CELLxGENE](https://cellxgene.cziscience.com/)
+
+```{r}
+## remotes::install_github('satijalab/azimuth')
+
+ref <- celldex::BlueprintEncodeData()
+# ?celldex::BlueprintEncodeData() ## check doc info
+```
+
+<img width="1085" height="184" alt="image" src="https://github.com/user-attachments/assets/8b3ef0f4-b073-4253-aeb1-3d01f31e312c" />
+
 
 
 Based on the top genes information from human breast cancer bulk seq data.
 
 ```{r}
-library(SingleR)
-ref <- celldex::BlueprintEncodeData()
-# ?celldex::BlueprintEncodeData() ## check doc info
-
 singleR_input <- GetAssayData(hbca_filtered, assay = "RNA", layer ="counts")
 
-# Run SingleR annotation function
+# Run SingleR annotation function with the bulk RNA reference
 hbca_main_cluster <- SingleR(test = singleR_input,
                                               ref = ref,
                                               labels = ref$label.main,
@@ -982,6 +1026,9 @@ hbca_main_cluster <- SingleR(test = singleR_input,
 hbca_filtered$singleR_hbca_main <- hbca_main_cluster$labels[match((hbca_filtered@meta.data$SCT_snn_res.0.1), rownames(hbca_main_cluster))]
 
 plot_automated <- DimPlot(hbca_filtered, label = TRUE, repel = TRUE, reduction = "umap", group.by = "singleR_hbca_main")
+
+# Run SingleR annotation function with the scRNA HBCA reference
+HBCA_ref <- readRDS("/data/shared/scRNA/Navin_HBCA_scRNA.rds")
 
 plot_manual <- DimPlot(hbca_filtered, label = TRUE, repel = TRUE, reduction = "umap", group.by = "celltype")
 
