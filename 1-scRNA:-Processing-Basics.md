@@ -53,7 +53,7 @@ For this tutorial, we used ```R 4.3.3``` for MacOS: [R-4.3.3-arm64.pkg](<https:/
 
 ## R Library Basics
 
-Note, this tutorial was prepared using  ***Seurat 5***
+Note, this tutorial was prepared using  ***Seurat 5.4.0***
 
 you might need to install the packages if you are running your analysis on a local computer
 
@@ -75,19 +75,11 @@ remotes::install_version('XXX',version=1.2-3)
 
 
 ### Let's get started with loading R packages!
-**to start in our preset course env**
-``` bash
-# This step only needs to be run once when setting up the course environment for the first time.
-cp ~mirao/.Renviron ~/
-echo module load EBModules R hdf5 EBH100 CMake JAGS >> ~/.bashrc
-echo module load GCC/13.3.0 >> ~/.bashrc
 
-# otherwise, install R and RStudio into your local device
-[RStudio Desktop] (https://posit.co/download/rstudio-desktop/)
-``` 
+**All the required Packages is install to the server for this workshop**
+
 ``` r
-# if run everything at local device
-# install all the packages required for the workshop
+# Here is how to install the packages for yourself
 
 # library install
 # pre-install
@@ -97,50 +89,65 @@ library('BiocManager')
 package_list <- c('gypsum','scran','BiocNeighbors','glmGamPoi','SingleR','scRNAseq','celldex','scater','scrapper')
 
 BiocManager::install(package_list)
-
 ```
 
 ``` r
-{
+required_pkgs <- c(
+  {
+    ## =========================
+    ## 1. Basic data handling
+    ## =========================
+    library(Matrix)
+    library(matrixStats)
+    library(tidyverse)
+    library(dplyr)
+    library(reshape2)
+    library(arrow)
+    library(schard)
+    library(BiocParallel)
+    library(Rfast)
+    library(Rfast2)
+    library(BiocNeighbors)
+    library(future)
+    
+    ## =========================
+    ## 2. Plotting and visualization
+    ## =========================
+    library(ggplot2)
+    library(grid)
+    library(cowplot)
+    library(patchwork)
+    library(plotly)
+    library(ggpubr)
+    library(ggrepel)
+    library(RColorBrewer)
+    library(paletteer)
+    library(fields)
+    library(ComplexHeatmap)
+    library(hdf5r)
+    
+    ## =========================
+    ## 3. scRNA-seq analysis
+    ## =========================
+    library(Seurat) ## 5.4.0
+    library(SeuratWrappers)
+    library(SeuratData)
+    library(SeuratExtend)
+    library(presto)
+    library(scCustomize)
+    
+    ## =========================
+    ## 4. Reference annotation
+    ## =========================
+    library(SingleR) 
+    library(celldex)
+    library(scRNAseq)
+  }
+)
 
-knitr::opts_chunk$set(
-  cache = TRUE,
-  cache.lazy = FALSE,
-  tidy = TRUE,
-  autodep=TRUE)
+## set the max memory to 20 GB
+options(future.globals.maxSize = 20 * 1024^3)
 
-suppressPackageStartupMessages({
-
-## basic
-library(dplyr)
-library(ggplot2)
-library(patchwork)
-library(plyr)
-library(readr)
-library(knitr)
-library(flexdashboard)
-library(tidyverse)
-library(remotes)
-library(gypsum)
-
-## Seurat
-library(Seurat)
-library(SeuratObject)
-library(SeuratWrappers)
-  
-## cell annotation  
-library(BiocNeighbors)
-library(SingleR)  
-library(scRNAseq) ## reference
-library(celldex)
-library(scater)
-library(cowplot)
-
-## set seed
-set.seed(12345)
-})
-
-}
 ```
 
 ## Set working directory
@@ -168,22 +175,13 @@ structure of functions, reports, and data under each project folder.
 
 ``` r
 # option: run the analysis via RStudio on website
-input_dir <- "/grid/singlecellcourse/data/tutorials/scRNA/sample_filtered_feature_bc_matrix/"
-output_dir <- "/home/YOUR_NAME/R_BASIC_FOLDER/"
+output_dir <- "~/R_BASIC_FOLDER/"
 dir.create(output_dir)
 setwd(output_dir)
 
 ```
-``` bash
-# option: run the analysis at local RStudio
-# transfer the data from sever to your local path
-scp -r /INPUT_FOLDER/  /YOUR_LOCAL_PATH/ # terminal
-output_dir <- "/home/YOUR_NAME/R_BASIC_FOLDER/"
-dir.create(output_dir)
-setwd(output_dir)
-``` 
-Additionally, for data organization, it would be helpful to have the folder structure established before beginning the analysis.
 
+Additionally, for data organization, it would be helpful to have the folder structure established before beginning the analysis.
 
 ```{r}
 # create the folder for figures objects and scripts if they are not existing in your output path
@@ -200,16 +198,6 @@ Before starting this tutorial, please making sure the data was downloaded to you
 In most cases, the easiest way is to downloaded the cell matrix files (usually in ***HDF5*** format for R or ***H5AD*** format for python).
 
 
-Download the scRNA HBCA cells from this github repo.
-We will do this is R using a system call to download the github permalinks
-
-``` bash
-#path of count matrix
-
-#this should make three new files in your directory
-list.files()
-```
-
 # 1. Create Seurat Objects from 10x Matrix output (.mtx)
 
 You can read in data from `Read10X (h5) / read_h5ad (h5ad)` format 
@@ -221,11 +209,10 @@ Or, from a more basic output of `Read10X`, which takes the input of a directory 
 Functions for this section:
 
 
-
 ``` r
 # load data from input directory
-# input_dir <- "/grid/singlecellcourse/data/tutorials/scRNA/sample_filtered_feature_bc_matrix"
-hbca <- Read10X(input_dir)
+input_dir <- "/data/shared/scRNA/GSM7500435_hbca_c126_filtered_feature_bc_matrix.h5"
+hbca <- Read10X_h5(input_dir)
 
 hbca[1:10, 1:10]
 ```
@@ -234,7 +221,7 @@ hbca[1:10, 1:10]
 ``` r
 dim(hbca)
 ```
-    ## [1] 18082  9751
+    ## [1] 33538 13775
 
 ### Initialize object
 
