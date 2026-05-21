@@ -1,17 +1,16 @@
-<img src="https://www.cshl.edu/wp-content/uploads/2018/07/CSHL-Standard-display.png">
+<img width="900" height="1000" alt="image" src="https://github.com/user-attachments/assets/5af7fa44-547b-4e89-b133-fb3e9ac242a1" />
 
-# Welcome to the 2025 Cold Spring Harbor Single Cell Course wiki! (Navin lab parts).
 
 We'll be covering most of the single-cell RNA seq and spatial transcriptomics parts of the course.
 Here are the list of workshops:
 
 | Workshop | Instructors |
 | :--- | :--- |
-| [1 scRNA: Processing Basics](https://github.com/navinlabcode/CSHL_workshops/wiki/1-scRNA:-Processing-Basics) | Lei Yang and Jerome Lin |
-| [2 scDNA: CopyKit](https://github.com/navinlabcode/CSHL_workshops/wiki/2-scDNA:-CopyKit) | Kris Wang |
+| [1 scRNA: Processing Basics](https://github.com/navinlabcode/CSHL_workshops/wiki/1-scRNA:-Processing-Basics) |Chenling Tang |
+| [2 scDNA: CopyKit](https://github.com/navinlabcode/CSHL_workshops/wiki/2-scDNA:-CopyKit) | Nico Boudoin |
 | [3 scRNA: Copy Number Inference](https://github.com/navinlabcode/CSHL_workshops/wiki/3-scRNA:-Copy-Number-Inference)| Rui Ye |
-| [4 scRNA: Integration](https://github.com/navinlabcode/CSHL_workshops/wiki/4-scRNA:-Integration)| Ryan Mulqueen and Lei Yang |
-| [5 Spatial RNA: VisiumHD](https://github.com/navinlabcode/CSHL_workshops/wiki/5-Spatial-RNA:-VisiumHD) | Chenling Tang and Aatish Thennavan | 
+| [4 scRNA: Integration](https://github.com/navinlabcode/CSHL_workshops/wiki/4-scRNA:-Integration)| Ryan Mulqueen |
+| [5 Spatial RNA: VisiumHD](https://github.com/navinlabcode/CSHL_workshops/wiki/5-Spatial-RNA:-VisiumHD) | Aatish Thennavan | 
 | [6 Spatial RNA: Xenium](https://github.com/navinlabcode/CSHL_workshops/wiki/6.-Xenium-(5K)-in-situ) | Ping Xu |
 
 | Lecture | Instructors |
@@ -66,15 +65,8 @@ singularity pull library://kris69w/cshl_course/spatial:latest #for curio spatial
 
 Thanks from the Navin lab team and hopefully it goes smoothly!!
 
-## Our on-site instructors:
+## Our instructors:
 
-| Nick | Aatish | Ryan | Lei | Ping | Rui |
-| -- | -- | -- | -- | -- | -- | 
-| <img src="https://navinlabcode.github.io/img/team/nick.jpg" alt="Nick" width=100> | <img src="https://navinlabcode.github.io/img/team/Aatish.jpg" alt="Aatish" width=100> | <img src="https://navinlabcode.github.io/img/team/Ryan.jpg" alt="Ryan" width=100> | <img src="https://navinlabcode.github.io/img/team/leiyang.jpg" alt="Lei" width=100> | <img src="https://github.com/user-attachments/assets/f58bd130-6646-4f92-973b-3db70796876a" alt="Ping" width=100> | <img src="https://navinlabcode.github.io/img/team/ruiye.jpg" alt="Rui" width=100> |
-
-## Our off-site instructors:
-
-| Mitchell | Chenling | Jerome | 
-| -- | -- | -- |
-| <img src="https://navinlabcode.github.io/img/team/Mitchael.jpg" width=100> | <img src="https://ca.slack-edge.com/T073P220Y-U05C59BJLJX-098b251028b0-512" width=100> | <img src="https://navinlabcode.github.io/img/team/jerome.jpg" width=100> | 
-
+| Nick | Aatish | Ryan | Nico | Ping | Rui | Mitchell | Chenling | Jerome | 
+| -- | -- | -- | -- | -- | -- | -- | -- | -- |
+| <img src="https://navinlabcode.github.io/img/team/nick.jpg" alt="Nick" width=100> | <img src="https://navinlabcode.github.io/img/team/Aatish.jpg" alt="Aatish" width=100> | <img src="https://navinlabcode.github.io/img/team/Ryan.jpg" alt="Ryan" width=100> | <img src="https://github.com/user-attachments/assets/98b817ee-9a6c-4019-8302-08181e181b1a" alt="Nico" width=100> | <img src="https://github.com/user-attachments/assets/f58bd130-6646-4f92-973b-3db70796876a" alt="Ping" width=100> | <img src="https://navinlabcode.github.io/img/team/ruiye.jpg" alt="Rui" width=100> | <img src="https://navinlabcode.github.io/img/team/Mitchael.jpg" width=100> | <img src="https://ca.slack-edge.com/T073P220Y-U05C59BJLJX-098b251028b0-512" width=100> | <img src="https://navinlabcode.github.io/img/team/jerome.jpg" width=100> | 
