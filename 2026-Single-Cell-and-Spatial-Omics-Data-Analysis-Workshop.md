@@ -1,8 +1,10 @@
+## Welcome to the 2026 Single Cell and Spatial Omics Workshop!
+
+Below is our schedule for the next three days:
+
 <img width="900" height="1000" alt="image" src="https://github.com/user-attachments/assets/5af7fa44-547b-4e89-b133-fb3e9ac242a1" />
 
-
-## We'll be covering most of the single-cell RNA seq and spatial transcriptomics parts of the course.
-Here are the list of workshops:
+Here are the list of workshops we will be covering:
 
 | Workshop | Instructors |
 | :--- | :--- |
