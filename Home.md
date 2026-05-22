@@ -74,6 +74,7 @@ Thanks from the Navin lab team and hopefully it goes smoothly!!
 | <img src="https://navinlabcode.github.io/img/team/nick.jpg" alt="Nick" width=100> | <img src="https://navinlabcode.github.io/img/team/Aatish.jpg" alt="Aatish" width=100> | <img src="https://navinlabcode.github.io/img/team/Ryan.jpg" alt="Ryan" width=100> | <img src="https://github.com/user-attachments/assets/98b817ee-9a6c-4019-8302-08181e181b1a" alt="Nico" width=100> | <img src="https://github.com/user-attachments/assets/f58bd130-6646-4f92-973b-3db70796876a" alt="Ping" width=100> | <img src="https://navinlabcode.github.io/img/team/ruiye.jpg" alt="Rui" width=100> | <img src="https://navinlabcode.github.io/img/team/Mitchael.jpg" width=100> | <img src="https://ca.slack-edge.com/T073P220Y-U05C59BJLJX-098b251028b0-512" width=100> | <img src="https://navinlabcode.github.io/img/team/jerome.jpg" width=100> | 
 
 ## Our Teaching Assistant:
-| Xiang | Cole |
-| -- | -- |
+| Xiang | Cole | Minsoo |
+| -- | -- | -- |
 | <img src="https://github.com/user-attachments/assets/66089da9-0d0d-4828-9681-8d89da5c9c67" alt="Xiang" width=100> | <img src="https://github.com/user-attachments/assets/c89d73d6-ca16-49d2-a697-b61c0a81e201" alt="Cole" width=100> |
+ <img src="https://github.com/user-attachments/assets/a9bfc53d-2d25-4853-8450-7be1d43e2158" alt="Minsoo" width=100> |
