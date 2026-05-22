@@ -850,45 +850,48 @@ cellProximityHeatmap( Object_8um_filteredQG,
 Copykat is the Navin lab tool that infers genome-wide copy number variations (CNVs) from single-cell RNA-seq data, distinguishing aneuploid tumor cells from diploid normal cells.
 Please refer to our published paper [Delineating copy number and clonal substructure in human tumors from single cell transcriptomes](https://www.nature.com/articles/s41587-020-00795-2)
 
-For this analysis, we will use a human breast cancer OCT VisiumHD dataset
+For this analysis, we will use a human breast cancer Fresh Frozen VisiumHD dataset from [10X](https://www.10xgenomics.com/datasets/visium-hd-cytassist-gene-expression-libraries-human-breast-cancer-ff-ultima)
 ```r
 
 
 ## run copykat
-objectQS_cpk <- copykat(rawmat=Object_8um_filteredQ@assays$Spatial.008um$counts,
+BC_16um_filteredQ <- readRDS("/data/shared/VisumHD/BreastCancer_FF_10X_16um_Filtered_Subset10k.rds")
+head(BC_16um_filteredQ@meta.data)
+
+BC_16um_filteredQ <- copykat(rawmat=BC_16um_filteredQ@assays$Spatial.016um$counts,
         ngene.chr=5,
         win.size=25,
         KS.cut=0.2, ##  segmentation parameter 0.05-0.15, Increasing KS.cut decreases sensitivity, i.e. less segments/breakpoints
         min.gene.per.cell = 50, ## min gene
-        sam.name="MouseBrain", distance="euclidean", n.cores=50)
+        sam.name="BreastCancer_FF", distance="euclidean", n.cores=50)
 
-knitr::include_graphics("MouseBrain_copykat_heatmap.jpeg")
+knitr::include_graphics("BreastCancer_FF_copykat_heatmap.jpeg")
 ```
 ![image](https://github.com/user-attachments/assets/bde63e98-4fe2-4c18-ac88-329477048059)
 
 ### Cell Ploidy Mapping
 
 ```r
-ck <- read.table("MouseBrain_copykat_prediction.txt"),header = T)
+ck <- read.table("BreastCancer_FF_copykat_prediction.txt"),header = T)
 
-Object_8um_filteredQ@meta.data$CopyKat<-"Undefined"
+BC_16um_filteredQ@meta.data$CopyKat<-"Undefined"
 diploid<-ck[which((ck$copykat.pred=="diploid")|(ck$copykat.pred=="c1:low.confidence")),]
 aneuploid<-ck[which((ck$copykat.pred=="aneuploid")|(ck$copykat.pred=="c2:low.confidence")),]
 
-Object_8um_filteredQ@meta.data[which(row.names(Object_8um_filteredQ@meta.data) %in% aneuploid$cell.names),"CopyKat"]<-"Aneuploid"
-Object_8um_filteredQ@meta.data[which(row.names(Object_8um_filteredQ@meta.data) %in% diploid$cell.names),"CopyKat"]<-"Diploid"
+BC_16um_filteredQ@meta.data[which(row.names(BC_16um_filteredQ@meta.data) %in% aneuploid$cell.names),"CopyKat"]<-"Aneuploid"
+BC_16um_filteredQ@meta.data[which(row.names(BC_16um_filteredQ@meta.data) %in% diploid$cell.names),"CopyKat"]<-"Diploid"
 
-saveRDS(Object_8um_filteredQ, paste(SampleName,"_8um_Filtered_Subset10k.rds",sep=""))
+#saveRDS(BC_16um_filteredQ, paste(SampleName,"_8um_Filtered_Subset10k.rds",sep=""))
 
-Bin8_dimplot_copykat <- DimPlot(Object_8um_filteredQ, reduction = "umap",pt.size = 1 , group.by = c("CopyKat"), ncol = 1) + ggtitle("UMAP of RCTD clustering") + theme(plot.margin = margin(0.2, 0.2, 0.2, 0.2), aspect.ratio = 1)
+Bin16_dimplot_copykat <- DimPlot(BC_16um_filteredQ, reduction = "umap",pt.size = 1 , group.by = c("CopyKat"), ncol = 1) + ggtitle("UMAP of RCTD clustering") + theme(plot.margin = margin(0.2, 0.2, 0.2, 0.2), aspect.ratio = 1)
 
-Bin8_Sdimplot_copykat <- SpatialDimPlot(Object_8um_filteredQ, label = F, repel = F,  
+Bin16_Sdimplot_copykat <- SpatialDimPlot(BC_16um_filteredQ, label = F, repel = F,  
                         pt.size.factor = 10, 
                         image.alpha = 0.5,
                         stroke = 0.1,
                         group.by = c("CopyKat") ) + theme(plot.margin = margin(0.2, 0.2, 0.2, 0.2), aspect.ratio = 1)
 
-plot_grid(Bin8_dimplot_copykat, Bin8_Sdimplot_copykat, ncol=2)
+plot_grid(Bin16_dimplot_copykat, Bin16_Sdimplot_copykat, ncol=2)
 ```
 ![image](https://github.com/user-attachments/assets/e942f514-28fc-4cea-a340-09e65daae878)
 
@@ -896,7 +899,7 @@ plot_grid(Bin8_dimplot_copykat, Bin8_Sdimplot_copykat, ncol=2)
 
 ```r
 library(copykit)
-source('/Users/admin/Desktop/CSHL_2025/scRNA/Rscript/Copykit_copykat_functions.R')
+source('/data/shared/VisumHD/Copykit_copykat_functions.R')
 
 CNA.test <- read.table(paste(SampleName,"_copykat_CNA_results.txt",sep="") ,header = T, check.names = FALSE)
 colnames(CNA.test) <- sub("\\.1$", "-1", colnames(CNA.test))
@@ -908,10 +911,10 @@ assay(cpkobj, "logr") <- assay(cpkobj, "segment_ratios")
 meta <- colData(cpkobj) %>% data.frame()
 
 #add celltype annotation
-meta_8Q <- Object_8um_filteredQ@meta.data
-meta_8Q$cell.name <- rownames(meta_8Q)
+meta_16Q <- BC_16um_filteredQ@meta.data
+meta_16Q$cell.name <- rownames(meta_16Q)
 
-meta <- left_join(meta,meta_8Q)
+meta <- left_join(meta,meta_16Q)
 colData(cpkobj)$CopyKat = meta$CopyKat
 colData(cpkobj)$CellType = meta$CellType
 
