@@ -2,7 +2,7 @@
 
 Below is our schedule for the next three days:
 
-<img width="900" height="1000" alt="image" src="https://github.com/user-attachments/assets/5af7fa44-547b-4e89-b133-fb3e9ac242a1" />
+<img width="900" height="1000" alt="image" src="https://github.com/user-attachments/assets/2f51c847-56a6-42fe-b023-512befa0c2b6" />
 
 Here are the list of workshops we will be covering:
 
