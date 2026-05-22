@@ -154,8 +154,8 @@ remotes::install_github("immunogenomics/presto", upgrade = "always")
   library(arrow)
   library(magick) 
   library(ggpubr)
+  library(dplyr)
   
-  library(kableExtra)
   library(rvest)
   
   library(ggrepel) 
@@ -172,9 +172,7 @@ remotes::install_github("immunogenomics/presto", upgrade = "always")
   library(Rfast2)
   library(deldir)
   library(igraph)
-  library(pheatmap)
   library(Giotto)
-  library(CellChat)
 
   set.seed(1234) ## for Reproducible
 }
@@ -252,9 +250,15 @@ DNA_col <- c("#ffe5cd","#F70373","#822E1CFF","#AA0DFEFF","#1CBE4FFF",
 ### Create Seurat spatial Objects
 
 ```r
-#data_path = "Path to the cell ranger binned outputs folder"
-#SampleName = "Your Sample Name"
-Object <- Load10X_Spatial(data.dir = data_path, bin.size = c(8, 16))
+data_path = "/data/shared/VisumHD/Mouse_Brain_binned_outputs/"
+
+## We will focus on the bin size 8 um
+list.files("/data/shared/VisumHD/Mouse_Brain_binned_outputs/square_008um/")
+
+Object <- Load10X_Spatial(data.dir = "/data/shared/VisumHD/Mouse_Brain_binned_outputs/square_008um/",
+                          assay = "Spatial.008um",
+                          filename="filtered_feature_bc_matrix.h5" )
+
 ```
 ### load 10X default graph cluster
 
@@ -265,8 +269,9 @@ we only load and demonstrate 8um here, feel free to try other bin size.
 DefaultAssay(Object) <- "Spatial.008um"
 Object_8um <- DietSeurat(Object,
                        assays = "Spatial.008um")
-projection_8um <- read.csv(paste0(data_path,"/binned_outputs/square_008um/analysis/clustering/gene_expression_graphclust/clusters.csv",sep=""), row.names = 1,stringsAsFactors=F,check.names = FALSE)
-cluster_8um <- read.csv(paste0(data_path,"/binned_outputs/square_008um/analysis/umap/gene_expression_2_components/projection.csv"), row.names = 1,stringsAsFactors=F,check.names = FALSE)
+
+projection_8um <- read.csv(paste0(data_path,"/square_008um/analysis/clustering/gene_expression_graphclust/clusters.csv",sep=""), row.names = 1,stringsAsFactors=F,check.names = FALSE)
+cluster_8um <- read.csv(paste0(data_path,"/square_008um/analysis/umap/gene_expression_2_components/projection.csv"), row.names = 1,stringsAsFactors=F,check.names = FALSE)
 projection_cluster_8um <- cbind(projection_8um,cluster_8um)
 #head(projection_cluster_8um)
 
@@ -334,15 +339,16 @@ Object_8um_filtered <- subset(
   subset = nFeature_Spatial.008um > 50 &
            nCount_Spatial.008um > 50) #& percent.mt < 20)
 
-## subset for 10k cell
-sampled_cells <- sample(Cells(Object_8um_filtered), size = 10000, replace = FALSE)
+## subset for 3k cell
+sampled_cells <- sample(Cells(Object_8um_filtered), size = 3000, replace = FALSE)
 Object_8um_filteredQ <- subset(Object_8um_filtered, cells = sampled_cells)
 
 ## standard seurat pre-processing like scRNA
 {
-Object_8um_filteredQ <- NormalizeData(Object_8um_filteredQ)
-Object_8um_filteredQ <- FindVariableFeatures(Object_8um_filteredQ,nfeatures = 2000)
-Object_8um_filteredQ <- ScaleData(Object_8um_filteredQ)
+#Object_8um_filteredQ <- NormalizeData(Object_8um_filteredQ)
+#Object_8um_filteredQ <- FindVariableFeatures(Object_8um_filteredQ,nfeatures = 2000)
+#Object_8um_filteredQ <- ScaleData(Object_8um_filteredQ)
+Object_8um_filteredQ <- SCTransform(Object_8um_filteredQ, assay = "Spatial.008um", verbose = FALSE)
 
 Object_8um_filteredQ <- RunPCA(Object_8um_filteredQ, verbose = FALSE)
 Object_8um_filteredQ <- RunUMAP(Object_8um_filteredQ, dims = 1:30, verbose = FALSE)
@@ -370,8 +376,6 @@ plot_grid(plot_grid(bin8_F_d,bin8_F_sd,ncol = 2),
 ### Check clustering with increased resolution
 
 ```r
-Object_8um_filteredQ <- RunUMAP(Object_8um_filteredQ, dims = 1:30, verbose = FALSE)
-Object_8um_filteredQ <- FindNeighbors(Object_8um_filteredQ, dims = 1:30, verbose = FALSE)
 Object_8um_filteredQ <- FindClusters(Object_8um_filteredQ, verbose = FALSE,resolution = 0.8)
 
 bin8_F_d <- DimPlot(Object_8um_filteredQ, label = TRUE)
@@ -460,6 +464,7 @@ We can infer some clusters that are unique to certain cell types:
 4. Broad neural genes are in every cluster
 
 #Other neuronal markers to explore yourself!
+```r
 # Granular cell types - Neurotransmitters
 #GABAergic neurons
 GABAergic_genes <- c("Slc32a1","Gabra1","Gad2","Galntl6", "Grip1", "Gbx1")
@@ -473,6 +478,7 @@ Dopa_genes <- c("Slc6a3", "Chrna6", "Gucy2c", "Aldh1a7", "Tdh")
 Sero_genes <- c("Slc6a4","Tph2") #not in this section
 #Noradrenergic neurons 
 Noradren_genes <- c("Slc6a2", "Dbh") #not in this section
+```
 
 Extra ways to plot your data for both clusters and gene features
 
@@ -487,9 +493,9 @@ p <- SpatialDimPlot(Object_8um_filteredQ,
 p
 
 ##Highlighting specific genes
-p1 <- SpatialFeaturePlot(MousebrainNEW, features = "Rorb",pt.size.factor = 10) + ggtitle("Rorb expression")
+p1 <- SpatialFeaturePlot(Object_8um_filteredQ, features = "Rorb",pt.size.factor = 10) + ggtitle("Rorb expression")
 
-p2 <- SpatialFeaturePlot(MousebrainNEW, features = "Hpca",pt.size.factor = 10) + ggtitle("Hpca expression")
+p2 <- SpatialFeaturePlot(Object_8um_filteredQ, features = "Hpca",pt.size.factor = 10) + ggtitle("Hpca expression")
 
 p1 | p2
 ```
@@ -497,7 +503,7 @@ p1 | p2
 <img width="1000" height="800" alt="Featurespatialplot_Mousebrain" src="https://github.com/user-attachments/assets/34e89018-0384-496e-b4b5-f72d86209bd1" />
 </details>
 
-## Spot Decomposition with RCTD
+## Spot Decomposition with RCTD (Don't RUN!!!)
 
 [Robust Cell Type Decomposition (RCTD)](https://www.nature.com/articles/s41587-021-00830-w) is a probabilistic method used to infer cell type composition in spatial transcriptomics data by mapping expression profiles to a single-cell RNA-seq reference. Each spatial bin is classified based on how confidently the model matches the expression to one or more cell types.
 
@@ -587,7 +593,7 @@ Moran’s I was used to identify genes with similar expression levels in neighbo
 
 ```r
 ## the FindSpatiallyVariableFeatures only working with SCT assay for now
-Object_8um_filteredQ <- SCTransform(Object_8um_filteredQ, assay = "Spatial.008um", verbose = FALSE)
+#Object_8um_filteredQ <- SCTransform(Object_8um_filteredQ, assay = "Spatial.008um", verbose = FALSE)
 
 Object_8um_filteredQ <- FindSpatiallyVariableFeatures(Object_8um_filteredQ, 
                                                       assay = "SCT",
@@ -595,7 +601,7 @@ Object_8um_filteredQ <- FindSpatiallyVariableFeatures(Object_8um_filteredQ,
                                                       selection.method = "moransi")
 
 SpatialFeaturePlot(Object_8um_filteredQ, 
-                   features = head(SpatiallyVariableFeatures(Object_8um_filteredQ, selection.method = "moransi"), 12),
+                   features = head(SpatiallyVariableFeatures(Object_8um_filteredQ, method = "moransi"), 12),
                    ncol = 4,  max.cutoff = "q95", pt.size.factor = 12)
 ```
 <img width="1000" height="800" alt="Screenshot 2026-05-20 at 3 06 58 PM" src="https://github.com/user-attachments/assets/5db74f57-d208-4674-a246-980f6f61397e" />
@@ -606,6 +612,7 @@ SpatialFeaturePlot(Object_8um_filteredQ,
 
 For more details, please refer to the paper - https://www.nature.com/articles/s41588-024-01664-3
 
+the BANKSY may take long time to run, we can skip this section by reading the processed object
 ```r
 ##Load the Libraries
 library(Banksy)
@@ -640,9 +647,12 @@ Banksyobject <- Banksy::clusterBanksy(Banksyobject, use_agf = TRUE, lambda = lam
 
 ## Put Banksy spatial domain information back into the Seurat Object for plotting and DE analysis
 Object_8um_filteredQ$Banksyclusters<-Banksyobject$clust_M1_lam0.2_k50_res1.2
+```
 
+
+```r
 ##Read in the Banksy Object
-Object_8um_filteredQ <- readRDS(paste(wd, SampleName,"_Banksy.rds",sep=""))
+Object_8um_filteredQ <- readRDS("/data/shared/VisumHD/Mousebrain_RCTD_NEWwithBANKSY.rds")
 
 p1<-SpatialDimPlot(Object_8um_filteredQ, label = F, repel = F,
                    group.by = c("CellType"),pt.size.factor = 10,
