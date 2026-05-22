@@ -783,7 +783,33 @@ A Delaunay-based network was used to connect each spot in the Visium HD data to 
 
 ```r
 ## convert seurat object for Giotto
-Object_8um_filteredQG<-seuratToGiottoV5(sobject =Object_8um_filteredQ, spatial_assay ="Spatial.008um")
+{
+find("seuratToGiottoV5")
+
+# Copy the installed function
+seuratToGiottoV5_fixed <- seuratToGiottoV5
+
+# View outdated calls
+grep(
+  pattern = "slot\\s*=",
+  x = deparse(body(seuratToGiottoV5_fixed)),
+  value = TRUE
+)
+
+# Replace slot = with layer =
+fn_txt <- paste(deparse(body(seuratToGiottoV5_fixed)), collapse = "\n")
+fn_txt <- gsub("slot\\s*=", "layer =", fn_txt)
+
+body(seuratToGiottoV5_fixed) <- parse(text = fn_txt)[[1]]
+environment(seuratToGiottoV5_fixed) <- environment(seuratToGiottoV5)
+
+}
+
+## for the Seurat V4
+# Object_8um_filteredQG<-seuratToGiottoV5(sobject =Object_8um_filteredQ, spatial_assay ="Spatial.008um")
+
+## for the Seurat V5
+Object_8um_filteredQG<-seuratToGiottoV5_fixed(sobject =Object_8um_filteredQ, spatial_assay ="Spatial.008um")
 
 ## Create Delaunay Network
 Object_8um_filteredQG <- createSpatialDelaunayNetwork(Object_8um_filteredQG)
@@ -827,25 +853,23 @@ Please refer to our published paper [Delineating copy number and clonal substruc
 For this analysis, we will use a human breast cancer OCT VisiumHD dataset
 ```r
 
-SampleName <- "BreastCancer_10X_FF_copykat_8um"
-#Read in the human breast cancer VisiumHD dataset 
-Object_8um_filteredQ <- readRDS("PATH_TO_BREAST_CANCER_DATASET")
+
 ## run copykat
 objectQS_cpk <- copykat(rawmat=Object_8um_filteredQ@assays$Spatial.008um$counts,
         ngene.chr=5,
         win.size=25,
         KS.cut=0.2, ##  segmentation parameter 0.05-0.15, Increasing KS.cut decreases sensitivity, i.e. less segments/breakpoints
         min.gene.per.cell = 50, ## min gene
-        sam.name=SampleName, distance="euclidean", n.cores=50)
+        sam.name="MouseBrain", distance="euclidean", n.cores=50)
 
-knitr::include_graphics(paste0(SampleName,"_copykat_heatmap.jpeg"))
+knitr::include_graphics("MouseBrain_copykat_heatmap.jpeg")
 ```
 ![image](https://github.com/user-attachments/assets/bde63e98-4fe2-4c18-ac88-329477048059)
 
 ### Cell Ploidy Mapping
 
 ```r
-ck <- read.table(paste(SampleName,"_copykat_prediction.txt",sep=""),header = T)
+ck <- read.table("MouseBrain_copykat_prediction.txt"),header = T)
 
 Object_8um_filteredQ@meta.data$CopyKat<-"Undefined"
 diploid<-ck[which((ck$copykat.pred=="diploid")|(ck$copykat.pred=="c1:low.confidence")),]
