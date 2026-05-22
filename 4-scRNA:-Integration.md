@@ -91,10 +91,7 @@ Data can be accessed in two ways.
 
 * [Data can be downloaded from dropbox to run locally.](https://www.dropbox.com/scl/fo/6ebc2334fkc3j1lqmr7jy/ABk2TAqlZtlZOY02Vyze9BM?rlkey=ruhzzd4xkdnuxqnttwj31nixp&st=2q8owiik&dl=0)
 
-* Data can be downloaded off the CSHL server
-```bash 
-scp -r [USER]@bamdev3.cshl.edu:/grid/singlecellcourse/home/mulqueen/integration_workshop/ ~/Downloads
-```
+* Data is also stored on the server we will be using in-person.
 
 ### 10X Flex on Human Breast Cell Atlas (HBCA) Sample 81R
 [Generated with the flex protocol.](https://www.10xgenomics.com/products/flex-gene-expression)
@@ -102,7 +99,7 @@ scp -r [USER]@bamdev3.cshl.edu:/grid/singlecellcourse/home/mulqueen/integration_
 Located here:
 
 ```bash
-~/Downloads/integration_workshop/BCMHBCA81R_10xfix/sample_filtered_feature_bc_matrix
+/data/shared/integration_rna/BCMHBCA81R_10xfix/sample_filtered_feature_bc_matrix
 ```
 
 ### 10X 3' RNA on Human Breast Cell Atlas (HBCA) Sample 81R
@@ -111,7 +108,7 @@ Located here:
 Located here:
 
 ```bash
-~/Downloads/integration_workshop/BCMHBCA81R_intron/filtered_feature_bc_matrix
+/data/shared/integration_rna/BCMHBCA81R_intron/filtered_feature_bc_matrix
 ```
 
 Because the data is going to go through similar preprocessing, we can write a function and use it twice. We'll walk through the processing again quickly, but this early section leans heavily on what you've already learned in the more general scRNA processing workshop.
@@ -147,8 +144,8 @@ Now lets read in and preprocess our flex and 3prime data!
 ```R
 #first we will set up our directories, these include the standard output files "barcodes.tsv.gz" "features.tsv.gz" "matrix.mtx.gz"
 
-threeprime_dir <- "/Users/rmulqueen/CSHL_Workshop/BCMHBCA81R_intron/filtered_feature_bc_matrix"
-BCMHBCA81Rflex_dir <- "/Users/rmulqueen/CSHL_Workshop/BCMHBCA81R_10xfix/sample_filtered_feature_bc_matrix"
+threeprime_dir <- "/data/shared/integration_rna/BCMHBCA81R_intron/filtered_feature_bc_matrix"
+BCMHBCA81Rflex_dir <- "/data/shared/integration_rna/BCMHBCA81R_10xfix/sample_filtered_feature_bc_matrix"
 
 list.files(threeprime_dir)
 list.files(BCMHBCA81Rflex_dir)
