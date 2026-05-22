@@ -122,12 +122,8 @@ copykat.test <- copykat(rawmat=exp.rawdata, id.type="S", ngene.chr=5, win.size=2
 go to the output_dir \
 you will find your result test_copykat_heatmap.jpeg
 <br />
-result without reference \
 <img width="1365" alt="image" src="https://github.com/user-attachments/assets/f55be0d1-df06-4cb3-b3da-1e82538c9362" />
 
-<br />
-result with reference \
-<img width="1371" alt="image" src="https://github.com/user-attachments/assets/68cc6d57-626f-49e2-9bba-b07274b375d3" /> 
  
 ```r
 #read copykat prediction
