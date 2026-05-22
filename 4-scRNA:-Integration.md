@@ -144,7 +144,7 @@ Now lets read in and preprocess our flex and 3prime data!
 ```R
 #first we will set up our directories, these include the standard output files "barcodes.tsv.gz" "features.tsv.gz" "matrix.mtx.gz"
 
-threeprime_dir <- "/data/shared/integration_rna/BCMHBCA81R_intron/filtered_feature_bc_matrix"
+BCMHBCA81R_3prime_dir <- "/data/shared/integration_rna/BCMHBCA81R_intron/filtered_feature_bc_matrix"
 BCMHBCA81Rflex_dir <- "/data/shared/integration_rna/BCMHBCA81R_10xfix/sample_filtered_feature_bc_matrix"
 
 list.files(threeprime_dir)
