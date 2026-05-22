@@ -122,12 +122,12 @@ copykat.test <- copykat(rawmat=exp.rawdata, id.type="S", ngene.chr=5, win.size=2
 go to the output_dir \
 you will find your result test_copykat_heatmap.jpeg
 <br />
-<img width="1365" alt="image" src="https://github.com/user-attachments/assets/f55be0d1-df06-4cb3-b3da-1e82538c9362" />
+<img width="1405" height="874" alt="image" src="https://github.com/user-attachments/assets/75462131-371c-4124-8308-55ce6ef93598" />
 
  
 ```r
 #read copykat prediction
-output_dir <- "/Path/to/your/folder/"  ######Or you can load the result from this path: "/grid/singlecellcourse/home/ruiye/copykat_no_reference"
+output_dir <- "/Path/to/your/folder/"  ######Or you can load the result from this path: "/data/shared/copykat/output"
 setwd(output_dir)
 library(Seurat)
 library(readr)
@@ -174,8 +174,6 @@ raw@meta.data$copykat_pred_default <- pred.test$copykat.pred[match(colnames(raw)
 table(raw$copykat_pred_default) ####sanity check whether results are assigned 
 
 #########visualize which cells are assigned to aneuploid cells on umap
-#######better to re-run RNA clustering first, you can read in a re-clustered object here: 
-raw <- read_rds("~/Downloads/workshop_data/seurat_obj_reclustered.rds") 
 
 DimPlot(raw,group.by = "copykat_pred_default")
  
