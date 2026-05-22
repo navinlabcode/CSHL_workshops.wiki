@@ -76,5 +76,4 @@ Thanks from the Navin lab team and hopefully it goes smoothly!!
 ## Our Teaching Assistant:
 | Xiang | Cole | Minsoo |
 | -- | -- | -- |
-| <img src="https://github.com/user-attachments/assets/66089da9-0d0d-4828-9681-8d89da5c9c67" alt="Xiang" width=100> | <img src="https://github.com/user-attachments/assets/c89d73d6-ca16-49d2-a697-b61c0a81e201" alt="Cole" width=100> |
- <img src="https://github.com/user-attachments/assets/a9bfc53d-2d25-4853-8450-7be1d43e2158" alt="Minsoo" width=100> |
+| <img src="https://github.com/user-attachments/assets/66089da9-0d0d-4828-9681-8d89da5c9c67" alt="Xiang" width=100> | <img src="https://github.com/user-attachments/assets/c89d73d6-ca16-49d2-a697-b61c0a81e201" alt="Cole" width=100> | <img src="https://github.com/user-attachments/assets/a9bfc53d-2d25-4853-8450-7be1d43e2158" alt="Minsoo" width=100> |
