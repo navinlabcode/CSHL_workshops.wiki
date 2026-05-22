@@ -3,13 +3,11 @@
 A major challenge for single cell RNA sequencing of human tumors is to distinguish cancer cells from non-malignant cell types, as well as the presence of multiple tumor subclones. Previous studies showed many tumor cells are aneuploid with a high extent of genomic alteration. CopyKAT and InferCNV are two computational tools to identify genome-wide copy number alterations in single cells, separate tumor cells from normal cells, and identify tumor subclones using high-throughput scRNA-seq data. The underlying logic for calculating DNA copy number events from RNAseq data is that gene expression levels of many adjacent genes can provide depth information to infer genomic copy number in that region. Both tools provide a copy number heatmap and aneuploid cell predictions in their results.
 
 
-## Installation
+## Installation for copykat and infercnv (we already have both installed)
 Install copykat in R studio
 ```r
 library("devtools")
 install_github("navinlabcode/copykat")
-install.packages("readr")
-BiocManager::install("ComplexHeatmap")
 ```
 Install inferCNV in R studio 
 pre-requisite: Install the [JAGS](https://sourceforge.net/projects/mcmc-jags/files/JAGS/4.x/) package. This can be installed for Mac, Windows, or Linux. Be sure to download and install the corresponding package matching your OS.)
@@ -22,7 +20,7 @@ pre-requisite: Install the [JAGS](https://sourceforge.net/projects/mcmc-jags/fil
 <br />
 
 
-## library packages
+## load packages
 ```r
 #basic
 library(devtools)
@@ -72,28 +70,17 @@ Finally, we cluster the single-cell copy number data to identify clonal subpopul
 ### step 1: prepare the readcount input file 
 The only input file that you need to prepare to run copykat is the raw gene expression matrix, with gene ids in rows and cell names in columns. The gene ids can be gene symbol or ensemble id. The matrix values are often the count of unique molecular identifier (UMI) from high throughput single cell RNAseq data. Early generation scRNAseq data may be summarized as TPM values or total read counts, which should also work. 
 
-option1.prepare from 10X output (we will skip this option for the workshop).
-```r
-data.path.to.cellranger.outs <-"your_sample/outs/filtered_feature_bc_matrix/"
-library(Seurat)
-library(readr)
-library(dplyr)
-raw <- Read10X(data.dir = data.path.to.cellranger.outs)
-raw <- CreateSeuratObject(counts = raw, project = "copycat.test", min.cells = 0, min.features = 0)
-exp.rawdata <- as.matrix(raw@assays$RNA@counts)
-exp.rawdata[1:5,1:5] #rownames: gene symbol; colnames: cell id
-```
-option2.prepare from processed seurat obejct.
+Prepare from processed seurat obejct.
 ```r
 input_dir = '/path/to/your/folder' ########create a new folder with any name you like
 dir.create(input_dir,recursive = T)
 setwd(input_dir)
-raw <- read_rds('~/Downloads/workshop_data/input_seu.rds')# data was from TNBC5 in Ruli Gao et al, NBT, 2021
+raw <- read_rds('/data/shared/copykat/input_seu.rds')# data was from TNBC5 in Ruli Gao et al, NBT, 2021
 ##########you can also practice for basic scRNA-seq preprocessing step with this object
 
 exp.rawdata <- as.matrix(raw@assays$RNA@counts)
 raw@meta.data$celltype %>% table()
-normal = rownames(raw@meta.data[raw@meta.data$celltype %in% c('Fibro', 'Mye', 'T'),]) #copykat can also take normal stromal cellname as reference
+##normal = rownames(raw@meta.data[raw@meta.data$celltype %in% c('Fibro', 'Mye', 'T'),]) #copykat can also take normal stromal cellname as reference
 ```
 
 ### step 2: run copykat
@@ -125,10 +112,6 @@ __n.cores=20__ (parallel computation)\
 
 ```r
 
-
-#with ref (you can practice with this command later by yourself)
-copykat.test <- copykat(rawmat=exp.rawdata, id.type="S", ngene.chr=5, win.size=25, KS.cut=0.1, LOW.DR=0.05, UP.DR=0.2, sam.name="test", distance <- "euclidean", norm.cell.names=normal, output.seg="FALSE", plot.genes="FALSE", genome="hg20",n.cores=4)
-
 #without ref (take ~10 min with 4 cores)
 copykat.test <- copykat(rawmat=exp.rawdata, id.type="S", ngene.chr=5, win.size=25, KS.cut=0.1, LOW.DR=0.05, UP.DR=0.2, sam.name="test", distance <- "euclidean", norm.cell.names="", output.seg="FALSE", plot.genes="FALSE", genome="hg20",n.cores=4)
 
@@ -148,12 +131,12 @@ result with reference \
  
 ```r
 #read copykat prediction
-output_dir <- "/Path/to/your/copykay_result/folder/"  ######Or you can load the result from this path: "/grid/singlecellcourse/home/ruiye/copykat_no_reference"
+output_dir <- "/Path/to/your/folder/"  ######Or you can load the result from this path: "/grid/singlecellcourse/home/ruiye/copykat_no_reference"
 setwd(output_dir)
 library(Seurat)
 library(readr)
 library(dplyr)
-pred.test <- read.table('~/Downloads/workshop_data/test_copykat_prediction.txt',header = T)
+pred.test <- read.table(paste0(input_dir,"/",test_copykat_prediction.txt),header = T)
 head(pred.test)
 dim(pred.test)
 table(pred.test$copykat.pred) 
@@ -268,9 +251,9 @@ chr_bar_COPYKAT <-
 annotation_df <- data.frame(rownames(expression_matrix_t))
 rownames(annotation_df) <- annotation_df$rownames.expression_matrix_t.
 
-annotation_df$copykay_predict <- pred.test$copykat.pred[match(rownames(annotation_df),pred.test$cell.names)] ###adding copykat prediction
+annotation_df$copykat_predict <- pred.test$copykat.pred[match(rownames(annotation_df),pred.test$cell.names)] ###adding copykat prediction
 annotation_df$celltype <- raw@meta.data$celltype[match(rownames(annotation_df),colnames(raw))] ######adding cell type info
-table(annotation_df$copykay_predict)
+table(annotation_df$copykat_predict)
 table(annotation_df$celltype)
 
 ht_mtx <- expression_matrix_t
@@ -278,14 +261,14 @@ ht_mtx <- expression_matrix_t
 mtx_srt <- annotation_df
 
 #######reorder cell by cell type, then by copykat result
-mtx_srt <- mtx_srt[order(mtx_srt$celltype,mtx_srt$copykay_predict),] 
+mtx_srt <- mtx_srt[order(mtx_srt$celltype,mtx_srt$copykat_predict),] 
 ht_mtx <- ht_mtx[rownames(mtx_srt),]
 
 #######prepare row annotations for the heatmap
-anno_mtx <- mtx_srt %>% dplyr::select(c("copykay_predict","celltype")) 
+anno_mtx <- mtx_srt %>% dplyr::select(c("copykat_predict","celltype")) 
 rownames(anno_mtx) <- NULL
 
-copykat_anno <- rowAnnotation(copykat_predict = anno_mtx$copykay_predict,col = list(copykat_predict = c("aneuploid"="red","diploid"="blue")))
+copykat_anno <- rowAnnotation(copykat_predict = anno_mtx$copykat_predict,col = list(copykat_predict = c("aneuploid"="red","diploid"="blue")))
 
 library(RColorBrewer)
 
@@ -295,7 +278,7 @@ celltype_anno <- rowAnnotation(celltype = anno_mtx$celltype,
 
 pdf("Copykat_ht_regeneraetd.pdf", height = 8, width = 8,useDingbats = F)
 ComplexHeatmap::Heatmap(as.matrix(ht_mtx), cluster_columns = FALSE, border = TRUE, cluster_rows = FALSE, show_row_dend = FALSE, 
-                        row_split = anno_mtx$copykay_predict,
+                        row_split = anno_mtx$copykat_predict,
                         name = "Log2(ratio)", show_row_names = F, show_column_names = F, row_title = paste0(nrow(ht_mtx), " single cells"),
                         use_raster = T, raster_quality = 5, col = circlize::colorRamp2(breaks = c(-0.5,0,0.5), c("dodgerblue3", "white", "firebrick3")),
                         top_annotation = chr_bar_COPYKAT, left_annotation = c(copykat_anno,celltype_anno))
@@ -322,15 +305,15 @@ fit <- cutree(hclust_avg, k = 10) ####here we get 10 clusters
 mtx_srt$hclust <- fit[match(rownames(mtx_srt),names(fit))]
 table(mtx_srt$hclust)
 ######reorder cells by hclust results
-mtx_srt <- mtx_srt[order(mtx_srt$hclust,mtx_srt$copykay_predict),] 
+mtx_srt <- mtx_srt[order(mtx_srt$hclust,mtx_srt$copykat_predict),] 
 ht_mtx_tumor <- ht_mtx_tumor[rownames(mtx_srt),]
 
 #######prepare for row annotations for the heatmap 
-anno_mtx <- mtx_srt %>% dplyr::select(c("copykay_predict","hclust")) 
+anno_mtx <- mtx_srt %>% dplyr::select(c("copykat_predict","hclust")) 
 rownames(anno_mtx) <- NULL
 anno_mtx$hclust <- paste0("group",anno_mtx$hclust)
 
-copykat_anno <- rowAnnotation(copykat_predict = anno_mtx$copykay_predict,col = list(copykat_predict = c("aneuploid"="red","diploid"="blue")))
+copykat_anno <- rowAnnotation(copykat_predict = anno_mtx$copykat_predict,col = list(copykat_predict = c("aneuploid"="red","diploid"="blue")))
 library(RColorBrewer)
 
 hclust_col <- setNames(brewer.pal(10,"Set3"),paste0("group",1:10))
