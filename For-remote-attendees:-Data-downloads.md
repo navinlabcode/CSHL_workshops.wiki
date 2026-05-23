@@ -9,16 +9,12 @@ input_dir <- "/data/shared/scRNA/GSM7500435_hbca_c126_filtered_feature_bc_matrix
 
 ## 2. scDNA: CopyKit
 
-```
-tumor <- readRDS("/grid/singlecellcourse/data/tutorials/scRNA/sample_obj.rds")
+Downloadable data set (sample_obj.rds) from [dropbox here.](https://www.dropbox.com/scl/fo/zevk1241bwzazxmdvldx8/AAQCNjaRIdIm_UZTxzcCrGw/scdna/sample_obj.rds?rlkey=kmx607yvthl17l02dsdcnpzck&st=3a5sxcpo&dl=0)
 
-```
 
 ## 3. scRNA Copy Number Inference
 
-```
-raw <- read_rds('/data/shared/copykat/input_seu.rds')# data was from TNBC5 in Ruli Gao et al, NBT, 2021
-```
+Downloadable data set (input_seu.rds) from [dropbox here.](https://www.dropbox.com/scl/fo/zevk1241bwzazxmdvldx8/AAQCNjaRIdIm_UZTxzcCrGw/scdna/sample_obj.rds?rlkey=kmx607yvthl17l02dsdcnpzck&st=3a5sxcpo&dl=0)
 
 
 ## 4. scRNA Integration
