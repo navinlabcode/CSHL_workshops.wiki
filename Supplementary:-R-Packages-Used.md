@@ -1,4 +1,4 @@
-1. Basic data handling
+# 1. Basic data handling
 ```R
 library(Matrix)
 library(matrixStats)
@@ -13,7 +13,7 @@ library(Rfast2)
 library(BiocNeighbors)
 ```
 
- 2. Plotting and visualization
+# 2. Plotting and visualization
 ```R
 library(ggplot2)
 library(grid)
@@ -28,7 +28,7 @@ library(fields)
 library(ComplexHeatmap)
 ```
 
-3. scRNA-seq analysis
+# 3. scRNA-seq analysis
 ```R
 library(Seurat)    ## 5.4.0
 library(SeuratWrappers)
@@ -38,7 +38,7 @@ library(presto)
 library(scCustomize)
 ```
 
-4. Spatial transcriptomics
+# 4. Spatial transcriptomics
 ```R
 library(Banksy)
 library(Giotto)
@@ -49,21 +49,22 @@ library(deldir)
 library(FNN)
 ```
 
-5. CNV inference
+# 5. CNV inference
 ```R
 library(copykat)
 library(copykit)
 library(infercnv)
 library(SpatialInferCNV)
 ```
-6. Integration / batch correction
+
+# 6. Integration / batch correction
 
 ```R 
 library(harmony)
 library(batchelor)
 ```
 
-7. Reference annotation
+# 7. Reference annotation
 ```R
 library(SingleR)  
 library(celldex)
@@ -72,7 +73,7 @@ library(Azimuth)
 library(AzimuthAPI)
 ```
 
-Additional Packages
+# Additional Packages
 ```R
 library(msigdbr)
 library(fgsea)
