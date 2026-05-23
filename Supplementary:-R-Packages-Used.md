@@ -1,3 +1,8 @@
+# Download Rstudio
+Download the appropriate desktop app and follow the setup instructions.
+
+https://posit.co/download/rstudio-desktop
+
 # 1. Basic data handling
 ```R
 library(Matrix)
