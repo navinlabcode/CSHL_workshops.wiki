@@ -260,16 +260,49 @@ mtcars
 as_tibble(mtcars)
 class(mtcars)
 
-dfA <- data.frame(
-	id = c(1:6), 
-	name = c("Rachel", "Monica", "Phoebe", "Joey", "Chandler", "Ross"),
-        LastName= c("Green", "Geller", "Buffay", "Tribbiani", "Bing", "Geller")
+students <- tibble(
+  Name = c("Amy", "Ben", "Cindy", "David", "Eric",
+           "Fiona", "Grace", "Henry", "Ivy", "Jack"),
+  Class = c("A", "A", "B", "B", "A",
+            "B", "A", "B", "A", "B"),
+  Score = c(95, 72, 88, 60, 77,
+            91, 84, 55, 68, 99),
+  StudyHours = c(10, 4, 8, 2, 5,
+                 9, 7, 1, 3, 12)
 )
-row.names(dfA)<-c("one","two","three","four","five","six")
-dfA
-> as.tibble(dfA)
-tblA <- as.tibble(dfA)
-tblA
+
+students
+
+students %>%
+  filter(Score > 80)
+
+students %>%
+  arrange(desc(Score))
+
+students %>%
+  select(Name, Score)
+
+students %>%
+  mutate(Pass = Score >= 70)
+
+students %>%
+  group_by(Class) %>%
+  summarise(
+    MeanScore = mean(Score)
+  )
+
+students %>%
+  filter(
+    StudyHours > 5,
+    Score > 80
+  )
+
+students %>%
+  ggplot(aes(x = StudyHours, y = Score)) +
+  geom_point(size = 4)
+
+students %>%
+  arrange(desc(StudyHours))
 ```
 
 ### Factors
