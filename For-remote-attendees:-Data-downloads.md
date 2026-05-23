@@ -3,9 +3,8 @@
 Note that paths will depend on your system, so initial data loading code blocks in each workshop need to be modified.
 
 ## 1. scRNA: Processing Basics Data download
-```
-input_dir <- "/data/shared/scRNA/GSM7500435_hbca_c126_filtered_feature_bc_matrix.h5"
-```
+Downloadable data set (GSM7500435_hbca_c126_filtered_feature_bc_matrix.h5) from [google drive here.](https://drive.google.com/file/d/1ffmTbt3qrQ54yks7UtWd0jWQqqGtrCVo/view?usp=drive_link)
+
 
 ## 2. scDNA: CopyKit
 
