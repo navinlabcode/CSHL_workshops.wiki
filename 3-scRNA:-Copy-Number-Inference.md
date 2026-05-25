@@ -393,7 +393,7 @@ system("cp /data/shared/copykat/hg38_gencode_v27.txt .")
 
 ### step3: perform infercnv operations to reveal cnv signal
 ```r
-out_dir="output" #######inferCNV result will be saved to this subfolder
+out_dir=input_dir #######inferCNV result will be saved to this subfolder
 
 #infercnv_obj = infercnv::run(infercnv_obj,
 #                             cutoff=0.1, # cutoff=1 works well for Smart-seq2, and cutoff=0.1 works well for 10x Genomics
