@@ -1,10 +1,5 @@
 CopyKit Workshop
 ================
-Nico Baudoin
-2026-05-24
-
-This workshop is adapted from a workshop developed by Dr. Junke (Kris)
-Wang
 
 ## Overview
 
