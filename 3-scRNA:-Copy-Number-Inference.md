@@ -415,7 +415,7 @@ out_dir=input_dir #######inferCNV result will be saved to this subfolder
 
 library(ComplexHeatmap)
 
-inferCNV_obj <- read_rds(paste0(input_dir,"/run.final.infercnv_obj"))
+inferCNV_obj <- read_rds("/data/shared/copykat/inferCNV_output/run.final.infercnv_obj")
 
 expression_matrix <- data.frame(inferCNV_obj@expr.data)
 expression_matrix[1:5,1:5]
@@ -459,7 +459,7 @@ chr_bar_inferCNV <-
     col = list(df = c("1" = "grey88", "2" = "black"))
   )
 
-annotation_infercnv <- read.delim(paste0(input_dir,"/infercnv.observation_groupings.txt"),sep = " ")
+annotation_infercnv <- read.delim("/data/shared/copykat/inferCNV_output/infercnv.observation_groupings.txt",sep = " ")
 
 annotation_df <- data.frame(rownames(expression_matrix_t))
 rownames(annotation_df) <- annotation_df$rownames.expression_matrix_t.
