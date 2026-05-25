@@ -356,7 +356,7 @@ setwd(input_dir)
   
 
 #####check the input file requirement here: https://github.com/broadinstitute/inferCNV/wiki/File-Definitions
-  
+raw <- read_rds('/data/shared/copykat/input_seu.rds')
 #count matrix
 exp.rawdata <- as.matrix(raw@assays$RNA@counts)
 write.table(exp.rawdata,'./input_count_matrix.txt',row.names = T,quote = F,sep = '\t')
@@ -371,38 +371,39 @@ write.table(anno, file="input_cell_annotation.txt", sep="\t", quote = FALSE, row
 #gene chromosomal position annotation dataframe
 ##common gene coordinates (hg19,hg38,mm10) can be found here: https://data.broadinstitute.org/Trinity/CTAT/cnv/
 ```
+system("cp /data/shared/copykat/hg38_gencode_v27.txt .")
 
 ### step 2: create an InferCNV object based on inputs
 ```r
 #########since inferCNV will take very long time to run (~45 min with 30 cores), we won't run it in the workshop. You can practice on your own. It is recommended to run it in terminal (bash)
-infercnv_obj = CreateInfercnvObject(raw_counts_matrix="input_count_matrix.txt", #####change the count matrix file name if you named it differently
-                                    annotations_file="input_cell_annotation.txt",
-                                    delim="\t",
-                                    gene_order_file="hg38_gencode_v27.txt",
-                                    ref_group_names="normal")
+#infercnv_obj = CreateInfercnvObject(raw_counts_matrix="input_count_matrix.txt", #####change the count matrix file name if you named it differently
+#                                    annotations_file="input_cell_annotation.txt",
+#                                    delim="\t",
+#                                    gene_order_file="hg38_gencode_v27.txt",
+#                                    ref_group_names="normal")
 
 #or run without ref (may have wrong prediction)
-infercnv_obj <- CreateInfercnvObject(raw_counts_matrix= 'input_count_matrix.txt',
-                                     annotations_file="input_cell_annotation.txt",
-                                     delim="\t",
-                                     gene_order_file="hg38_gencode_v27",
-                                     ref_group_names=NULL)
+#infercnv_obj <- CreateInfercnvObject(raw_counts_matrix= 'input_count_matrix.txt',
+#                                     annotations_file="input_cell_annotation.txt",
+#                                     delim="\t",
+#                                     gene_order_file="hg38_gencode_v27",
+#                                     ref_group_names=NULL)
 ```   
 
 ### step3: perform infercnv operations to reveal cnv signal
 ```r
 out_dir="output" #######inferCNV result will be saved to this subfolder
 
-infercnv_obj = infercnv::run(infercnv_obj,
-                             cutoff=0.1, # cutoff=1 works well for Smart-seq2, and cutoff=0.1 works well for 10x Genomics
-                             out_dir=out_dir, 
-                             cluster_by_groups=TRUE, 
-                             num_threads = 30,   
-                             plot_steps=FALSE,
-                             denoise=TRUE,
-                            
-                             HMM=TRUE
-                             )
+#infercnv_obj = infercnv::run(infercnv_obj,
+#                             cutoff=0.1, # cutoff=1 works well for Smart-seq2, and cutoff=0.1 works well for 10x Genomics
+#                             out_dir=out_dir, 
+#                             cluster_by_groups=TRUE, 
+#                             num_threads = 30,   
+#                             plot_steps=FALSE,
+#                             denoise=TRUE,
+#                            
+#                             HMM=TRUE
+#                             )
 
 
 ```        
@@ -413,7 +414,7 @@ infercnv_obj = infercnv::run(infercnv_obj,
 
 library(ComplexHeatmap)
 
-inferCNV_obj <- read_rds("~/Downloads/workshop_data/inferCNV_output/run.final.infercnv_obj")
+inferCNV_obj <- read_rds(paste0(input_dir,"/run.final.infercnv_obj"))
 
 expression_matrix <- data.frame(inferCNV_obj@expr.data)
 expression_matrix[1:5,1:5]
