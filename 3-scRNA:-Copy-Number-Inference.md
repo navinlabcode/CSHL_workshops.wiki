@@ -370,8 +370,9 @@ write.table(anno, file="input_cell_annotation.txt", sep="\t", quote = FALSE, row
   
 #gene chromosomal position annotation dataframe
 ##common gene coordinates (hg19,hg38,mm10) can be found here: https://data.broadinstitute.org/Trinity/CTAT/cnv/
-```
 system("cp /data/shared/copykat/hg38_gencode_v27.txt .")
+```
+
 
 ### step 2: create an InferCNV object based on inputs
 ```r
