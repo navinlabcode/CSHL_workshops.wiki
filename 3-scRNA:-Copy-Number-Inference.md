@@ -184,7 +184,7 @@ DimPlot(raw,group.by = "celltype")
 
 ```r
 #read copykat logratio matrix
-copykat_matrix <- read.delim("~/Downloads/workshop_data/test_copykat_CNA_results.txt")
+copykat_matrix <- read.delim(paste0(input_dir,"/test_copykat_CNA_results.txt"),header = T)
 copykat_matrix[1:5,1:5]; dim(copykat_matrix)
 ```
     ## chrom chrompos  abspos Tumor_ARTC26_AAACCCACAAGTATCC Tumor_ARTC26_AAACCCACATAGCACT
@@ -315,7 +315,7 @@ hclust_anno <- rowAnnotation(Hclust = anno_mtx$hclust,
                              col = list(Hclust = hclust_col))
 
 
-pdf("copykat_ht_reclustered.pdf", height = 8, width = 8,useDingbats = F)
+pdf("copykat_ht_reclustered_cancer_only.pdf", height = 8, width = 8,useDingbats = F)
 ComplexHeatmap::Heatmap(as.matrix(ht_mtx_tumor), cluster_columns = FALSE, border = TRUE, cluster_rows = FALSE, show_row_dend = FALSE, 
                         row_split = anno_mtx$hclust,
                         name = "Log2(ratio)", show_row_names = F, show_column_names = F, row_title = paste0(nrow(ht_mtx), " single cells"),
