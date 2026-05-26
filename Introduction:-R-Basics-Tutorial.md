@@ -312,35 +312,35 @@ For more information, please check https://www.geeksforgeeks.org/r-factors/?ref=
 
 Commands for creating R factors
 ```R
-VecA <- c("female", "male", "male", "female")
+VecA <- c("dog", "cat", "cat", "dog")
 VecA
-## [1] "female" "male"   "male"   "female"
+## [1] "dog" "cat"   "cat"   "dog"
 FacA <- factor(VecA)
 FacA
-## [1] female male   male   female
-## Levels: female male
+## [1] dog cat   cat   dog
+## Levels: dog cat
 
-FacB <- factor(c("female", "male", "male", "female"), levels = c("female", "transgender", "male"))
+FacB <- factor(c("dog", "cat", "cat", "dog"), levels = c("dog", "bunny", "cat"))
 FacB
-## [1] female male   male   female
-## Levels: female transgender male
+## [1] dog cat   cat   dog
+## Levels: dog bunny cat
 levels(FacB)
 ```
 Commands for accessing elements of a R factor
 ```R
-FacB <- factor(c("female", "male", "male", "female"))
+FacB <- factor(c("dog", "cat", "cat", "dog"))
 FacB[3]
-## [1] male
-## Levels: female male
+## [1] cat
+## Levels: dog cat
 ```
 Factors in data frames:
 ```R
 age <- c(40, 49, 48, 40, 67, 52, 53) 
 salary <- c(103200, 106200, 150200, 10606, 10390, 14070, 10220) 
-gender <- factor(c("male", "male", "transgender", "female", "male", "female", "transgender")) 
-employee<- data.frame(age, salary, gender) 
+pet <- factor(c("cat", "cat", "bunny", "dog", "cat", "dog", "bunny")) 
+employee<- data.frame(age, salary, pet) 
 print(employee) 
-print(is.factor(employee$gender))
+print(is.factor(employee$pet))
 ```
 
 # How to use loop in R
