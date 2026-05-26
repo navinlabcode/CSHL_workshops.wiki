@@ -45,7 +45,6 @@ Rules for making variables in R:
 NumA = 24                # Make a numeric variable NumA, and give it a value 24
 NumB = 37                # Make a numeric variable NumB, and give it a value 37
 NumA <- 24               # Assign value with arrow sign
-24   -> NumA             # Forward assignment
 NumA + NumB              # Sum two variables
 NumA - NumB              # Subtract two variables
 NumA * NumB              # Multiply two variables
