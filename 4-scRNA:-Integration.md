@@ -117,7 +117,7 @@ Data is from the 10x Genomics Cellranger preprocessing (v7.1) and is stored on t
 
 First lets load up all the packages we will need for this tutorial. These can be loaded at anytime, but it is generally good practice to maintain them at the top of an Rscript in case there are conflicts.
 
-```R
+```{r}
 #For plotting
 library(patchwork) #install.packages("patchwork")
 library(ggplot2) #install.packages("ggplot2")
@@ -141,13 +141,13 @@ options(future.globals.maxSize= 2000*1024^2)
 
 Now lets read in and preprocess our flex and 3prime data!
 
-```R
+```{r}
 #first we will set up our directories, these include the standard output files "barcodes.tsv.gz" "features.tsv.gz" "matrix.mtx.gz"
 
 BCMHBCA81R_3prime_dir <- "/data/shared/integration_rna/BCMHBCA81R_intron/filtered_feature_bc_matrix"
 BCMHBCA81Rflex_dir <- "/data/shared/integration_rna/BCMHBCA81R_10xfix/sample_filtered_feature_bc_matrix"
 
-list.files(threeprime_dir)
+list.files(BCMHBCA81R_3prime_dir)
 list.files(BCMHBCA81Rflex_dir)
 
 ```
@@ -181,9 +181,9 @@ For the sake of brevity, we will be using the pre-filtered output of cellranger.
 
 Lets start with our 3 prime data.
 
-```R
+```{r}
 threeprime_rna <- Read10X(
-  threeprime_dir, #use the 3 prime directory to look for files
+  BCMHBCA81R_3prime_dir, #use the 3 prime directory to look for files
   gene.column = 2, #gene names are in the 2nd column (10x standard)
   cell.column = 1, #cell IDs are in the 1st column (10x standard)
   unique.features = TRUE, #filter out any duplicate feature names
@@ -209,7 +209,7 @@ You may notice that in the creation of the Seurat object the @meta.data slot inc
 
 Lets get a sense of what this looks like currently.
 
-```R
+```{r}
 
 summary(threeprime@meta.data$nFeature_RNA)
 
@@ -217,7 +217,7 @@ summary(threeprime@meta.data$nFeature_RNA)
 
 Let's require that cells have over 1,000 genes transcribed, but less than 10,000. This will filter out those empty GEMs and remove potential duplicates as well.
 
-```R
+```{r}
 
 threeprime <- subset(threeprime, subset = nFeature_RNA > 1000 & nFeature_RNA < 10000) 
 
@@ -235,7 +235,7 @@ We want to whittle down those features to those with the most variance, because 
 Unlike in the first tutorial, we will do normalization and scaling more manually rather than using the SCTransform wrapper funciton. 
 
 
-```R
+```{r}
 
 threeprime <- NormalizeData(threeprime)
 
@@ -259,7 +259,7 @@ threeprime <- FindClusters(threeprime, resolution = 0.2) #define distance cut-of
 Now, we can visualize our high dimensional data on a 2D plot to get a sense of clusters and cell types.
 We'll use the first 10 PCs for clustering.
 
-```R
+```{r}
 
 threeprime <- RunUMAP(threeprime, dims = 1:30,reduction="pca",reduction.name = "umap.unintegrated") #perform umap/tsne to visualize cells and clusters
 
@@ -285,7 +285,7 @@ Lets set up our function with two arguments.
 * 'SeuratObj' is the initial seurat object that we can pass in
 * 'cluster_name' is the name we want to add to the data set (so we can tell flex cells apart from 3prime cells)
 
-```R
+```{r}
 
 # run standard analysis workflow
 initial_processing<-function(SeuratObj, cluster_name){
@@ -306,7 +306,7 @@ initial_processing<-function(SeuratObj, cluster_name){
 
 3prime first to test if we get the same output
 
-```R
+```{r}
 
 threeprime_rna_mat <- Read10X(BCMHBCA81R_3prime_dir, 
                               gene.column = 2, 
@@ -344,7 +344,7 @@ There are many resources to help with cell typing, particularly for 10x Genomics
 
 For our purposes, and since we are only working with few cells, lets stick to broader classifications from the Human Breast Cell Atlas and try to keep it around 1-4 markers for broad cell types.
 
-```R
+```{r}
 #refine cell typing with marker genes
 # Here is a named list of marker genes per cell type:
 hbca_markers <- list(
@@ -369,7 +369,7 @@ This will be useful in checking how well our different integration strategies pe
 
 threeprime chemistry cell types using dotplot of marker genes:
 
-```R
+```{r}
 
 dimplt<-DimPlot(threeprime,group.by=c("threeprime_clusters")) 
 
@@ -382,7 +382,7 @@ dimplt/dotplot
 ![integration_plot3](https://github.com/user-attachments/assets/72578d38-c1dc-402d-b75d-88afa7e7a3d6)
 
 
-```R
+```{r}
 
 threeprime <- RenameIdents(object = threeprime, 
                                "0" = "LumSec",
@@ -422,7 +422,7 @@ Lets repeat this with our flex chemistry now by using the same function for proc
 
 Flex chemistry assignment
 
-```R
+```{r}
 
 flex_rna_mat <- Read10X(BCMHBCA81Rflex_dir, 
                         gene.column = 2, 
@@ -477,7 +477,7 @@ Running the initial preprocessing will show the problem that we face, the data, 
 
 ## Plotting the merged data (prior to integration)
 
-```R
+```{r}
 
 #merge allthe data together without integrating
 
@@ -509,7 +509,7 @@ We can than use Seurat's IntegrateLayers function with a couple of different met
 
 Lets first downsample so we can run these integrations faster.
 
-```R
+```{r}
 
 #downsample works on the set identities so lets set them back to methods so we can evenly downsample
 table(merged_dat$orig.ident)
@@ -549,7 +549,7 @@ merged_dat <- IntegrateLayers(
 
 Lets define another function to speed things up. This one will cover UMAP projection and plotting.
 
-```R 
+```{r}
 
 #we're suppling the same seurat object each time, so no need to have that as an argument.
 #lets just have the reduction name (the integration strategy) as input.
@@ -582,7 +582,7 @@ In this case, our list is all the integration 'new.reduction' names, and the fun
 
 This means we are getting a list of plots returned.
 
-```R
+```{r}
 
 plt_list<-lapply(c("integrated.cca",
                   "integrated.rpca",
@@ -627,7 +627,7 @@ Lets see how it performs by wiping our labels off the FLEX data set and using ou
 
 Lets reload the flex and threeprime seurat objects before integration and see if we can transfer labels from one to the other.
 
-```R
+```{r}
 
 threeprime<-readRDS("threeprime.HBCA81R.seuratobj.rds")
 flex<-readRDS("flex.HBCA81R.seuratobj.rds")
@@ -689,7 +689,7 @@ Lets subset our data to just LumSec cells, then find the differences in markers 
 We'll be using the dplyr syntax to speed up some steps.
 Essentially '%>%' is a PIPE, it takes the output from one function and puts it into the input of the next.
 
-```R
+```{r}
 
 merged_dat[["RNA"]]<- JoinLayers(merged_dat[["RNA"]]) #first we want to join the layers, this is essentially adding the flex and threeprime rna counts matrices together
 
