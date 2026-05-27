@@ -976,7 +976,7 @@ hbca_filtered <- RenameIdents(object = hbca_filtered,
 
 
 # Plot the UMAP
-DimPlot(object = hbca_filtered, 
+plot_manual  <- DimPlot(object = hbca_filtered, 
         reduction = "umap", 
         label = TRUE,
         label.size = 6) + NoLegend()
