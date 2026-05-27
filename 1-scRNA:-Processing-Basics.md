@@ -948,7 +948,9 @@ DotPlot is a intuitive way of visualizing how feature expression changes across 
 
 ```{r}
 # Plot the hbca markers across clusters
-DotPlot(hbca_filtered,hbca_markers,cluster.idents = TRUE, group.by= "SCT_snn_res.0.1") +  RotatedAxis()
+DotPlot(hbca_filtered,
+        features =  unlist(hbca_markers, use.names = FALSE),
+        cluster.idents = TRUE, group.by= "SCT_snn_res.0.1") +  RotatedAxis()
 
 ```
 
