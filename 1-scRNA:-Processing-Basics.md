@@ -460,9 +460,9 @@ VlnPlot(hbca_filtered, features = c("nFeature_RNA", "nCount_RNA", "umi_gene_rati
 # visualize QC_ratio
 
 QC_ratio <- round(ncol(hbca_filtered)/ncol(hbca_raw) * 100, 2)
-
-flexdashboard::gauge(QC_ratio, min = 0, max = 100, symbol = "%", gaugeSectors(success = c(50, 100),
-    danger = c(0, 50)))
+QC_ratio
+#flexdashboard::gauge(QC_ratio, min = 0, max = 100, symbol = "%", gaugeSectors(success = c(50, 100),
+#    danger = c(0, 50)))
 ```
 
 
