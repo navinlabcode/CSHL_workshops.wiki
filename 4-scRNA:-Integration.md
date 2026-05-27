@@ -693,21 +693,23 @@ Essentially '%>%' is a PIPE, it takes the output from one function and puts it i
 
 merged_dat[["RNA"]]<- JoinLayers(merged_dat[["RNA"]]) #first we want to join the layers, this is essentially adding the flex and threeprime rna counts matrices together
 
-Idents(merged_dat) <- "celltype" #set the idents to celltype
+#lets set the method and cell type combined as the identity.
 
-lumsec.markers <- FindConservedMarkers(merged_dat, ident.1 = "LumSec", grouping.var = "orig.ident", verbose = FALSE) #find conserved 
+Idents(merged_dat) <- paste(merged_dat@meta.data$orig.ident,merged_dat@meta.data$celltype,sep="_") #set the idents to celltype
+
+lumsec.markers <- FindMarkers(merged_dat, ident.1 = "flex_LumSec", ident.2 = "threeprime_LumSec",verbose = FALSE) #find conserved 
 
 head(lumsec.markers)
 
 flex_enriched <- lumsec.markers %>% 
-                  filter(flex_avg_log2FC>0) %>% 
-                  mutate(logdiff = flex_pct.1-threeprime_pct.1) %>% 
+                  filter(avg_log2FC>0) %>% 
+                  mutate(logdiff = pct.1-pct.2) %>% 
                   slice_max(order_by=logdiff, n=10)
 
 threeprime_enriched <- lumsec.markers %>% 
-                  filter(threeprime_avg_log2FC>0) %>% 
-                  mutate(logdiff = threeprime_pct.1 - flex_pct.1) %>% 
-                  slice_max(order_by=logdiff, n=10)
+                  filter(avg_log2FC<0) %>% 
+                  mutate(logdiff = pct.1-pct.2) %>% 
+                  slice_min(order_by=logdiff, n=10)
       
 dat_sub<-subset(merged_dat,celltype=="LumSec")
 
