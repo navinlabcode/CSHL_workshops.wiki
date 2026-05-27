@@ -84,3 +84,7 @@ wget -c --progress=bar \
 unzip RawData/Xenium_Prime_Breast_Cancer_FFPE_outs.zip \
   -d RawData/Xenium_Prime_outs/
 ```
+
+The RDS files used in this Xenium session are available for online participants through the following link:
+
+[Download the RDS files from Dropbox](https://www.dropbox.com/scl/fo/skrujyu0hxhmyh5i8g5aa/ACAJL0_YdeOozmHtIalevpg?rlkey=ot7brma76k9tuorygycoyeibh&st=ndif3ubz&dl=0)
