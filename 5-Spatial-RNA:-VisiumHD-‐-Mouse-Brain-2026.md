@@ -250,12 +250,12 @@ DNA_col <- c("#ffe5cd","#F70373","#822E1CFF","#AA0DFEFF","#1CBE4FFF",
 ### Create Seurat spatial Objects
 
 ```r
-data_path = "/data/shared/VisumHD/Mouse_Brain_binned_outputs/"
+data_path = "/data/shared/VisiumHD/binned_outputs/"
 
 ## We will focus on the bin size 8 um
-list.files("/data/shared/VisumHD/Mouse_Brain_binned_outputs/square_008um/")
+list.files("/data/shared/VisiumHD/binned_outputs/square_008um/")
 
-Object <- Load10X_Spatial(data.dir = "/data/shared/VisumHD/Mouse_Brain_binned_outputs/square_008um/",
+Object <- Load10X_Spatial(data.dir = "/data/shared/VisiumHD/binned_outputs/square_008um/",
                           assay = "Spatial.008um",
                           filename="filtered_feature_bc_matrix.h5" )
 
