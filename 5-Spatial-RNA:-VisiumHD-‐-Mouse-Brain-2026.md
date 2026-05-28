@@ -295,7 +295,7 @@ p2<-SpatialDimPlot(Object,
 plot_grid(p1,p2,ncol=2)
 
 ```
-<img width="1000" height="800" alt="Spatialdimplot2bothresolutions" src="https://github.com/user-attachments/assets/1c5dbdcd-c3a8-45ff-9f93-ac99069652b6" />
+<img width="1000" height="600" alt="Spatialdimplot2bothresolutions" src="https://github.com/user-attachments/assets/1c5dbdcd-c3a8-45ff-9f93-ac99069652b6" />
 
 ### Let's dive into the analysis using 8um spots for this workshop
 
