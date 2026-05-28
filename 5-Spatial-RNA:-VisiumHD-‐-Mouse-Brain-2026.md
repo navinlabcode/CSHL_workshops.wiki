@@ -236,7 +236,7 @@ return(p2_8u_BF)
 }
 
 ## Custom color Palette for the workshop
-DNA_col <- c("#ffe5cd","#F70373","#822E1CFF","#AA0DFEFF","#1CBE4FFF",
+Color_palette_VisiumHD <- c("#ffe5cd","#F70373","#822E1CFF","#AA0DFEFF","#1CBE4FFF",
              "#ff89cc","#1CFFCEFF","#ed968c","#f35d36","#bbb1ff","#D3FC5E",
              "#7c4b73","#CD69C9","#31c7ba","#5f5c0b","#4d1da9","#f4d451","#d0ffb7","#239f6e","#1b80ad","#2F4F4F",
              "#acb1b4","#080000","#2ab2e5","#b97e45","#f03c2b","#daa9d9","#63ff55","#ebc2b9",
@@ -245,24 +245,61 @@ DNA_col <- c("#ffe5cd","#F70373","#822E1CFF","#AA0DFEFF","#1CBE4FFF",
  ```
 </details>
 
-## Data Preprocessing with Seurat 5.1
-
-### Create Seurat spatial Objects
+Data Preprocessing (Very similar to single cell RNAseq data or is it?!?)
 
 ```r
-data_path = "/data/shared/VisiumHD/binned_outputs/"
+data_path = "/data/shared/VisiumHD/"
 
-## We will focus on the bin size 8 um
-list.files("/data/shared/VisiumHD/binned_outputs/square_008um/")
+Object <- Load10X_Spatial(data.dir = "/data/shared/VisiumHD/", bin.size = c(8, 16))
 
-Object <- Load10X_Spatial(data.dir = "/data/shared/VisiumHD/binned_outputs/square_008um/",
-                          assay = "Spatial.008um",
-                          filename="filtered_feature_bc_matrix.h5" )
+Object
+
+names(Object@meta.data)
+
+#Taking default clusters from CellRanger pipeline and adding them into the rds object for 8um
+projection_8um <- read.csv(paste0(data_path,"/binned_outputs/square_008um/analysis/clustering/gene_expression_graphclust/clusters.csv",sep=""), row.names = 1,stringsAsFactors=F,check.names = FALSE)
+cluster_8um <- read.csv(paste0(data_path,"/binned_outputs/square_008um/analysis/umap/gene_expression_2_components/projection.csv"), row.names = 1,stringsAsFactors=F,check.names = FALSE)
+projection_cluster_8um <- cbind(projection_8um,cluster_8um)
+#head(projection_cluster_8um)
+
+Object@reductions$umap.8um <- CreateDimReducObject(embeddings = as.matrix(projection_cluster_8um[, c("UMAP-1", "UMAP-2")]),
+                                             key = "UMAP-", assay = DefaultAssay(Object))
+Object$default_10X_cluster.8um <- projection_cluster_8um$Cluster[match(colnames(Object), rownames(projection_cluster_8um))]
+
+#Change default assay to 16um!
+DefaultAssay(Object) <- "Spatial.016um"
+
+#Taking default clusters from CellRanger pipeline and adding them into the rds object for 16um
+projection_16um <- read.csv(paste0(data_path,"/binned_outputs/square_016um/analysis/clustering/gene_expression_graphclust/clusters.csv",sep=""), row.names = 1,stringsAsFactors=F,check.names = FALSE)
+cluster_16um <- read.csv(paste0(data_path,"/binned_outputs/square_016um/analysis/umap/gene_expression_2_components/projection.csv"), row.names = 1,stringsAsFactors=F,check.names = FALSE)
+projection_cluster_16um <- cbind(projection_16um,cluster_16um)
+
+Object@reductions$umap.16um <- CreateDimReducObject(embeddings = as.matrix(projection_cluster_16um[, c("UMAP-1", "UMAP-2")]),key = "UMAP-", assay = DefaultAssay(Object))
+Object$default_10X_cluster.16um <- projection_cluster_16um$Cluster[match(colnames(Object),rownames(projection_cluster_16um))]
+
+#Plotting both 
+p1<-SpatialDimPlot(Object, 
+               label = F, repel = F,  
+               pt.size.factor = 1.5, 
+               image.alpha = 0.6,
+               stroke = 0.01,
+               group.by = c("default_10X_cluster.8um"))
+
+p2<-SpatialDimPlot(Object, 
+               label = F, repel = F,  
+               pt.size.factor = 1.5, 
+               image.alpha = 0.6,
+               stroke = 0.01,
+               group.by = c("default_10X_cluster.16um"))
+
+plot_grid(p1,p2,ncol=2)
 
 ```
-### load 10X default graph cluster
+<img width="1000" height="800" alt="Spatialdimplot2bothresolutions" src="https://github.com/user-attachments/assets/1c5dbdcd-c3a8-45ff-9f93-ac99069652b6" />
 
-we only load and demonstrate 8um here, feel free to try other bin size.
+### Let's dive into the analysis using 8um spots for this workshop
+
+For the workshop we will use 8um spots
 
 ```r
 ## split into 8 um and load 10X umap and cluster
@@ -308,14 +345,14 @@ bin8_bin_ncount <- ggplot(Object_8um@meta.data, aes(x = nCount_Spatial.008um)) +
   #ylim(0,100000) +
   geom_histogram(binwidth = 10, fill = "steelblue", color = "black") +
   labs(x = "nCount_Spatial.008um",
-       y = "Cell Count") + theme_minimal()
+       y = "Spot Count") + theme_minimal()
 
 bin8_bin_nFeature <- ggplot(Object_8um@meta.data, aes(x = nFeature_Spatial.008um)) +
   xlim(0,500) + 
   #ylim(0,100000) +
   geom_histogram(binwidth = 10, fill = "steelblue", color = "black") +
   labs(x = "nFeature_Spatial.008um",
-       y = "Cell Count") + theme_minimal()
+       y = "Spot Count") + theme_minimal()
 
 Bin8_cellViability4 <-ggplot(Object_8um@meta.data,aes(x=percent.mt))+stat_ecdf(aes(colour=orig.ident))+ scale_x_continuous(name = "percent.Mitochondrial",breaks=seq(0,100,10),limits=c(0,100))+theme_bw()+ylab("The percentage of bins")+ theme(legend.position="none")
 
@@ -326,7 +363,7 @@ Bin8_S_Feature <- SpatialFeaturePlot(Object_8um, features = c("nFeature_Spatial.
 
 plot_grid(Bin8_QC,Bin8_Feature,Bin8_S_Feature,ncol=1)
 ```
-<img width="1000" height="800" alt="plot2" src="https://github.com/user-attachments/assets/d876e6a1-ab83-4e58-8c6c-b887cea8c87b" />
+<img width="1000" height="800" alt="QCplot2_NEWwithSpotcount" src="https://github.com/user-attachments/assets/a3f9685e-47d6-49d3-8643-65d1d58a4c16" />
 
 ### Filtering criterion for 8um Bin
 
@@ -339,16 +376,18 @@ Object_8um_filtered <- subset(
   subset = nFeature_Spatial.008um > 50 &
            nCount_Spatial.008um > 50) #& percent.mt < 20)
 
-## subset for 3k cell
-sampled_cells <- sample(Cells(Object_8um_filtered), size = 3000, replace = FALSE)
+## subset for 10k cell
+sampled_cells <- sample(Cells(Object_8um_filtered), size = 10000, replace = FALSE)
 Object_8um_filteredQ <- subset(Object_8um_filtered, cells = sampled_cells)
+
+#rm(Object_8um, Object_8um_filtered)
 
 ## standard seurat pre-processing like scRNA
 {
-#Object_8um_filteredQ <- NormalizeData(Object_8um_filteredQ)
-#Object_8um_filteredQ <- FindVariableFeatures(Object_8um_filteredQ,nfeatures = 2000)
-#Object_8um_filteredQ <- ScaleData(Object_8um_filteredQ)
-Object_8um_filteredQ <- SCTransform(Object_8um_filteredQ, assay = "Spatial.008um", verbose = FALSE)
+Object_8um_filteredQ <- NormalizeData(Object_8um_filteredQ)
+Object_8um_filteredQ <- FindVariableFeatures(Object_8um_filteredQ,nfeatures = 2000)
+Object_8um_filteredQ <- ScaleData(Object_8um_filteredQ)
+#Object_8um_filteredQ <- SCTransform(Object_8um_filteredQ, assay = "Spatial.008um", verbose = FALSE)
 
 Object_8um_filteredQ <- RunPCA(Object_8um_filteredQ, verbose = FALSE)
 Object_8um_filteredQ <- RunUMAP(Object_8um_filteredQ, dims = 1:30, verbose = FALSE)
@@ -514,6 +553,10 @@ For the current mouse brain tissue VisiumHD data, we will utilize a single-cell 
 reference_path <- paste("THE_PATH_TO_THE_REFERENCEscRNAseqdataset_rds") 
 reference <- readRDS(reference_path) #Read the mouse brain dataset - allen_scRNAseq_ref.rds
 
+#Examine the reference dataset
+reference
+names(reference@meta.data)
+
 ### Create the RCTD reference object (for mouse scRNAseq data)
 Idents(reference) <- "subclass_label"
 counts <- reference[["RNA"]]$counts
@@ -523,8 +566,11 @@ levels(cluster) <- gsub("/", "-", levels(cluster))
 cluster <- droplevels(cluster)
 reference <- Reference(counts, cluster, nUMI)
 
+#Examine what is reference now
+str(reference)
+
 ## prepare the query 
-counts_hd <- GetAssayData(Object_8um_filteredQ, slot = "counts")
+counts_hd <- GetAssayData(Object_8um_filteredQ, layer = "counts")
 cortex_cells_hd <- colnames(Object_8um_filteredQ)
 coords <- GetTissueCoordinates(Object_8um_filteredQ)[cortex_cells_hd, 1:2]
 query <- SpatialRNA(coords, counts_hd, colSums(counts_hd))
@@ -541,6 +587,8 @@ Object_8um_filteredQ$RCTD_CellType[is.na(Object_8um_filteredQ$RCTD_CellType)] <-
 ## Skip waiting time by load pre-run rds object
 Object_8um_filteredQ <- readRDS(paste(wd, SampleName,"_RCTDNew.rds",sep=""))
 ```
+Let's plot the RCTD results!
+
 ```r
 ## cell type
 Idents(Object_8um_filteredQ) <- "RCTD_CellType"
@@ -553,9 +601,9 @@ other_levels_8 <- setdiff(current_levels_8, unknown_levels_8)
 new_levels_8 <- c(other_levels_8, unknown_levels_8)
 Object_8um_filteredQ$RCTD_CellType <- factor(celltypes_8, levels = new_levels_8)
 
-Bin8_RCTD_celltype_VP <- VlnPlot(Object_8um_filteredQ, features = c("nCount_Spatial.008um"), group.by = "RCTD_CellType",pt.size = 0, log = TRUE, cols = DNA_col) + NoLegend()
+Bin8_RCTD_celltype_VP <- VlnPlot(Object_8um_filteredQ, features = c("nCount_Spatial.008um"), group.by = "RCTD_CellType",pt.size = 0, log = TRUE, cols = Color_palette_VisiumHD) + NoLegend()
 
-Bin8_RCTD_dimplot_celltype <- DimPlot(Object_8um_filteredQ, reduction = "umap",pt.size = 1 , group.by = c("RCTD_CellType"), cols = DNA_col, ncol = 1) + ggtitle("UMAP of RCTD clustering")
+Bin8_RCTD_dimplot_celltype <- DimPlot(Object_8um_filteredQ, reduction = "umap",pt.size = 1 , group.by = c("RCTD_CellType"), cols = Color_palette_VisiumHD, ncol = 1) + ggtitle("UMAP of RCTD clustering")
 
 ## cluster markers
 bin8_celltye_markers <- FindAllMarkers(Object_8um_filteredQ, only.pos = TRUE)
@@ -572,7 +620,7 @@ Bin8_RCTD_CellType_DP <- SpatialDimPlot(Object_8um_filteredQ, label = F, repel =
                                         pt.size.factor = 10, 
                                         image.alpha = 0.5,
                                         stroke = 0.1)  + 
-                                        scale_fill_manual(values = DNA_col)
+                                        scale_fill_manual(values = Color_palette_VisiumHD)
 
 Bin8_RCTD_CellType_ALL <- plot_grid(Bin8_RCTD_celltype_VP,
                                     bin8_CT_Heat,
@@ -630,6 +678,8 @@ coords <- GetTissueCoordinates(Object_8um_filteredQ)
 coords<-coords[,-3]
 Banksyobject <- SpatialExperiment(assay = list(counts = gcm1), spatialCoords = as.matrix(coords))
 
+#Examine the Banksy object
+
 ## Do basic normalization necessary for running Banksy
 Banksyobject <- computeLibraryFactors(Banksyobject)
 aname <- "normcounts"
@@ -648,7 +698,7 @@ Banksyobject <- Banksy::clusterBanksy(Banksyobject, use_agf = TRUE, lambda = lam
 ## Put Banksy spatial domain information back into the Seurat Object for plotting and DE analysis
 Object_8um_filteredQ$Banksyclusters<-Banksyobject$clust_M1_lam0.2_k50_res1.2
 ```
-
+Let's plot BANKSY spatial niche results
 
 ```r
 ##Read in the Banksy Object
@@ -657,18 +707,20 @@ Object_8um_filteredQ <- readRDS("/data/shared/VisumHD/Mousebrain_RCTD_NEWwithBAN
 p1<-SpatialDimPlot(Object_8um_filteredQ, label = F, repel = F,
                    group.by = c("CellType"),pt.size.factor = 10,
                    image.alpha = 0.5,stroke = 0.1) +
-  scale_fill_manual(values = DNA_col) +
+  scale_fill_manual(values = Color_palette_VisiumHD) +
   theme(plot.margin = margin(0.2, 0.2, 0.2, 0.2), aspect.ratio = 1)
 
 p2<-SpatialDimPlot(Object_8um_filteredQ, label = F, repel = F,
                    group.by = c("Banksyclusters"),pt.size.factor = 10,
                    image.alpha = 0.5,stroke = 0.1) +
-  scale_fill_manual(values = DNA_col) +
+  scale_fill_manual(values = Color_palette_VisiumHD) +
   theme(plot.margin = margin(0.2, 0.2, 0.2, 0.2), aspect.ratio = 1)
 
 plot_grid(p1,p2)
 
 ## Calculate how many different cell types are present in each spatial domain
+
+library(data.table)
 df_m<-dcast(data=data.table(Object_8um_filteredQ@meta.data),
 Banksyclusters ~ RCTD_CellType,
 fun.aggregate = length,
@@ -685,7 +737,7 @@ geom_bar(stat = "identity", position = "fill") +
 theme_minimal() +
 labs(x = "Banksy_clusters", y = "Proportion", fill = "variable") +
 theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
-scale_fill_manual(values = DNA_col)
+scale_fill_manual(values = Color_palette_VisiumHD)
 Cell_type_Bar
 
 ```
@@ -708,8 +760,10 @@ library(fgsea)
 Object_8um_filteredQ[["RNA"]] <- Object_8um_filteredQ[["Spatial.008um"]]
 DefaultAssay(Object_8um_filteredQ)<-"RNA"
 
+#Convert Seurat to SinglecellExperiment
+Object_8um_filtered_sce<-as.SingleCellExperiment(Object_8um_filteredQ)
 #We calculate DE genes to calculate weights for gene set enrichments
-Mousebrain.genes <- wilcoxauc(Object_8um_filteredQ, 'RCTD_CellType')
+Mousebrain.genes <- wilcoxauc(Object_8um_filtered_sce, 'RCTD_CellType')
 
 #Now we can subset to our particular cell of interest e.g. let's use Car3 cells that are a major subclass of glutamatergic excitatory, intratelencephalic (IT) projection neurons associated with sensory perceptions and behavioral functions
 Car3.genes<- Mousebrain.genes %>%
@@ -827,7 +881,7 @@ spatPlot2D(
 
 ## Neighborhood Enrichment Analysis
 
-Neighborhood Enrichment Analysis using a Delaunay-based network was used to study how different cell types are positioned near each other in Visium HD data. By comparing real cell–cell interactions to random patterns, we identified which cell types tend to cluster together or stay apart. These spatial patterns help reveal immune infiltration, stromal changes, and cell communication in the tumor microenvironment.
+Neighborhood Enrichment Analysis using a Delaunay-based network was used to study how different cell types are positioned near each other in Visium HD data. By comparing real cell–cell interactions to random patterns, we identified which cell types tend to cluster together or stay apart. These spatial patterns help reveal unique communicating patterns of the neurons and supportive cells in the highly organized brain structure. In tumors, this can help identify tumor cell proximities and cell communication in the tumor microenvironment e.g. with tumor infiltrating immune cells.
 
 ```r
 Object_8um_filteredQG_Enrich <- cellProximityEnrichment(
