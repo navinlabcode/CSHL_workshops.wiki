@@ -332,7 +332,7 @@ plot_grid(p1_8u,p2_8u,ncol=1)
 
 rm(Object)
 ```
-<img width="1000" height="800" alt="plot1" src="https://github.com/user-attachments/assets/6275bc2b-9323-4e22-97c1-bf64a88706dd" />
+<img width="1000" height="1200" alt="plot1" src="https://github.com/user-attachments/assets/6275bc2b-9323-4e22-97c1-bf64a88706dd" />
 
 ### QC metrics Visualization in 8 um Bin
 
