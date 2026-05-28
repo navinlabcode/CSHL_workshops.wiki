@@ -100,8 +100,9 @@ curl -O https://cf.10xgenomics.com/samples/spatial-exp/3.0.0/Visium_HD_Mouse_Bra
 curl -O https://cf.10xgenomics.com/samples/spatial-exp/3.0.0/Visium_HD_Mouse_Brain/Visium_HD_Mouse_Brain_spatial.tar.gz
 curl -O https://cf.10xgenomics.com/samples/spatial-exp/3.0.0/Visium_HD_Mouse_Brain/Visium_HD_Mouse_Brain_binned_outputs.tar.gz
 ## unzip
-tar -xvf Visium_HD_FF_Human_Breast_Cancer_spatial.tar.gz
-tar -xvf Visium_HD_FF_Human_Breast_Cancer_binned_outputs.tar.gz
+tar -xvf Visium_HD_Mouse_Brain_spatial.tar.gz
+tar -xvf Visium_HD_Mouse_Brain_binned_outputs.tar.gz
+
 ```
 
 Just a quick overview of the data, check **cloupe** with [Loupe Browser 8.1.2](https://www.10xgenomics.com/support/software/loupe-browser/downloads)
