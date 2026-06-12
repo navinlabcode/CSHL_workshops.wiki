@@ -1,6 +1,6 @@
 # Visium HD Spatial Gene Expression (10x Genomics)
 
-The **Visium HD Spatial Gene Expression** platform offers **whole-transcriptome** spatial profiling at **single-cell resolution**. 
+The **Visium HD Spatial Gene Expression** platform offers **whole-transcriptome** spatial profiling at **2um resolution**. 
 Below is a concise summary of the key features and benefits.
 
 ![image](https://github.com/user-attachments/assets/944b8fe5-cd87-41c7-8c6a-98fed89b6691)
