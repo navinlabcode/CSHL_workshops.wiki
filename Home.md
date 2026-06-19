@@ -6,18 +6,18 @@ Here are the list of workshops we will be covering:
 
 | Workshop | Instructors |
 | :--- | :--- |
-| [1 scDNA Analysis: CopyKit](https://github.com/navinlabcode/CSHL_workshops/wiki/1-scDNA:-CopyKit) | Nico Boudoin |
-| [2 scRNA: Processing Basics](https://github.com/navinlabcode/CSHL_workshops/wiki/2-scRNA:-Processing-Basics) |Chenling Tang |
-| [3 scRNA: Copy Number Inference](https://github.com/navinlabcode/CSHL_workshops/wiki/3-scRNA:-Copy-Number-Inference)| Rui Ye |
-| [4 Spatial RNA: VisiumHD](https://github.com/navinlabcode/CSHL_workshops/wiki/4-Spatial-RNA:-VisiumHD-%E2%80%90-Mouse-Brain-2026) | Aatish Thennavan | 
+| [1 scDNA Analysis: CopyKit](https://github.com/navinlabcode/CSHL_workshops/wiki/1-scDNA:-CopyKit) | Nico Baudoin |
+| [2 scRNA: Processing Basics](https://github.com/navinlabcode/CSHL_workshops/wiki/2-scRNA:-Processing-Basics) | Yun Yan |
+| [3 scRNA: Copy Number Inference](https://github.com/navinlabcode/CSHL_workshops/wiki/3-scRNA:-Copy-Number-Inference)| Nico Baudoin/Yun Yan |
+| [4 Spatial RNA: VisiumHD](https://github.com/navinlabcode/CSHL_workshops/wiki/4-Spatial-RNA:-VisiumHD-%E2%80%90-Mouse-Brain-2026) | Ping Xu | 
 | [5 scRNA: Integration](https://github.com/navinlabcode/CSHL_workshops/wiki/5-scRNA:-Integration)| Ryan Mulqueen |
-| [6 Spatial RNA: Xenium](https://github.com/navinlabcode/CSHL_workshops/wiki/6.-Xenium-(5K)-in-situ) | Ping Xu |
+| [6 Spatial RNA: Xenium](https://github.com/navinlabcode/CSHL_workshops/wiki/6.-Xenium-(5K)-in-situ) | Aatish Thennavan |
 
 | Lecture | Instructors |
 | :--- | :--- |
 | [Single Cell Genomics Overview](https://github.com/user-attachments/files/21048226/SIngle_cell_genomics_NAVIN_short_2025.pdf) | Nick Navin |
 | [Introduction to Spatial Transcriptomics](https://www.dropbox.com/scl/fi/ndr4xt8rs5c1vlnpu7cuz/Spatial-Sequencing-Lecture-CSHL-2025_mod.pdf?rlkey=7r7ov2qd55ob7xs30dj1kpy4z&st=zt273vxq&dl=0) | Aatish Thennavan |
-| [scDNA data analysis using CopyKit](https://www.dropbox.com/scl/fi/xsd8n64qav7mow1yqurzj/CSHL_copykit.pdf?rlkey=e8ceum5ub2s44klkqmm0dsqgv&dl=0) | Kris Wang |
+| [scDNA data analysis using CopyKit](https://www.dropbox.com/scl/fi/xsd8n64qav7mow1yqurzj/CSHL_copykit.pdf?rlkey=e8ceum5ub2s44klkqmm0dsqgv&dl=0) | Nico Baudoin |
 
 <!--
 
