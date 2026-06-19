@@ -1,8 +1,6 @@
-## Welcome to the 2026 Single Cell and Spatial Omics Workshop!
+## Welcome to the 2026 CSHL Single Cell and Spatial Omics Data Analysis Workshops!
 
-Below is our schedule for the next three days:
-
-<img width="900" height="1000" alt="image" src="https://github.com/user-attachments/assets/2f51c847-56a6-42fe-b023-512befa0c2b6" />
+<img width="1024" height="300" alt="cshl_logo" src="https://github.com/user-attachments/assets/35eb94e0-54d9-49eb-b789-4cf36988de6b" />
 
 Here are the list of workshops we will be covering:
 
