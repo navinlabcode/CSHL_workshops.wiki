@@ -6,11 +6,11 @@ Here are the list of workshops we will be covering:
 
 | Workshop | Instructors |
 | :--- | :--- |
-| [1 scRNA: Processing Basics](https://github.com/navinlabcode/CSHL_workshops/wiki/1-scRNA:-Processing-Basics) |Chenling Tang |
-| [2 scDNA: CopyKit](https://github.com/navinlabcode/CSHL_workshops/wiki/2-scDNA:-CopyKit) | Nico Boudoin |
+| [1 scDNA Analysis: CopyKit](https://github.com/navinlabcode/CSHL_workshops/wiki/1-scDNA:-CopyKit) | Nico Boudoin |
+| [2 scRNA: Processing Basics](https://github.com/navinlabcode/CSHL_workshops/wiki/2-scRNA:-Processing-Basics) |Chenling Tang |
 | [3 scRNA: Copy Number Inference](https://github.com/navinlabcode/CSHL_workshops/wiki/3-scRNA:-Copy-Number-Inference)| Rui Ye |
-| [4 scRNA: Integration](https://github.com/navinlabcode/CSHL_workshops/wiki/4-scRNA:-Integration)| Ryan Mulqueen |
-| [5 Spatial RNA: VisiumHD](https://github.com/navinlabcode/CSHL_workshops/wiki/5-Spatial-RNA:-VisiumHD-%E2%80%90-Mouse-Brain-2026) | Aatish Thennavan | 
+| [4 Spatial RNA: VisiumHD](https://github.com/navinlabcode/CSHL_workshops/wiki/4-Spatial-RNA:-VisiumHD-%E2%80%90-Mouse-Brain-2026) | Aatish Thennavan | 
+| [5 scRNA: Integration](https://github.com/navinlabcode/CSHL_workshops/wiki/5-scRNA:-Integration)| Ryan Mulqueen |
 | [6 Spatial RNA: Xenium](https://github.com/navinlabcode/CSHL_workshops/wiki/6.-Xenium-(5K)-in-situ) | Ping Xu |
 
 | Lecture | Instructors |
