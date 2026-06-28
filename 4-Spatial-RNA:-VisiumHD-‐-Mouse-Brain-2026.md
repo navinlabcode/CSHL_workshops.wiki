@@ -47,11 +47,11 @@ Below is a concise summary of the key features and benefits.
 
 ![image](https://github.com/user-attachments/assets/991c5d21-71b2-49a4-a20e-165cbe280058)
 
-| Feature               | Visium HD                                         | Visium (Standard)                              |
-|-----------------------|--------------------------------------------------|------------------------------------------------|
-| **Spatial Resolution**| 2 × 2 µm barcoded squares (~10 million features) | 55 µm diameter spots (~5,000 features)         |
-| **Sample Types**      | FFPE, fresh frozen, fixed frozen                 | Fresh frozen (v1), FFPE (v2 with CytAssist)    |
-| **Data Analysis**     | High-resolution, single-cell level               | Lower resolution, may need scRNA-seq integration |
+| Feature | Visium (Standard) | Visium HD |
+|---|---|---|
+| **Spatial Resolution** | 55 µm diameter spots (~5,000 features) | 2 × 2 µm barcoded squares (~10 million features) |
+| **Sample Types** | Fresh frozen (v1), FFPE (v2 with CytAssist) | FFPE, fresh frozen, fixed frozen |
+| **Data Analysis** | Lower resolution, may need scRNA-seq integration | High-resolution, single-cell level |
 
 
 ## Choosing the Right Bin Size in Visium HD: Implications from Human Cell Size
