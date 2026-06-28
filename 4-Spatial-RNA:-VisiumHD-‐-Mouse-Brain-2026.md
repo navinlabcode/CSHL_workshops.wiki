@@ -82,9 +82,8 @@ The bin size determines how raw 2 µm pixel data are aggregated spatially. Cho
 
 
 -----------------------------------
-## Data Downloads
+## Data
 
-Before starting this tutorial, please making sure to downloaded/find VisiumHD output.
 
 In this tutorial, we will use one of 10X public datasets, [**Mouse brain tissue (Formalin fixed paraffin embedded)**](https://www.10xgenomics.com/datasets/visium-hd-cytassist-gene-expression-libraries-of-mouse-brain-he). 
 
