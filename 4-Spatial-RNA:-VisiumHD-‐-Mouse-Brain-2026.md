@@ -70,7 +70,7 @@ The bin size determines how raw 2 µm pixel data are aggregated spatially. Cho
 
 >  **Smaller bins** often have **lower total UMI counts (`nCount`)** and **fewer detected genes (`nFeature`)**, which can pose challenges for clustering, normalization, and downstream statistical power.
 
-####  Best Practices
+#### Practices
 
 - Use **8 × 8 µm** binning for most human tissues to balance resolution and data quality.
 - Use **exploratory binning** at multiple scales (e.g. 8 µm, 16 µm) to assess resolution vs. noise trade-off.
