@@ -51,7 +51,7 @@ Below is a concise summary of the key features and benefits.
 |---|---|---|
 | **Spatial Resolution** | 55 µm diameter spots (~5,000 features) | 2 × 2 µm barcoded squares (~10 million features) |
 | **Sample Types** | Fresh frozen (v1), FFPE (v2 with CytAssist) | FFPE, fresh frozen, fixed frozen |
-| **Data Analysis** | Lower resolution, may need scRNA-seq integration | High-resolution, single-cell level |
+| **Data Analysis** | Lower resolution | High-resolution |
 
 
 ## Choosing the Right Bin Size in Visium HD: Implications from Human Cell Size
