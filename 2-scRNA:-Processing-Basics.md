@@ -60,7 +60,7 @@ For this tutorial, we used ```R 4.3.3``` for MacOS: [R-4.3.3-arm64.pkg](<https:/
 
 ### Workflow 
 
-`/data/instructor06/scRNA_pipeline.R`. We will use this R script to go through the analysis in this tutorial. 
+`/data/instructor06/scRNA_pipeline.R`. We will use this R script to go through the analysis in this tutorial. Copy it to your own folder so that you can modify and try different parameters. 
 
 ### Helpful R tip
 
