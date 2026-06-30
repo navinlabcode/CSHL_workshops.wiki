@@ -43,6 +43,21 @@ RNA Processing Basic workflow:
     
 For this tutorial, we used ```R 4.3.3``` for MacOS: [R-4.3.3-arm64.pkg](<https://mac.r-project.org/>)
 
+### Brief summary of common Seurat functions for scRNA-seq processing
+
+| Step | Function | Main purpose | Input layer/data | Output |
+|---|---|---|---|---|
+| 1 | `CreateSeuratObject()` | Create a Seurat object from raw gene-cell count matrix | Raw counts | Seurat object |
+| 2 | `NormalizeData()` | Normalize each cell by total counts and log-transform expression | `counts` | `data` layer |
+| 3 | `FindVariableFeatures()` | Select highly variable genes | Usually `data` | Variable gene list |
+| 4 | `ScaleData()` | Scale each gene across cells, usually z-score transformation | `data` | `scale.data` layer |
+| 5 | `RunPCA()` | Perform linear dimensional reduction | `scale.data` | PCA embeddings |
+| 6 | `FindNeighbors()` | Build cell-cell nearest neighbor/SNN graph | PCA dimensions | Neighbor graph / SNN graph |
+| 7 | `FindClusters()` | Identify cell clusters from the SNN graph | SNN graph | Cluster labels |
+| 8 | `RunUMAP()` | Nonlinear dimensional reduction for visualization | PCA dimensions | UMAP coordinates |
+| 9 | `DimPlot()` | Visualize clusters or metadata on PCA/UMAP | UMAP/PCA embeddings | 2D cell plot |
+| 10 | `FindAllMarkers()` | Find marker genes for each cluster | Usually `data` | Marker gene table |
+
 ### Helpful R tip
 
 -   If you want to know more about a function, you
