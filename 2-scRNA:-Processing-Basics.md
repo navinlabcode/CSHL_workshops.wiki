@@ -58,6 +58,10 @@ For this tutorial, we used ```R 4.3.3``` for MacOS: [R-4.3.3-arm64.pkg](<https:/
 | 9 | `DimPlot()` | Visualize clusters or metadata on PCA/UMAP | UMAP/PCA embeddings | 2D cell plot |
 | 10 | `FindAllMarkers()` | Find marker genes for each cluster | Usually `data` | Marker gene table |
 
+### Workflow 
+
+`/data/instructor06/scRNA_pipeline.R`. We will use this R script to go through the analysis in this tutorial. 
+
 ### Helpful R tip
 
 -   If you want to know more about a function, you
