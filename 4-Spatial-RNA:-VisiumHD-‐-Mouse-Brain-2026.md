@@ -112,6 +112,13 @@ Always the easiest and first step to understand your sample with XXXX_web_summar
 
 -----------------------------------
 # Let’s dive in !!
+## Script location
+
+The R script is located in the following directory:
+
+```text
+/data/shared/VisiumHD/CSHL_VisiumHD_script.R
+```
 
 ## installing R packages
 ```r
