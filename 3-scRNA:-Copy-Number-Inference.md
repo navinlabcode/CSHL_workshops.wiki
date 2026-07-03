@@ -2,6 +2,14 @@
 
 A major challenge for single cell RNA sequencing of human tumors is to distinguish cancer cells from non-malignant cell types, as well as the presence of multiple tumor subclones. Previous studies showed many tumor cells are aneuploid with a high extent of genomic alteration. CopyKAT and InferCNV are two computational tools to identify genome-wide copy number alterations in single cells, separate tumor cells from normal cells, and identify tumor subclones using high-throughput scRNA-seq data. The underlying logic for calculating DNA copy number events from RNAseq data is that gene expression levels of many adjacent genes can provide depth information to infer genomic copy number in that region. Both tools provide a copy number heatmap and aneuploid cell predictions in their results.
 
+## Workflows
+
+Copy the CopyKAT and inferCNV workflows to your own home folder so that you can directly source the code to generate results and also try different parameters. 
+
+``` bash
+cp /data/shared/copykat/copykat.R  ~
+cp /data/shared/copykat/infercnv.R ~
+```
 
 ## Installation for copykat and infercnv (we already have both installed)
 Install copykat in R studio
