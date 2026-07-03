@@ -14,7 +14,7 @@ cp /data/shared/copykat/infercnv.R ~
 Expected outputs and folder structure will be: 
 | CopyKAT | InferCNV |
 | -------- | -------- |
-|<img width="393" height="349" alt="image" src="https://github.com/user-attachments/assets/5cbf68ac-56ba-40d0-afae-e4aec866f83d" /> | <img width="392" height="192" alt="image" src="https://github.com/user-attachments/assets/7eb8d619-38a1-4c7e-a86d-1534bb12a722" /> |
+|<img width="393" height="349" alt="image" src="https://github.com/user-attachments/assets/5cbf68ac-56ba-40d0-afae-e4aec866f83d" /> | <img width="300" alt="image" src="https://github.com/user-attachments/assets/8f6aed45-2624-4f98-a63b-b0ea994eaba5" /> <img width="300"  alt="image" src="https://github.com/user-attachments/assets/2dc28890-8ec1-4046-baf2-40871122278a" />|
 
 
 ## Installation for copykat and infercnv (we already have both installed)
