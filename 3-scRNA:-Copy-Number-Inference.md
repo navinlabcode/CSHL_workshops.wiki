@@ -10,7 +10,10 @@ Copy the CopyKAT and inferCNV workflows to your own home folder so that you can 
 cp /data/shared/copykat/copykat.R  ~
 cp /data/shared/copykat/infercnv.R ~
 ```
-
+Then set the R's working directory to your home folder: 
+``` R
+setwd("~")
+```
 Expected outputs and folder structure will be: 
 | CopyKAT | InferCNV |
 | -------- | -------- |
