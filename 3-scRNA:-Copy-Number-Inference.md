@@ -11,6 +11,12 @@ cp /data/shared/copykat/copykat.R  ~
 cp /data/shared/copykat/infercnv.R ~
 ```
 
+Expected outputs and folder structure will be: 
+| CopyKAT | InferCNV |
+| -------- | -------- |
+|<img width="393" height="349" alt="image" src="https://github.com/user-attachments/assets/5cbf68ac-56ba-40d0-afae-e4aec866f83d" /> | <img width="392" height="192" alt="image" src="https://github.com/user-attachments/assets/7eb8d619-38a1-4c7e-a86d-1534bb12a722" /> |
+
+
 ## Installation for copykat and infercnv (we already have both installed)
 Install copykat in R studio
 ```r
