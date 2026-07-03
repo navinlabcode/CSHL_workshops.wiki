@@ -78,6 +78,7 @@ Results will be generated for each run with the following expected figures or R 
     `FUNCTION_NAME` is the name of the function using the correct
     function capitalization
 
+-   Refer to the cheatsheet for common operations using `Seurat`: <https://satijalab.org/seurat/articles/essential_commands>
 
 ## R Library Basics
 
