@@ -287,12 +287,14 @@ celltype_col <- setNames(brewer.pal(4,"Set1"),unique(anno_mtx$celltype))
 celltype_anno <- rowAnnotation(celltype = anno_mtx$celltype,
                              col = list(celltype = celltype_col))
 
-pdf("Copykat_ht_regeneraetd.pdf", height = 8, width = 8,useDingbats = F)
-ComplexHeatmap::Heatmap(as.matrix(ht_mtx), cluster_columns = FALSE, border = TRUE, cluster_rows = FALSE, show_row_dend = FALSE, 
+p1 <- ComplexHeatmap::Heatmap(as.matrix(ht_mtx), cluster_columns = FALSE, border = TRUE, cluster_rows = FALSE, show_row_dend = FALSE, 
                         row_split = anno_mtx$copykat_predict,
                         name = "Log2(ratio)", show_row_names = F, show_column_names = F, row_title = paste0(nrow(ht_mtx), " single cells"),
                         use_raster = T, raster_quality = 5, col = circlize::colorRamp2(breaks = c(-0.5,0,0.5), c("dodgerblue3", "white", "firebrick3")),
                         top_annotation = chr_bar_COPYKAT, left_annotation = c(copykat_anno,celltype_anno))
+
+pdf("Copykat_ht_regeneraetd.pdf", height = 8, width = 8,useDingbats = F)
+print(p1)
 dev.off()
 
 ```
@@ -331,13 +333,14 @@ hclust_col <- setNames(brewer.pal(10,"Set3"),paste0("group",1:10))
 hclust_anno <- rowAnnotation(Hclust = anno_mtx$hclust,
                              col = list(Hclust = hclust_col))
 
-
-pdf("copykat_ht_reclustered_cancer_only.pdf", height = 8, width = 8,useDingbats = F)
-ComplexHeatmap::Heatmap(as.matrix(ht_mtx_tumor), cluster_columns = FALSE, border = TRUE, cluster_rows = FALSE, show_row_dend = FALSE, 
+p2 <- ComplexHeatmap::Heatmap(as.matrix(ht_mtx_tumor), cluster_columns = FALSE, border = TRUE, cluster_rows = FALSE, show_row_dend = FALSE, 
                         row_split = anno_mtx$hclust,
                         name = "Log2(ratio)", show_row_names = F, show_column_names = F, row_title = paste0(nrow(ht_mtx), " single cells"),
                         use_raster = T, raster_quality = 5, col = circlize::colorRamp2(breaks = c(-0.5,0,0.5), c("dodgerblue3", "white", "firebrick3")),
                         top_annotation = chr_bar_COPYKAT, left_annotation = c(hclust_anno,copykat_anno))
+
+pdf("copykat_ht_reclustered_cancer_only.pdf", height = 8, width = 8,useDingbats = F)
+print(p2)
 dev.off()
 
 ```
