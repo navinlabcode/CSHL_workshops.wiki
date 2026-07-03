@@ -66,6 +66,11 @@ For this tutorial, we used ```R 4.3.3``` for MacOS: [R-4.3.3-arm64.pkg](<https:/
 cp /data/shared/scRNA/scRNA_pipeline.R  ~
 ```
 
+Results will be generated for each run with the following expected figures or R objects.
+
+<img width="418" height="442" alt="image" src="https://github.com/user-attachments/assets/8425c128-3724-4715-a84c-681cc8b32a55" />
+ 
+
 ### Helpful R tip
 
 -   If you want to know more about a function, you
