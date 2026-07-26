@@ -2,7 +2,7 @@
 
 <img width="1024" height="300" alt="cshl_logo" src="https://github.com/user-attachments/assets/35eb94e0-54d9-49eb-b789-4cf36988de6b" />
 
-Here are the list of workshops we will be covering:
+## List of workshops
 
 | Workshop | Instructors |
 | :--- | :--- |
@@ -65,9 +65,42 @@ singularity pull library://kris69w/cshl_course/spatial:latest #for curio spatial
 
 Thanks from the Navin lab team and hopefully it goes smoothly!!
 
-## Our instructors:
+## Our instructors
 
 | Nick | Aatish | Ryan | Nico | Ping | Rui | Mitchell | Chenling | Jerome | Yun |
 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
 | <img src="https://navinlabcode.github.io/img/team/nick.jpg" alt="Nick" width=100> | <img src="https://navinlabcode.github.io/img/team/Aatish.jpg" alt="Aatish" width=100> | <img src="https://navinlabcode.github.io/img/team/Ryan.jpg" alt="Ryan" width=100> | <img src="https://github.com/user-attachments/assets/98b817ee-9a6c-4019-8302-08181e181b1a" alt="Nico" width=100> | <img src="https://github.com/user-attachments/assets/f58bd130-6646-4f92-973b-3db70796876a" alt="Ping" width=100> | <img src="https://navinlabcode.github.io/img/team/ruiye.jpg" alt="Rui" width=100> | <img src="https://navinlabcode.github.io/img/team/Mitchael.jpg" width=100> | <img src="https://ca.slack-edge.com/T073P220Y-U05C59BJLJX-098b251028b0-512" width=100> | <img src="https://navinlabcode.github.io/img/team/jerome.jpg" width=100> | <img src="https://github.com/user-attachments/assets/ee3ec507-2574-437f-9c6b-2137db8ea475" alt="Yun" width=100> | 
+
+---
+---
+
+### Our instructors on 2025
+
+Our on-site instructors:
+
+| Nick | Aatish | Ryan | Lei | Kris | Rui |
+| -- | -- | -- | -- | -- | -- | 
+| <img src="https://navinlabcode.github.io/img/team/nick.jpg" alt="Nick" width=100> | <img src="https://navinlabcode.github.io/img/team/Aatish.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/Ryan.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/leiyang.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/junke.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/ruiye.jpg" width=100> |
+
+Our off-site instructors:
+
+| Mitchell | Chenling | Jerome | 
+| -- | -- | -- |
+| <img src="https://navinlabcode.github.io/img/team/Mitchael.jpg" width=100> | <img src="https://ca.slack-edge.com/T073P220Y-U05C59BJLJX-098b251028b0-512" width=100> | <img src="https://navinlabcode.github.io/img/team/jerome.jpg" width=100> | 
+
+
+### Our instructors on 2024
+
+Our on-site instructors:
+
+| Nick | Aatish | Ryan | Ping | Yiyun | Kris |
+| -- | -- | -- | -- | --| --| 
+| <img src="https://navinlabcode.github.io/img/team/nick.jpg" alt="Nick" width=100> | <img src="https://navinlabcode.github.io/img/team/Aatish.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/Ryan.jpg" width=100>| <img src="https://navinlabcode.github.io/img/team/pingxu.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/yiyun.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/junke.jpg" width=100> |
+
+Our off-site instructors:
+
+| Anna | Mitchell | Chenling | Jerome | Siyuan |
+| -- | -- | -- | -- | --| 
+| <img src="https://navinlabcode.github.io/img/team/anna2.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/Mitchael.jpg" width=100> | <img src="https://ca.slack-edge.com/T073P220Y-U05C59BJLJX-098b251028b0-512" width=100> | <img src="https://navinlabcode.github.io/img/team/jerome.jpg" width=100> | <img src="https://navinlabcode.github.io/img/team/siyuan.jpg" width=100> |
+
 
